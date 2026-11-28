@@ -9,9 +9,15 @@ $(function () {
   var line;
   var t;
   var i;
+  var j;
   var listaConquistas;
   var itemConquista;
-  var itensValidos;
+  var ultimaBarra;
+  var parteTrofeus;
+  var parteCategoria;
+  var listaTrofeus;
+  var trofeuCod;
+  var iconesLinha;
   var conquistasWrite = "";
   var todosOsCards = [];
   var htmlSaida = "";
@@ -38,18 +44,17 @@ $(function () {
     return registros;
   }
 
-  // 1. Monta todos os <li> individualmente e guarda no array todosOsCards
   for (t = 0; t < gbl_text.length; t++) {
     lines = extrairRegistrosComChaves(gbl_text[t]);
 
     for (line = 0; line < lines.length; line++) {
       dados = lines[line].split("|");
 
-      nome = dados ? dados.trim() : "";
-      data = dados ? dados.trim() : "";
-      foto = dados ? dados.trim() : "";
-      conquistas = dados
-        ? dados
+      nome = dados[0] ? dados[0].trim() : "";
+      data = dados[1] ? dados[1].trim() : "";
+      foto = dados[2] ? dados[2].trim() : "";
+      conquistas = dados[3]
+        ? dados[3]
             .trim()
             .replace(/^\{\s*/, "")
             .replace(/\s*\}$/, "")
@@ -59,19 +64,39 @@ $(function () {
       conquistasWrite = "";
       if (conquistas !== "") {
         listaConquistas = conquistas.split("\n");
-        itensValidos = [];
 
         for (i = 0; i < listaConquistas.length; i++) {
           itemConquista = listaConquistas[i].trim();
+          if (!itemConquista) continue;
 
-          // Ignora linhas vazias ou que tenham apenas o ponto "."
-          if (!itemConquista || itemConquista === ".") continue;
+          // Procura a última barra "/" que separa os troféus da categoria
+          ultimaBarra = itemConquista.lastIndexOf("/");
 
-          itensValidos.push(itemConquista);
+          if (ultimaBarra !== -1) {
+            parteTrofeus = itemConquista.substring(0, ultimaBarra).trim();
+            parteCategoria = itemConquista.substring(ultimaBarra + 1).trim();
+
+            listaTrofeus = parteTrofeus.split("/");
+            iconesLinha = "";
+
+            for (j = 0; j < listaTrofeus.length; j++) {
+              trofeuCod = listaTrofeus[j].trim();
+
+              if (trofeuCod === "1") {
+                iconesLinha += `<i style="color: #f7d917" class="bi-trophy-fill me-1"></i>`;
+              } else if (trofeuCod === "2") {
+                iconesLinha += `<i style="color: #7a8386" class="bi-trophy-fill me-1"></i>`;
+              } else if (trofeuCod === "3") {
+                iconesLinha += `<i style="color: #894218" class="bi-trophy-fill me-1"></i>`;
+              }
+            }
+
+            conquistasWrite += `${iconesLinha} ${parteCategoria}\n`;
+          } else {
+            // Caso não tenha barra (ex: "Surgimento da equipe"), escreve só o texto
+            conquistasWrite += `${itemConquista}\n`;
+          }
         }
-
-        // Mantém a quebra de linha (\n) para funcionar com a classe .linebreak do seu CSS
-        conquistasWrite = itensValidos.join("\n");
       }
 
       todosOsCards.push(`
@@ -87,7 +112,7 @@ $(function () {
               </div>
               <div class="text-card2 text-center">
                 <h5 class="pt-2">${nome}</h5>
-                <p class="text-muted linebreak">${conquistasWrite}</p>
+                <p class="text-muted linebreak">${conquistasWrite.trim()}</p>
               </div>
             </div>
           </div>
@@ -95,7 +120,6 @@ $(function () {
     }
   }
 
-  // 2. Agrupa os <li> de 4 em 4 dentro de cada <div class="row"> -> <ul class="list-inline tmul">
   for (i = 0; i < todosOsCards.length; i += 4) {
     var grupoDeQuatro = todosOsCards.slice(i, i + 4).join("");
 
