@@ -4,11 +4,11 @@ Surgimento da equipe
 }|
 
 Inova IFF | 2017 | images/premiacoes/2.png|{
-1/2 / Geral
+1/2 /
 }|
 
 HackIFF | 2022 | images/premiacoes/3.png|{
-1 / Geral
+1 /
 }|
 
 RSM Challenge | 2023 | images/premiacoes/4.png|{
