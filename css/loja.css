@@ -2,7 +2,7 @@
   box-sizing: border-box;
 }
 
-.vitrine{
+.vitrine {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
@@ -24,7 +24,6 @@
     gap: 24px;
   }
 }
-
 
 .produto {
   width: 100%;
