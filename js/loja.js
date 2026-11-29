@@ -7,13 +7,19 @@ $(function () {
 
   for (t = 0; t < gbl_text.length; t++) {
     lines = gbl_text[t].split("\n");
-    for (line = 1; line < lines.length - 1; line++) {
+    for (line = 0; line < lines.length; line++) {
+      // Pula linhas vazias
+      if (lines[line].trim() == "") continue;
+
       dados = lines[line].split("|");
 
-      var nome = dados.trim();
-      var preco = dados.trim();
-      var foto = dados.trim();
-      var link = dados.trim();
+      // Pula se a linha não tiver os 4 campos separados por |
+      if (dados.length < 4) continue;
+
+      var nome = dados[0].trim();
+      var preco = dados[1].trim();
+      var foto = dados[2].trim();
+      var link = dados[3].trim();
 
       /* Botão de encomenda */
       if (link != "") {
