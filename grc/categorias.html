@@ -1,239 +1,253 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inscrição - Competição de Robótica</title>
-    <link rel="icon" href="../images/svg/logo 1.svg" />
-
-    <link rel="stylesheet" href="../css/reset.css" />
-    <link rel="stylesheet" href="../css/bootstrap.min.css" />
-    <link rel="stylesheet" href="../css/index.css" />
-    <link rel="stylesheet" href="../css/nav.css" />
-    <link rel="stylesheet" href="../css/mobile.css" />
-    <link rel="stylesheet" href="../css/bootstrap-icons.css" />
-    <link rel="stylesheet" href="../css/all.min.css" />
-
-    <script src="https://tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        important: true,
-      }
-    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-900">
+
+<style>
+  /* Esconde a setinha padrão da tag <details> no HTML */
+  details > summary {
+    list-style: none;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+</style>
+
+</nav>
+
+<body class="bg-gray-900"> 
   <header>
       <div id="navgrc-placeholder"></div>
   </header>
+  <br><br><br>
+<section id="categorias" class="relative py-20 px-8 bg-cover bg-center bg-[#0d130d]" style="background-image: url('images/fundo_escuro_camuflado.png');">
+  <div class="flex justify-center mb-20">
+    <h2 class="text-white text-3xl md:text-4xl font-bold py-3 px-10 rounded-2xl border-2 border-[#3eb142] bg-[#1a1a1a] shadow-lg">
+      Categorias
+    </h2>
+  </div>
+  <div class="max-w-6xl mx-auto flex flex-col space-y-24">
 
-  <section id="categorias" class="relative py-20 px-8 bg-cover bg-center bg-[#0d130d]" style="background-image: url('../images/fundo_escuro_camuflado.png');">
-    
-    <div class="flex justify-center mb-20">
-        </br>
-      <h2 class="text-white text-3xl md:text-4xl font-bold py-3 px-10 rounded-2xl border-2 border-[#3eb142] bg-[#1a1a1a] shadow-lg">
-        Categorias e Regras
-      </h2>
-    </div>
-
-    <div class="max-w-6xl mx-auto flex flex-col space-y-24">
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div class="relative w-full max-w-md mx-auto md:ml-0 md:mr-auto">
-          <div class="absolute top-0 left-0 -mt-3 ml-4 bg-[#56c85e] text-white text-xs font-bold py-1 px-4 rounded-full z-20 shadow-md">
-            Beetleweight
-          </div>
-          <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
-            <img src="../images/combate_img.jpg" alt="Robô de Combate" class="w-full h-full object-cover">
-          </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      
+      <div class="relative w-full max-w-md mx-auto md:ml-0 md:mr-auto">
+        <div class="absolute top-0 left-0 -mt-3 ml-4 bg-[#56c85e] text-white text-xs font-bold py-1 px-4 rounded-full z-20 shadow-md">
+          Beetleweight
         </div>
-
-        <div class="text-white flex flex-col items-start md:pl-8">
-          <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
-            Combate
-          </div>
-          <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
-            Categoria em que robôs se enfrentam em arenas, utilizando armas e estratégias para imobilizar ou destruir o adversário. Exige resistência mecânica, eletrônica avançada e pilotagem precisa. A competição contará com as classes Fairyweight, Antweight, Beetleweight, como também Cupim.
-          </p>
-          <a href="https://amazonaws.com" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
-            Regras
-          </a>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div class="text-white flex flex-col items-start md:pr-8 order-2 md:order-1">
-          <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
-            Seguidores
-          </div>
-          <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
-            Os robôs devem percorrer uma pista seguindo uma linha no chão de forma totalmente autônoma. O desafio envolve velocidade, sensores e programação eficiente. A competição contará com as classes Seguidor e Perseguidor de Linha.
-          </p>
-          <a href="https://amazonaws.com" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
-            Regras
-          </a>
-        </div>
-
-        <div class="relative w-full max-w-md mx-auto md:mr-0 md:ml-auto order-1 md:order-2">
-          <div class="absolute top-0 right-0 -mt-3 mr-4 bg-[#56c85e] text-white text-xs font-bold py-1 px-4 rounded-full z-20 shadow-md">
-            Seguidor de Linha
-          </div>
-          <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
-            <img src="../images/seguidor_img.jpg" alt="Robô Seguidor" class="w-full h-full object-cover">
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div class="relative w-full max-w-md mx-auto md:ml-0 md:mr-auto">
-          <div class="absolute top-0 left-0 -mt-3 ml-4 bg-[#56c85e] text-white text-xs font-bold py-1 px-4 rounded-full z-20 shadow-md">
-            Mini Auto
-          </div>
-          <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
-            <img src="../images/sumo_img.jpg" alt="Robô Sumô" class="w-full h-full object-cover">
-          </div>
-        </div>
-
-        <div class="text-white flex flex-col items-start md:pl-8">
-          <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
-            Sumô
-          </div>
-          <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
-            Inspirada no esporte japonês, essa modalidade coloca dois robôs em disputa dentro de uma arena circular. O objetivo é empurrar o oponente para fora da área de combate. A competição contará com as classes de Sumô Lego, Mini Auto, e Mini RC.
-          </p>
-          <a href="https://amazonaws.com" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
-            Regras
-          </a>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div class="text-white flex flex-col items-start md:pr-8 order-2 md:order-1">
-          <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
-            Hockey Micro
-          </div>
-          <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
-            Categoria em que uma equipe de robôs controlados remotamente disputam partidas semelhantes ao hóquei. As equipes precisam marcar gols utilizando estratégia, agilidade e trabalho em conjunto.
-          </p>
-          <a href="https://amazonaws.com" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
-            Regras
-          </a>
-        </div>
-
-        <div class="relative w-full max-w-md mx-auto md:mr-0 md:ml-auto order-1 md:order-2">
-          <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
-            <img src="../images/hockey_img.jpg" alt="Robôs de Hockey Micro" class="w-full h-full object-cover">
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div class="relative w-full max-w-md mx-auto md:ml-0 md:mr-auto">
-          <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
-            <img src="../images/trekking_img.jpg" alt="Robô de Trekking" class="w-full h-full object-cover">
-          </div>
-        </div>
-
-        <div class="text-white flex flex-col items-start md:pl-8">
-          <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
-            Trekking
-          </div>
-          <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
-            Os robôs enfrentam percursos com obstáculos e desafios variados, simulando exploração em terrenos difíceis. A prova valoriza autonomia, sensores e navegação inteligente.
-          </p>
-          <a href="https://amazonaws.com" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
-            Regras
-          </a>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div class="text-white flex flex-col items-start md:pr-8 order-2 md:order-1">
-          <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
-            Artbot
-          </div>
-          <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
-            Categoria voltada à criação de robôs com foco artístico e interativo, capazes de produzir desenhos, pinturas, performances ou experiências visuais. Une criatividade, programação e engenharia para transformar tecnologia em expressão artística.
-          </p>
-          <a href="https://amazonaws.com" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
-            Regras
-          </a>
-        </div>
-
-        <div class="relative w-full max-w-md mx-auto md:mr-0 md:ml-auto order-1 md:order-2">
-          <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
-            <img src="../images/artbot_img.jpg" alt="Robô Artbot" class="w-full h-full object-cover">
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div class="relative w-full max-w-md mx-auto md:ml-0 md:mr-auto">
-          <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
-            <img src="imagens/micromouse.png" alt="Robô Micromouse" class="w-full h-full object-cover">
-          </div>
-        </div>
-
-        <div class="text-white flex flex-col items-start md:pl-8">
-          <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
-            Micromouse
-          </div>
-          <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
-            Categoria em que pequenos robôs autônomos precisam encontrar a saída de um labirinto no menor tempo possível. O desafio exige algoritmos de navegação, mapeamento e tomada de decisão rápida.
-          </p>
-          <a href="https://amazonaws.com" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
-            Regras
-          </a>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div class="text-white flex flex-col items-start md:pr-8 order-2 md:order-1">
-          <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
-            Cupim
-          </div>
-          <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
-            Categoria em que robôs feitos inteiramente de Madeira MDF se enfrentam em arenas, utilizando armas e estratégias para dentro de suas limitações imobilizar ou destruir o adversário. Exige uma resistência maior que as categorias tradicionais e pilotagem precisa.
-          </p>
-          <a href="https://amazonaws.com" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
-            Regras
-          </a>
-        </div>
-
-        <div class="relative w-full max-w-md mx-auto md:mr-0 md:ml-auto order-1 md:order-2">
-          <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
-            <img src="imagens/Cupim-Combate.png" alt="Robô Cupim" class="w-full h-full object-cover">
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div class="relative w-full max-w-md mx-auto md:ml-0 md:mr-auto">
-          <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
-            <img src="imagens/Ururau.jpg" alt="Robô de Combate" class="w-full h-full object-cover">
-          </div>
-        </div>
-
-        <div class="text-white flex flex-col items-start md:pl-8">
-          <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
-            Pontuação do Combate
-          </div>
-          <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
-            A forma de avaliar o desempenho dos robôs de dada categoria segue as regras específicas contempladas abaixo.
-          </p>
-          <a href="https://amazonaws.com" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
-            Regras
-          </a>
-        </div>
-      </div>
-
-    </div>
-    <br><br><br><br><br><br>
-    <div id="footergrc-placeholder"></div>
-  </section>
-
-  <script src="../js/bootstrap.min.js"></script>
-  <script src="../js/jquery.min.js"></script>
-  <script src="../js/navgrc.js"></script>
-</body>
-      </html>
+        
+        <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
+          <img src="images/combate_img.jpg" alt="Robô de Combate" class="w-full h-full object-cover">
           
+          </div>
+        
+        </div>
+
+      <div class="text-white flex flex-col items-start md:pl-8">
+        <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
+          Combate
+        </div>
+        <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
+          Categoria em que robôs se enfrentam em arenas, utilizando armas e estratégias para imobilizar ou destruir o adversário. Exige resistência mecânica, eletrônica avançada e pilotagem precisa. A competição contará com as classes Fairyweight, Antweight, Beetleweight, como também Cupim.
+        </p>
+        <a href="https://robocore-eventos.s3.sa-east-1.amazonaws.com/public/Regras+-+Combate.pdf" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
+          Regras
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      
+      <div class="text-white flex flex-col items-start md:pr-8 order-2 md:order-1">
+        <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
+          Seguidores
+        </div>
+        <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
+          Os robôs devem percorrer uma pista seguindo uma linha no chão de forma totalmente autônoma. O desafio envolve velocidade, sensores e programação eficiente. A competição contará com as classes Seguidor e Perseguidor de Linha.
+        </p>
+        <a href="https://robocore-eventos.s3.sa-east-1.amazonaws.com/public/Regras+-+Seguidor+de+Linha.pdf" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
+          Regras
+        </a>
+      </div>
+
+      <div class="relative w-full max-w-md mx-auto md:mr-0 md:ml-auto order-1 md:order-2">
+        <div class="absolute top-0 right-0 -mt-3 mr-4 bg-[#56c85e] text-white text-xs font-bold py-1 px-4 rounded-full z-20 shadow-md">
+          Seguidor de Linha
+        </div>
+        
+        <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
+          <img src="images/seguidor_img.jpg" alt="Robô Seguidor" class="w-full h-full object-cover">
+          
+          </div>
+        
+        </div>
+
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      
+      <div class="relative w-full max-w-md mx-auto md:ml-0 md:mr-auto">
+        <div class="absolute top-0 left-0 -mt-3 ml-4 bg-[#56c85e] text-white text-xs font-bold py-1 px-4 rounded-full z-20 shadow-md">
+          Mini Auto
+        </div>
+        
+        <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
+          <img src="images/sumo_img.jpg" alt="Robô Sumô" class="w-full h-full object-cover">
+          
+          </div>
+        
+        </div>
+
+      <div class="text-white flex flex-col items-start md:pl-8">
+        <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
+          Sumô
+        </div>
+        <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
+          Inspirada no esporte japonês, essa modalidade coloca dois robôs em disputa dentro de uma arena circular. O objetivo é empurrar o oponente para fora da área de combate. A competição contará com as classes de Sumô Lego, Mini Auto, e Mini RC.
+        </p>
+        <a href="https://robocore-eventos.s3.sa-east-1.amazonaws.com/public/Regras+-+Sumo.pdf" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
+          Regras
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      
+      <div class="text-white flex flex-col items-start md:pr-8 order-2 md:order-1">
+        <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
+          Hockey Micro
+        </div>
+        <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
+          Categoria em que uma equipe de robôs controlados remotamente disputam partidas semelhantes ao hóquei. As equipes precisam marcar gols utilizando estratégia, agilidade e trabalho em conjunto.
+        </p>
+        <a href="https://robocore-eventos.s3.sa-east-1.amazonaws.com/public/Regras+-+Hockey.pdf" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
+          Regras
+        </a>
+      </div>
+
+      <div class="relative w-full max-w-md mx-auto md:mr-0 md:ml-auto order-1 md:order-2">
+        <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
+          <img src="images/hockey_img.jpg" alt="Robôs de Hockey Micro" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      
+      <div class="relative w-full max-w-md mx-auto md:ml-0 md:mr-auto">
+        <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
+          <img src="images/trekking_img.jpg" alt="Robô de Trekking" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+      <div class="text-white flex flex-col items-start md:pl-8">
+        <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
+          Trekking
+        </div>
+        <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
+          Os robôs enfrentam percursos com obstáculos e desafios variados, simulando exploração em terrenos difíceis. A prova valoriza autonomia, sensores e navegação inteligente.
+        </p>
+        <a href="https://robocore-eventos.s3.sa-east-1.amazonaws.com/public/Regras+-+Trekking.pdf" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
+          Regras
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      
+      <div class="text-white flex flex-col items-start md:pr-8 order-2 md:order-1">
+        <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
+          Artbot
+        </div>
+        <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
+          Categoria voltada à criação de robôs com foco artístico e interativo, capazes de produzir desenhos, pinturas, performances ou experiências visuais. Une criatividade, programação e engenharia para transformar tecnologia em expressão artística.
+        </p>
+        <a href="https://robocore-eventos.s3.sa-east-1.amazonaws.com/public/Regras+-+ArtBot.pdf" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
+          Regras
+        </a>
+      </div>
+
+      <div class="relative w-full max-w-md mx-auto md:mr-0 md:ml-auto order-1 md:order-2">
+        <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
+          <img src="images/artbot_img.jpg" alt="Robô Artbot" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      
+      <div class="relative w-full max-w-md mx-auto md:ml-0 md:mr-auto">
+        <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
+          <img src="images/micromouse.png" alt="Robô de Trekking" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+      <div class="text-white flex flex-col items-start md:pl-8">
+        <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
+          Micromouse
+        </div>
+        <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
+          Categoria em que pequenos robôs autônomos precisam encontrar a saída de um labirinto no menor tempo possível. O desafio exige algoritmos de navegação, mapeamento e tomada de decisão rápida.
+        </p>
+        <a href="https://robocore-eventos.s3.sa-east-1.amazonaws.com/public/RoboCore_Micromouse_Regras.pdf" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
+          Regras
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      
+      <div class="text-white flex flex-col items-start md:pr-8 order-2 md:order-1">
+        <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
+          Cupim
+        </div>
+        <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
+          Categoria em que robôs feitos inteiramente de Madeira MDF se enfrentam em arenas, utilizando armas e estratégias para dentro de suas limitações imobilizar ou destruir o adversário. Exige uma resistência maior que as categorias tradicionais e pilotagem precisa.
+        </p>
+        <a href="https://robocore-eventos.s3.sa-east-1.amazonaws.com/public/Regras+-+Combate+Cupim.pdf" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
+          Regras
+        </a>
+      </div>
+
+      <div class="relative w-full max-w-md mx-auto md:mr-0 md:ml-auto order-1 md:order-2">
+        <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
+          <img src="images/Cupim-Combate.png" alt="Robô Cupim" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      
+      <div class="relative w-full max-w-md mx-auto md:ml-0 md:mr-auto">
+        <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black/30 aspect-square">
+          <img src="images/Ururau.jpg" alt="Robô de Combate" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+      <div class="text-white flex flex-col items-start md:pl-8">
+        <div class="bg-[#3eb142] text-white text-3xl font-bold py-3 px-8 rounded-2xl mb-6 text-center md:text-left shadow-lg w-full md:w-auto">
+          Pontuação do Combate
+        </div>
+        <p class="text-sm md:text-base leading-relaxed text-justify mb-8 text-gray-200">
+          A forma de avaliar o desempenho dos robôs de dada categoria segue as regras específicas contempladas abaixo 
+        </p>
+        <a href="https://robocore-eventos.s3.sa-east-1.amazonaws.com/public/Crit%C3%A9rio_Julgamento+-+Combate.pdf" target="_blank" class="bg-[#1a1a1a] text-white font-bold py-2 px-8 rounded-full border-2 border-[#3eb142] hover:bg-[#3eb142] transition-colors shadow-md">
+          Regras
+        </a>
+      </div>
+    </div>
+
+  </div>
+  <br><br><br>
+
+</section>
+
+</body>
+
+</html>
