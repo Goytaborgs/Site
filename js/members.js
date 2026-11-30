@@ -53,7 +53,7 @@ $(function () {
           "' class='img-fluid' alt='...' style='clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); height: 250px; width:250px;'/>\n";
       } else {
         imgwrite =
-          "<img src='../images/membros/default.jpg' class='img-fluid' alt='...' style='clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); height: 250px; width:250px;'/>\n";
+          "<img src='images/membros/default.jpg' class='img-fluid' alt='...' style='clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); height: 250px; width:250px;'/>\n";
       }
 
       /* links de redes */
