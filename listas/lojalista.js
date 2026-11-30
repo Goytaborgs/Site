@@ -8,5 +8,6 @@ var gbl_text = [
   Bottom Ururau | 5,00 | images/produtos/Bottom-Ururau.jpg |  |
   Bottom Marreco-Robô | 5,00 | images/produtos/Bottom-MarrecoRobo.jpg |  |
   Bottom Cybermarreco | 5,00 | images/produtos/Bottom-Cybermarreco.jpg |  |
+  Bottom Chapéu Seletor | 5,00 | images/produtos/Bottom-ChapeuSeletor.jpg |  |
   `
 ];
