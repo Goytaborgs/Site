@@ -45,13 +45,17 @@ $(function () {
       } else {
         poswrite = "<p class='mb-1'>" + dados[2] + "</p>\n";
       }
-      /*verificação foto*/
-      imgwrite = "";
-      if (dados[6] && dados[6].trim() != "") {
-      imgwrite = dados[6].trim();
+      /* Imagem do membro */
+      if (dados[6] != "") {
+        imgwrite =
+          "<img src='" +
+          dados[6].trim() +
+          "' class='img-fluid' alt='...' style='clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); height: 250px; width:250px;'/>\n";
       } else {
-      imgwrite = "../images/membros/default.jpg";
+        imgwrite =
+          "<img src='../images/membros/default.jpg' class='img-fluid' alt='...' style='clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); height: 250px; width:250px;'/>\n";
       }
+
       /* links de redes */
       if (dados[7] != "") {
         redes = dados[7].split("/");
