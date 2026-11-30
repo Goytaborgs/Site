@@ -51,6 +51,7 @@ Kauã Vieira de Souza Araújo | Software | Capitão do Software Web | Engenharia
   Maria Luiza da Silva | Mecânica | | Engenharia Mecânica | 2026 | - |  |  |
   Nicolas Carusi | Mecânica | | Engenharia Mecânica | 2026 | - |  |  |
   Davi Ramos | Software | | Engenharia de Controle e Automação | 2026 | - |  | - |
+  Breno Rangel | Software | | Engenharia de Computação | 2026 | - | | - | 
   Miria de Souza Rangel | Software | | Engenharia de Computação | 2026 | - |  | - |
 `,
 ];
