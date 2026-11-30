@@ -1,6 +1,6 @@
 var gbl_text = [
   `
-  Camisa | 80,00 | images/produtos/Camisa-GRC2026.jpg|  |
+  Camisa | 80,00 | images/produtos/Camisa-GRC2026.jpg |  |
   Bottom Marreco | 5,00 | images/produtos/Bottom-Marreco.jpg |  |
   Bottom Morato | 5,00 | images/produtos/Bottom-Morato.jpg |  |
   Bottom Sapo 2 | 5,00 | images/produtos/Bottom-SapoP.jpg |  |
