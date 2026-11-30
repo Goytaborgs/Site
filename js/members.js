@@ -7,6 +7,7 @@ $(function () {
   var poswrite = "";
   var redes;
   var redeswrite = "";
+  var imgwrite = "";
   var t;
   var lines;
   var line;
@@ -44,7 +45,12 @@ $(function () {
       } else {
         poswrite = "<p class='mb-1'>" + dados[2] + "</p>\n";
       }
-
+      /*verificação foto*/
+      if (dados[6] && dados[6].trim() != "") {
+      imgwrite = dados[6].trim();
+      } else {
+      imgwrite = "../images/membros/default.jpg";
+      }
       /* links de redes */
       if (dados[7] != "") {
         redes = dados[7].split("/");
