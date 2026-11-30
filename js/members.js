@@ -7,10 +7,12 @@ $(function () {
   var poswrite = "";
   var redes;
   var redeswrite = "";
-  var imgwrite = "";
   var t;
   var lines;
   var line;
+  var imgSrc;
+  var defaultImg = "images/svg/logo 1.svg"; // troque pelo caminho da sua imagem padrão
+
   for (t = 0; t <= gbl_text.length; t++) {
     lines = gbl_text[t].split("\n");
     for (line = 1; line < lines.length - 1; line++) {
@@ -45,15 +47,16 @@ $(function () {
       } else {
         poswrite = "<p class='mb-1'>" + dados[2] + "</p>\n";
       }
-      /* Imagem do membro */
-      if (dados[6] != "") {
-        imgwrite =
-          "<img src='" +
-          dados[6].trim() +
-          "' class='img-fluid' alt='...' style='clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); height: 250px; width:250px;'/>\n";
-      } else {
-        imgwrite =
-          "<img src='images/membros/default.jpg' class='img-fluid' alt='...' style='clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); height: 250px; width:250px;'/>\n";
+
+      /* Imagem padrão caso não haja dados */
+      imgSrc = dados[6] ? dados[6].trim() : "";
+      if (
+        imgSrc === "" ||
+        imgSrc === "-" ||
+        imgSrc.toLowerCase() === "null" ||
+        imgSrc.toLowerCase() === "undefined"
+      ) {
+        imgSrc = 'images/membros/default.jpg';
       }
 
       /* links de redes */
@@ -113,6 +116,7 @@ $(function () {
         redeswrite =
           "<button class='btn btn-sm has-icon ml-2' style='color:#135A32; cursor:default' type='button'><i class='bi bi-reception-0'></i></button>";
       }
+
       document.getElementById(
         "ActiveMembers"
       ).innerHTML += `<div class="col mb-3">
@@ -127,7 +131,7 @@ $(function () {
                      </div>
                      <div class="card-body text-center">
                       <div class="object-fit-cover" style=" margin-bottom: 20px; margin-top:-50px;">
-                        <img src="${dados[6]}" class="img-fluid" alt="..." style="clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); height: 250px; width:250px;"/>
+                        <img src="${imgSrc}" onerror="this.onerror=null;this.src='${defaultImg}';" class="img-fluid" alt="..." style="clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); height: 250px; width:250px;"/>
                        </div>
                        <div class="row d-flex justify-content-evenly px-1" style="margin-top: -35px; line-height: 2px;">
                          <div class="col text-start">
