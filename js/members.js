@@ -50,7 +50,7 @@ $(function () {
       if (dados[6] && dados[6].trim() != "") {
       imgwrite = dados[6].trim();
       } else {
-      imgwrite = "images/membros/default.jpg";
+      imgwrite = "../images/membros/default.jpg";
       }
       /* links de redes */
       if (dados[7] != "") {
