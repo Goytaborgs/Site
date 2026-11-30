@@ -46,6 +46,7 @@ $(function () {
         poswrite = "<p class='mb-1'>" + dados[2] + "</p>\n";
       }
       /*verificação foto*/
+      imgwrite = "";
       if (dados[6] && dados[6].trim() != "") {
       imgwrite = dados[6].trim();
       } else {
