@@ -1,7 +1,7 @@
 //    NOME     |               CARGO                  |               Curso               | Entrou | Saiu | caminho da imagem | instagram
 gbl_text = [
   `
-Yasmin Barcelos Rangel |Software | Capitã Geral | Engenharia da Computação | 2025 | - | images/membros/default.jpg  | - |
+Yasmin Barcelos Rangel |Software | Capitã Geral | Engenharia da Computação | 2025 | - |  | - |
 Caroline Leal | Mecânica | Vice Capitã Geral| Engenharia Mecânica | 2024 | - | images/membros/default.jpg |
 Carlos Henrique Júnior |  Comunicação | Capitão da Comunicação | Bacharelado em Design | 2025 | - | images/membros/Carlos_Henrique_de_Souza_Júnior.jpg | I:c.hjunior / E:henrique.junior.sf@gmail.com / L:carlos-henrique-de-souza-j%C3%BAnior-1673a2163 |
 Breno Tavares Inacio | Eletrônica | Capitão de Eletrônica | Engenharia Elétrica | 2025 | - | images/membros/Breno_Tavares.jpg | L:brenotavaresinacio E:breno.i@gsuite.iff.edu.br |
