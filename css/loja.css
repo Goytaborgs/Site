@@ -1,11 +1,13 @@
 *, *::before, *::after {
   box-sizing: border-box;
 }
+/* Regra base segura para imagens no projeto */
 img {
   max-width: 100%;
   height: auto;
   display: block;
 }
+
 .vitrine{
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -36,13 +38,20 @@ img {
     min-width: 0;
     min-height: 320px;
     padding: 16px;
-    background-color: #f3f9ff;
+    background-color: #e2e4ee;
     border-radius: 10px;
-    box-shadow: -3px 5px 2px #003310aa;
+    box-shadow: -4px 5px 2px #003310aa;
     text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+}
+.produto:hover {
+    background-color: #f3f9ff;
+    box-shadow: -9px 5px 4px #011708aa;
+    transform-origin: top right;
+    transform: perspective(1000px) rotateX(2deg);
+    transition: all 0.15s ease;
 }
 
 button:not(:disabled) {
