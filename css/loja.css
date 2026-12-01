@@ -48,10 +48,10 @@ img {
 }
 .produto:hover {
     background-color: #f3f9ff;
-    box-shadow: -9px 5px 4px #011708aa;
+    box-shadow: -7px 4px 6px #011708aa;
     transform-origin: top right;
-    transform: perspective(1000px) rotateX(2deg);
-    transition: all 0.15s ease;
+    transform: perspective(1000px) rotateX(1.3deg);
+    transition: all 0.12s ease;
 }
 
 button:not(:disabled) {
