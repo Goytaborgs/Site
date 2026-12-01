@@ -22,15 +22,15 @@ $(function () {
       link = dados[3].trim();
 
       /* Botão de compra */
-      if (link != "") {
-        linkwrite =
-          "<button type='button' onclick=\"window.open('" +
-          link +
-          "', '_blank', 'noopener,noreferrer')\">encomende-já</button>";
-      } else {
-        linkwrite =
-          "<button type='button' disabled>indisponível</button>";
-      }
+        if (link != "") {
+            linkwrite =
+            "<button type='button' class='btn-comprar' onclick=\"window.location.href='" +
+            link +
+            "'\">comprar</button>";
+        } else {
+            linkwrite =
+            "<button type='button' class='btn-indisponivel' disabled>indisponível</button>";
+        }
 
       document.getElementById(
         "vitrine"
