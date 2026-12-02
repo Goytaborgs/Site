@@ -12,12 +12,14 @@ $(function () {
   var line;
   var imgSrc;
   var defaultImg = "images/membros/default.jpg"; // troque pelo caminho da sua imagem padrão
+  var cardClass = "";
 
-  for (t = 0; t <= gbl_text.length; t++) {
+  for (t = 0; t < gbl_text.length; t++) {
     lines = gbl_text[t].split("\n");
     for (line = 1; line < lines.length - 1; line++) {
       dados = lines[line].split("|");
       dados[1] = dados[1].replace(/\s/g, "");
+      areaicon = "";
 
       /* Diferenciar cada área */
       if (dados[1] == "Gestão") {
@@ -37,7 +39,7 @@ $(function () {
         //areaiconcolor = "text-info";
       }
 
-      /* Capitanias */
+      /* Capitanias e classe do card */
       poswrite = "";
       positions = dados[2].split("/");
       if (positions.length > 1) {
@@ -46,6 +48,12 @@ $(function () {
         }
       } else {
         poswrite = "<p class='mb-1'>" + dados[2] + "</p>\n";
+      }
+
+      if (dados[2].toLowerCase().includes("capitã") || dados[2].toLowerCase().includes("capitão")) {
+        cardClass = "card-capitao";
+      } else {
+        cardClass = "card-normal";
       }
 
       /* Imagem padrão caso não haja dados */
@@ -69,28 +77,28 @@ $(function () {
             case "I":
               redeswrite =
                 redeswrite +
-                "<a href='https://www.instagram.com/" +
+                "<a href='https://instagram.com" +
                 redes[i].slice(2) +
                 "' target='_blank' rel='noopener noreferrer' class='btn btn-sm has-icon ml-2' style='color:#fff;'type='button'><i class='bi bi-instagram'></i></a>\n";
               break;
             case "T":
               redeswrite =
                 redeswrite +
-                "<a href='https://twitter.com/" +
+                "<a href='https://twitter.com" +
                 redes[i].slice(2) +
                 "' target='_blank' rel='noopener noreferrer' class='btn btn-sm has-icon ml-2' style='color:#fff;' type='button'><i class='bi bi-twitter'></i></a>\n";
               break;
             case "G":
               redeswrite =
                 redeswrite +
-                "<a href='https://github.com/" +
+                "<a href='https://github.com" +
                 redes[i].slice(2) +
                 "' target='_blank' rel='noopener noreferrer' class='btn btn-sm has-icon ml-2' style='color:#fff;' type='button'><i class='bi bi-github'></i></a>\n";
               break;
             case "L":
               redeswrite =
                 redeswrite +
-                "<a href='https://www.linkedin.com/in/" +
+                "<a href='https://linkedin.com" +
                 redes[i].slice(2) +
                 "' target='_blank' rel='noopener noreferrer' class='btn btn-sm has-icon ml-2' style='color:#fff;' type='button'><i class='bi bi-linkedin'></i></a>\n";
               break;
@@ -104,7 +112,7 @@ $(function () {
             case "B":
               redeswrite =
                 redeswrite +
-                "<a href='https://www.behance.net/" +
+                "<a href='https://behance.net" +
                 redes[i].slice(2) +
                 "' target='_blank' rel='noopener noreferrer' class='btn btn-sm has-icon ml-2' style='color:#fff;' type='button'><i class='bi bi-behance'></i></a>\n";
               break;
@@ -120,7 +128,7 @@ $(function () {
       document.getElementById(
         "ActiveMembers"
       ).innerHTML += `<div class="col mb-3">
-                   <div class="card mb-3  h-100" style="border: 2px solid var(--primary-bg);">
+                   <div class="card mb-3 h-100 ${cardClass}">
                      <div class="row d-flex justify-content-evenly px-3 pt-1" style="font-size: 30px;">
                        <div class="col text-start ${areaiconcolor}">
                           ${areaicon}
@@ -147,7 +155,7 @@ $(function () {
                         ${poswrite}
                         <p class="font-size-sm lh-1">${dados[3]}</p>
                      </div>
-                     <div class="card-footer text-center" style=" background-color:var(--primary-bg);">
+                     <div class="card-footer text-center">
                        ${redeswrite}
                      </div>
                    </div>
