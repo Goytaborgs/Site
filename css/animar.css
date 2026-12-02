@@ -1,0 +1,33 @@
+/* Alterações para a aba de membros */
+.card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1.5px);
+  opacity: 0.6;
+  transform: scale(1.005);
+  transition: transform 0.13s ease-in-out;
+}
+/* Estilo para membros comuns e ex-capitães */
+.card-normal {
+  border: 2px solid var(--primary-bg);
+  background-color: #f8faf8;
+}
+
+.card-normal .card-footer {
+  background-color: var(--primary-bg);
+}
+
+/* Estilo de destaque para capitães atuais */
+.card-capitao {
+  border: 2px solid #ffee00;
+  background-color: #fefbd4;
+}
+
+.card-capitao .card-footer {
+  background-color: #ecdd0a;
+}
+
+/* Ajusta a cor dos ícones para escuro no rodapé amarelo (melhor contraste) */
+.card-capitao .card-footer a {
+  color: #212529 !important;
+}
+
