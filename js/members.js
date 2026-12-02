@@ -50,7 +50,7 @@ $(function () {
         poswrite = "<p class='mb-1'>" + dados[2] + "</p>\n";
       }
 
-      if (dados[2].toLowerCase().includes("capitã") || dados[2].toLowerCase().includes("capitão")) {
+      if (!dados[2].toLowerCase().includes("ex")&&(dados[2].toLowerCase().includes("orientador") || dados[2].toLowerCase().includes("capitã") || dados[2].toLowerCase().includes("capitão"))) {
         cardClass = "card-capitao";
       } else {
         cardClass = "card-normal";
