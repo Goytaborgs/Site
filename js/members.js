@@ -11,7 +11,7 @@ $(function () {
   var lines;
   var line;
   var imgSrc;
-  var defaultImg = "images/svg/logo 1.svg"; // troque pelo caminho da sua imagem padrão
+  var defaultImg = "images/membros/default.jpg"; // troque pelo caminho da sua imagem padrão
 
   for (t = 0; t <= gbl_text.length; t++) {
     lines = gbl_text[t].split("\n");
