@@ -1,62 +1,61 @@
-//    NOME     |               CARGO                  |               Curso               | Entrou | Saiu | caminho da imagem | instagram
+// NOME | CARGO | Capitania | Curso | Entrou | Saiu | caminho da imagem | redes |
 gbl_text = [
-  `
-Revair Mendes | Gestão | Orientador | | 2017 | | | |
-Yasmin Barcelos Rangel |Software | Capitã Geral | Engenharia da Computação | 2025 | - |  | - |
-Caroline Leal | Mecânica | Vice Capitã Geral| Engenharia Mecânica | 2024 | - |  |
-Carlos Henrique Júnior |  Comunicação | Capitão da Comunicação | Bacharelado em Design | 2025 | - | images/membros/Carlos_Henrique_de_Souza_Júnior.jpg | I:c.hjunior / E:henrique.junior.sf@gmail.com / L:carlos-henrique-de-souza-j%C3%BAnior-1673a2163 |
-Breno Tavares Inacio | Eletrônica | Capitão de Eletrônica | Engenharia Elétrica | 2025 | - | images/membros/Breno_Tavares.jpg | L:brenotavaresinacio E:breno.i@gsuite.iff.edu.br |
-Gustavo Rimes | Gestão | Capitão de Gestão | Engenharia Mecânica | 2024 | - |  |
-Ezequias Fernandes | Mecânica |Capitão da Mecânica | Engenharia Mecânica | 2024 | - |  | - |
-Pedro Thalles | Eletrônica | Capitão dos Rádios Controlados | Engenharia de Controle | 2025 | - | images/membros/Pedro_Thalles.jpg | - |
-Theo Nascimento | Software | Capitão do Software Embarcado | Engenharia de Computação | 2025 | - |  | - |
-Kauã Vieira de Souza Araújo | Software | Capitão do Software Web | Engenharia de Computação | 2026 | - |  | - |
 `
+Revair Mendes | Gestão | Orientador | - | 2017 | - | - | - |
+Yasmin Barcelos Rangel |Software | Capitã Geral | Engenharia da Computação | 2025 | - | - | - |
+Caroline Leal | Mecânica | Vice Capitã Geral| Engenharia Mecânica | 2024 | - | - | - |
+Carlos Henrique Júnior | Comunicação | Capitão da Comunicação | Bacharelado em Design | 2025 | - | images/membros/Carlos_Henrique_de_Souza_Júnior.jpg | I:c.hjunior / E:henrique.junior.sf@gmail.com / L:carlos-henrique-de-souza-j%C3%BAnior-1673a2163 |
+Breno Tavares Inacio | Eletrônica | Capitão de Eletrônica | Engenharia Elétrica | 2025 | - | images/membros/Breno_Tavares.jpg | L:brenotavaresinacio E:breno.i@gsuite.iff.edu.br |
+Gustavo Rimes | Gestão | Capitão de Gestão | Engenharia Mecânica | 2024 | - | - | - |
+Ezequias Fernandes | Mecânica |Capitão da Mecânica | Engenharia Mecânica | 2024 | - | - | - |
+Pedro Thalles | Eletrônica | Capitão dos Rádios Controlados | Engenharia de Controle | 2025 | - | images/membros/Pedro_Thalles.jpg | - |
+Theo Nascimento | Software | Capitão do Software Embarcado | Engenharia de Computação | 2025 | - | - | - |
+Kauã Vieira de Souza Araújo | Software | Capitão do Software Web | Engenharia de Computação | 2026 | - | - | - |
+` 
 ,
 `
-  Wesley Velasco de Carvalho | Eletrônica | | Engenharia de Controle e Automação | 2020 | - | images/membros/Wesley_Velasco.jpg | I:wesley_velasc0 / E:wesley01velasco@gmail.com
-  Julia Ribeiro Baptista | Software | Ex Capitã Geral 2023 - 2024 / Ex Capitã de Software - 2023.2 | Engenharia de Computação | 2022 | - | images/membros/Julia_Baptista.jpg | I:juliabapptista / G:JuhRBaptista / L:júlia-baptista-84b65a232 / E:juliabapptista@gmail.com /
-  Heverton Souza| Software | Ex Capitão de Software | Engenharia de Computação | 2023 | - | images/membros/Heverton_Souza.jpg | I:heverton.souza.01 / G:Heverton-Souza / L:heverton-souza-b29b90208 / E:hevertonsilvadesouza@gmail.com
-  Jander Luiz de Sá | Eletrônica | | Engenharia de Controle e Automação | 2023 | - | images/membros/Jander_de_Sá.jpeg | I:jander_sa / E:desajander@gmail.com
-  Jorge Henrique Lacerda | Software | Ex Capitão Geral  | Engenharia de Controle e Automação | 2023 | - | images/membros/Jorge_Henrique.jpeg | I:jorge_de_lacerda / E:ilacerda.jorge@gsuite.iff.edu.br
-  André Falcão  | Mecânica | | Engenharia Mecânica | 2024 | - | images/membros/André_Falcão.jpg |
-  Erick de Souza Bersot | Comunicação | | Engenharia Elétrica | 2024 | - | images/membros/Erick_De_souza_bersot.jpeg | L:erick-de-souza-bersot-808907197 / E:erickdesouzabersot943@gmail.com
-  Gabriel Nunes | Software | | Engenharia de Computação | 2024 | - | images/membros/Gabriel_Nunes_da_Silva.jpg | I: gabriel__gns
-  Gabrielly Torres | Eletrônica | | Engenharia de Computação | 2024 | - | images/membros/Gabrielly_Torres.jpg |
-  Jônatas Pedro Cardoso Siqueira  | Mecânica | Ex Vice Capitão Geral  | Engenharia Mecânica | 2024 | - | images/membros/Jônatas.jpg | I:jonatas_3ds / L:jônatas-pedro-cardoso-siqueira-692660320
-  Krishna Lotério | Mecânica | | Engenharia de Controle e Automação | 2024 | - |  |
-  Layla Cristine | Comunicação | | Engenharia Elétrica | 2024 | - |  |
-  Nauhan Alves | Software | | Engenharia de Computação | 2024 | - | images/membros/Nauhan_Alves.png | G:Nauzoo / L:nauhanalves
-  Patrick Rangel Pereira | Mecânica | | Engenharia de Controle e Automação | 2024 | - | images/membros/Patrick_Rangel.jpg | L:patrick-rangel-2b262b1aa
-  Paulo Marques | Eletrônica | | Engenharia Elétrica | 2024 | - | images/membros/Paulo_Marques.png | E: Paulo.marques@gsuite.iff.edu.br
-  Yasmin Vithória Fernandes Pessanha | Gestão |  | Licenciatura em Educação Física | 2025 | - | images/membros/Yasmin_Victória.jpg | I:yasmin_crf28 / E:vithoriayasmin2@gmail.com |
-  Júlia Ferreira | Eletrônica | | Engenharia Elétrica | 2025 | - |  | - |
-  Adriele Ferreira Guimarães | Gestão | | Licenciatura em Geografia | 2025 | - |  | - |
-  Gabriel da Silva Souza | Eletrônica | | Engenharia Elétrica | 2025 | - |  | - |
-  Gabriel Gomes | Mecânica | | Engenharia Mecânica | 2025 | - |  | - |
-  Matheus da Silva Pasco | Software | | Engenharia de Computação | 2025 | - |  | - |
-  Marcos Bruno Fernandes | Eletrônica | | Engenharia Elétrica | 2025 | - |  | - |
-  Phablo Abreu da Cruz | Software | | Engenharia de Controle e Automação | 2025 | - |  | I:phablo.abreu L:phablo-abreu-da-cruz-891691303 E:phablo.eng@hotmail.com |
-  Giovanna Lima Barrada | Eletrônica | | Engenharia Elétrica | 2025 | - |  | L:giovanna-barrada E:barradagiovanna@gmail.com |
-  Caio Vinícius | Eletrônica | | Engenharia Elétrica | 2026 | - |  |  |
-  João Marcos Bernardo Gomes | Eletrônica | | Engenharia Elétrica | 2026 | - |  |  |
-  Taiane Kesi | Software | | Engenharia de Computação | 2026 | - |  |  |
-  Maryana Machado | Eletrônica | | Engenharia de Controle e Automação | 2026 | - |  |  |
-  Pâmela Santos | Comunicação | | Design Gráfico | 2026 | - |  |  |
-  João Gabriel Batista | Comunicação | | Licenciatura em Química | 2026 | - |  |  |
-  Brian Peres Nogueira | Mecânica | | Engenharia Mecânica | 2026 | - |  |  |
-  Carolina Ribeiro de Souza | Mecânica | | Engenharia de Controle e Automação | 2026 | - |  |  |
-  Fernanda Panisset | Mecânica | | Engenharia Mecânica | 2026 | - |  |  |
-  Gustavo Cândido | Mecânica | | Engenharia de Controle e Automação | 2026 | - |  |  |
-  Maria Luiza da Silva | Mecânica | | Engenharia Mecânica | 2026 | - |  |  |
-  Nicolas Carusi | Mecânica | | Engenharia Mecânica | 2026 | - |  |  |
-  Davi Ramos | Software | | Engenharia de Controle e Automação | 2026 | - |  | - |
-  Breno Rangel | Software | | Engenharia de Computação | 2026 | - | | - | 
-  Miria de Souza Rangel | Software | | Engenharia de Computação | 2026 | - |  | - |
+Wesley Velasco de Carvalho | Eletrônica | - | Engenharia de Controle e Automação | 2020 | - | images/membros/Wesley_Velasco.jpg | I:wesley_velasc0 / E:wesley01velasco@gmail.com |
+Julia Ribeiro Baptista | Software | Ex Capitã Geral 2023 - 2024 / Ex Capitã de Software - 2023.2 | Engenharia de Computação | 2022 | - | images/membros/Julia_Baptista.jpg | I:juliabapptista / G:JuhRBaptista / L:júlia-baptista-84b65a232 / E:juliabapptista@gmail.com / |
+Heverton Souza| Software | Ex Capitão de Software | Engenharia de Computação | 2023 | - | images/membros/Heverton_Souza.jpg | I:heverton.souza.01 / G:Heverton-Souza / L:heverton-souza-b29b90208 / E:hevertonsilvadesouza@gmail.com |
+Jander Luiz de Sá | Eletrônica | - | Engenharia de Controle e Automação | 2023 | - | images/membros/Jander_de_Sá.jpeg | I:jander_sa / E:desajander@gmail.com |
+Jorge Henrique Lacerda | Software | Ex Capitão Geral | Engenharia de Controle e Automação | 2023 | - | images/membros/Jorge_Henrique.jpeg | I:jorge_de_lacerda / E:ilacerda.jorge@gsuite.iff.edu.br |
+André Falcão | Mecânica | - | Engenharia Mecânica | 2024 | - | images/membros/André_Falcão.jpg | - |
+Erick de Souza Bersot | Comunicação | - | Engenharia Elétrica | 2024 | - | images/membros/Erick_De_souza_bersot.jpeg | L:erick-de-souza-bersot-808907197 / E:erickdesouzabersot943@gmail.com |
+Gabriel Nunes | Software | - | Engenharia de Computação | 2024 | - | images/membros/Gabriel_Nunes_da_Silva.jpg | I: gabriel__gns |
+Gabrielly Torres | Eletrônica | - | Engenharia de Computação | 2024 | - | images/membros/Gabrielly_Torres.jpg | - |
+Jônatas Pedro Cardoso Siqueira | Mecânica | Ex Vice Capitão Geral | Engenharia Mecânica | 2024 | - | images/membros/Jônatas.jpg | I:jonatas_3ds / L:jônatas-pedro-cardoso-siqueira-692660320 |
+Krishna Lotério | Mecânica | - | Engenharia de Controle e Automação | 2024 | - | - | - |
+Layla Cristine | Comunicação | - | Engenharia Elétrica | 2024 | - | - | - |
+Nauhan Alves | Software | - | Engenharia de Computação | 2024 | - | images/membros/Nauhan_Alves.png | G:Nauzoo / L:nauhanalves |
+Patrick Rangel Pereira | Mecânica | - | Engenharia de Controle e Automação | 2024 | - | images/membros/Patrick_Rangel.jpg | L:patrick-rangel-2b262b1aa |
+Paulo Marques | Eletrônica | - | Engenharia Elétrica | 2024 | - | images/membros/Paulo_Marques.png | E: Paulo.marques@gsuite.iff.edu.br |
+Yasmin Vithória Fernandes Pessanha | Gestão | - | Licenciatura em Educação Física | 2025 | - | images/membros/Yasmin_Victória.jpg | I:yasmin_crf28 / E:vithoriayasmin2@gmail.com |
+Júlia Ferreira | Eletrônica | - | Engenharia Elétrica | 2025 | - | - | - |
+Adriele Ferreira Guimarães | Gestão | - | Licenciatura em Geografia | 2025 | - | - | - |
+Gabriel da Silva Souza | Eletrônica | - | Engenharia Elétrica | 2025 | - | - | - |
+Gabriel Gomes | Mecânica | - | Engenharia Mecânica | 2025 | - | - | - |
+Matheus da Silva Pasco | Software | - | Engenharia de Computação | 2025 | - | - | - |
+Marcos Bruno Fernandes | Eletrônica | - | Engenharia Elétrica | 2025 | - | - | - |
+Phablo Abreu da Cruz | Software | - | Engenharia de Controle e Automação | 2025 | - | - | I:phablo.abreu L:phablo-abreu-da-cruz-891691303 E:phablo.eng@hotmail.com |
+Giovanna Lima Barrada | Eletrônica | - | Engenharia Elétrica | 2025 | - | - | L:giovanna-barrada E:barradagiovanna@gmail.com |
+Caio Vinícius | Eletrônica | - | Engenharia Elétrica | 2026 | - | - | - |
+João Marcos Bernardo Gomes | Eletrônica | - | Engenharia Elétrica | 2026 | - | - | - |
+Taiane Kesi | Software | - | Engenharia de Computação | 2026 | - | - | - |
+Maryana Machado | Eletrônica | - | Engenharia de Controle e Automação | 2026 | - | - | - |
+Pâmela Santos | Comunicação | - | Design Gráfico | 2026 | - | - | - |
+João Gabriel Batista | Comunicação | - | Licenciatura em Química | 2026 | - | - | - |
+Brian Peres Nogueira | Mecânica | - | Engenharia Mecânica | 2026 | - | - | - |
+Carolina Ribeiro de Souza | Mecânica | - | Engenharia de Controle e Automação | 2026 | - | - | - |
+Fernanda Panisset | Mecânica | - | Engenharia Mecânica | 2026 | - | - | - |
+Gustavo Cândido | Mecânica | - | Engenharia de Controle e Automação | 2026 | - | - | - |
+Maria Luiza da Silva | Mecânica | - | Engenharia Mecânica | 2026 | - | - | - |
+Nicolas Carusi | Mecânica | - | Engenharia de Mecânica | 2026 | - | - | - |
+Davi Ramos | Software | - | Engenharia de Controle e Automação | 2026 | - | - | - |
+Breno Rangel | Software | - | Engenharia de Computação | 2026 | - | - | - |
+Miria de Souza Rangel | Software | - | Engenharia de Computação | 2026 | - | - | - |
 `,
 ];
-// Breno Rangel
-//
+
 
 
 // Felipe Roen | Eletrônica | Ex Capitão de Eletrônica 2018 - 2021 | Engenharia de Computação | 2018 | - |  | I:feliperoen
