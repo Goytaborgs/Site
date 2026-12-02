@@ -103,7 +103,7 @@ $(function () {
         <li class="list-inline-item text-center tmli w-25 m-0">
           <div class="cardt">
             <div class="imgt2 text-center">
-              <img id="premiocard" class="img-fluid h-100" src="${foto}" alt="${nome}">
+              <img class="img-fluid h-100" src="${foto}" alt="${nome}">
             </div>
             <div class="event-date badge bg-dark ">${data}</div>
             <div class="px-4 items2">
