@@ -29,7 +29,7 @@ Kauã Vieira de Souza Araújo | Software | Capitão do Software Web | Engenharia
   Nauhan Alves | Software | | Engenharia de Computação | 2024 | - | images/membros/Nauhan_Alves.png | G:Nauzoo / L:nauhanalves
   Patrick Rangel Pereira | Mecânica | | Engenharia de Controle e Automação | 2024 | - | images/membros/Patrick_Rangel.jpg | L:patrick-rangel-2b262b1aa
   Paulo Marques | Eletrônica | | Engenharia Elétrica | 2024 | - | images/membros/Paulo_Marques.png | E: Paulo.marques@gsuite.iff.edu.br
-  Yasmin Vithória Fernandes Pessanha | | Gestão | Licenciatura em Educação Física | 2025 | - | images/membros/Yasmin_Victória.jpg | I:yasmin_crf28 / E:vithoriayasmin2@gmail.com |
+  Yasmin Vithória Fernandes Pessanha | Gestão |  | Licenciatura em Educação Física | 2025 | - | images/membros/Yasmin_Victória.jpg | I:yasmin_crf28 / E:vithoriayasmin2@gmail.com |
   Júlia Ferreira | Eletrônica | | Engenharia Elétrica | 2025 | - |  | - |
   Adriele Ferreira Guimarães | Gestão | | Licenciatura em Geografia | 2025 | - |  | - |
   Gabriel da Silva Souza | Eletrônica | | Engenharia Elétrica | 2025 | - |  | - |
