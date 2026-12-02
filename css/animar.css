@@ -31,3 +31,11 @@
   color: #212529 !important;
 }
 
+/*Premiacoes*/
+
+.cardt:hover {
+  transform: translateY(-1.5px);
+  transform: scale(1.005);
+  transition: transform 0.17s ease-in-out;
+}
+
