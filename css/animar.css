@@ -33,7 +33,7 @@
 
 /*Premiacoes*/
 
-.premiocard:hover {
+#premiocard:hover {
   transform: scale(1.005);
   transition: transform 0.17s ease-in-out;
 }
