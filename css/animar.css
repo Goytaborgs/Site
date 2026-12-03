@@ -1,8 +1,7 @@
-/* Alterações para a aba de membros */
 .card:hover {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   transform: translateY(-1.5px);
-  opacity: 0.95;
+  opacity: 0.6;
   transform: scale(1.005);
   transition: transform 0.13s ease-in-out;
 }
@@ -19,7 +18,7 @@
 /* Estilo de destaque para capitães atuais */
 .card-capitao {
   border: 2px solid #ffee00;
-  background-color: #fffeee;
+  background-color: #fefbd4;
 }
 
 .card-capitao .card-footer {
@@ -31,10 +30,26 @@
   color: #212529 !important;
 }
 
-/*Premiacoes*/
-
-#premiocard:hover {
-  transform: scale(1.005);
-  transition: transform 0.17s ease-in-out;
+.card.excom {
+  opacity: 0.88;
+  border-color: #292929;
+}
+.card-excom .card-footer {
+  background-color: #292929;
 }
 
+.card.excap {
+  border-color: #480986;
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35);
+}
+.card-excap .card-footer {
+  background-color: #480986;
+}
+
+.card.ataxcap {
+  border-color: #20a100;
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35);
+}
+.card-ataxcap .card-footer {
+  background-color: #20a100;
+}
