@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerenciador da Pasta Listas (GitHub)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 20px; background: #0d1117; color: #c9d1d9; max-width: 1400px; margin: 0 auto; }
+    .header-box { background: #161b22; padding: 16px; border-radius: 8px; border: 1px solid #30363d; margin-bottom: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .abas { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid #30363d; padding-bottom: 10px; flex-wrap: wrap; }
+    .aba { background: #21262d; color: #8b949e; border: 1px solid #30363d; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .aba:hover { color: #f0f6fc; background: #30363d; }
+    .aba.ativa { background: #1f6feb; color: #ffffff; border-color: #388bfd; }
+    .table-wrap { overflow-x: auto; border: 1px solid #30363d; border-radius: 8px; background: #161b22; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    th, td { border-bottom: 1px solid #30363d; padding: 10px; text-align: left; vertical-align: middle; }
+    th { background: #21262d; color: #f0f6fc; font-size: 13px; white-space: nowrap; }
+    input[type="text"] { background: #0d1117; color: #c9d1d9; border: 1px solid #30363d; padding: 7px 9px; border-radius: 6px; width: 100%; box-sizing: border-box; font-size: 14px; min-width: 110px; }
+    input[type="text"]:focus { border-color: #58a6ff; outline: none; }
+    .linha-divisor { background: #1c2431; }
+    .linha-divisor input { font-weight: bold; color: #58a6ff; }
+    button { padding: 8px 14px; cursor: pointer; border: 1px solid rgba(240,246,252,0.1); border-radius: 6px; font-weight: 600; font-size: 13px; transition: 0.2s; }
+    .btn-connect { background: #238636; color: white; font-size: 14px; }
+    .btn-connect:hover { background: #2ea043; }
+    .btn-add { background: #30363d; color: #f0f6fc; }
+    .btn-add:hover:not(:disabled) { background: #484f58; }
+    .btn-div { background: #1f6feb; color: white; }
+    .btn-div:hover:not(:disabled) { background: #388bfd; }
+    .btn-move { background: #21262d; color: #c9d1d9; padding: 4px 8px; }
+    .btn-move:hover:not(:disabled) { background: #30363d; }
+    .btn-move:disabled, button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-del { background: #da3633; color: white; }
+    .btn-del:hover { background: #f85149; }
+    .btn-save { background: #8957e5; color: white; margin-left: auto; }
+    .btn-save:hover:not(:disabled) { background: #a371f7; }
+    .btn-copy { background: #21262d; color: #f0f6fc; }
+    .btn-copy:hover:not(:disabled) { background: #30363d; }
+    .status-salvo { color: #3fb950; font-weight: bold; font-size: 13px; display: none; }
+    .status-pendente { color: #d29922; font-weight: bold; font-size: 13px; display: none; }
+    .preview-img { width: 38px; height: 38px; object-fit: cover; border-radius: 4px; border: 1px solid #30363d; background: #0d1117; display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="header-box">
+    <button class="btn-connect" onclick="carregarArquivosAdjacentes()">🔄 Carregar Listas</button>
+
+    <button class="btn-add" id="btnAdd" onclick="adicionarLinha(false)" disabled>+ Nova Linha</button>
+    <button class="btn-div" id="btnDiv" onclick="adicionarLinha(true)" disabled>+ Divisor (###)</button>
+
+    <span id="msgPendente" class="status-pendente">● Alterações não exportadas</span>
+    <span id="msgSalvo" class="status-salvo">✔ Pronto!</span>
+
+    <button class="btn-copy" id="btnCopy" onclick="copiarCodigoJS()" disabled>📋 Copiar .js</button>
+    <button class="btn-save" id="btnSave" onclick="baixarArquivoJS()" disabled>⬇️ Baixar .js</button>
+  </div>
+
+  <div class="abas" id="containerAbas"></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead id="cabecalhoTabela">
+        <tr>
+          <th style="width: 85px;">Ordem</th>
+          <th>Dados</th>
+          <th style="width: 75px;">Ação</th>
+        </tr>
+      </thead>
+      <tbody id="corpoTabela">
+        <tr>
+          <td colspan="3" style="text-align:center; padding: 40px; color: #8b949e;">
+            Carregando arquivos adjacentes...
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const PASTA_LISTAS = "./";
+
+    const configColunas = {
+      "lojalista.js": ["Produto", "Preço", "Imagem", "Link de Compra"],
+      "membroslista.js": ["Nome", "Cargo", "Capitania", "Curso", "Entrada", "Saída", "Imagem", "Redes"],
+      "premioslista.js": ["Nome", "Ano", "Imagem", "Prêmios"],
+      "projetoslista.js": ["Categoria", "Controle", "Nome", "Imagem", "Troféus", "Descrição"]
+    };
+
+    const arquivosConhecidos = Object.keys(configColunas);
+
+    let dadosArquivos = {};
+    let varsArquivos = {};
+    let alteracoesPendentes = {};
+    let arquivoAtivo = null;
+
+    window.addEventListener("beforeunload", (event) => {
+      if (temAlteracoesPendentes()) {
+        event.preventDefault();
+        event.returnValue = "";
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      carregarArquivosAdjacentes(true);
+    });
+
+    function temAlteracoesPendentes() {
+      return Object.values(alteracoesPendentes).some(Boolean);
+    }
+
+    function marcarAlterado(nomeArquivo) {
+      if (!nomeArquivo) return;
+      alteracoesPendentes[nomeArquivo] = true;
+      atualizarIndicadorSalvo();
+    }
+
+    function atualizarIndicadorSalvo() {
+      const pendenteEl = document.getElementById("msgPendente");
+      const estaPendente = Boolean(arquivoAtivo && alteracoesPendentes[arquivoAtivo]);
+      pendenteEl.style.display = estaPendente ? "inline" : "none";
+    }
+
+    function mostrarAviso(texto) {
+      const msg = document.getElementById("msgSalvo");
+      msg.innerText = `✔ ${texto}`;
+      msg.style.display = "inline";
+      setTimeout(() => {
+        msg.style.display = "none";
+      }, 3000);
+    }
+
+    function obterColunasDoArquivo(nome, itens = []) {
+      if (configColunas[nome]) {
+        return configColunas[nome];
+      }
+      let maxCampos = 4;
+      for (const item of itens) {
+        if (item.tipo === "item" && Array.isArray(item.campos)) {
+          maxCampos = Math.max(maxCampos, item.campos.length);
+        }
+      }
+      return Array.from({ length: maxCampos }, (_, idx) => `Coluna ${idx + 1}`);
+    }
+
+    function indiceColunaImagem(colunas) {
+      const idx = colunas.findIndex(col => /imagem|foto|img/i.test(col));
+      return idx >= 0 ? idx : 2;
+    }
+
+    // Varre os arquivos conhecidos e carrega todos os que possuem gbl_text (ou variável padrão)
+    async function carregarArquivosAdjacentes(silencioso = false) {
+      if (!silencioso && temAlteracoesPendentes()) {
+        const prosseguir = confirm("Existem alterações não exportadas. Deseja recarregar os arquivos e descartar as alterações atuais?");
+        if (!prosseguir) return;
+      }
+
+      dadosArquivos = {};
+      varsArquivos = {};
+      alteracoesPendentes = {};
+
+      const encontrados = [];
+
+      for (const nome of arquivosConhecidos) {
+        try {
+          const url = `${PASTA_LISTAS}${nome}?v=${Date.now()}`;
+          const resp = await fetch(url, { cache: "no-store" });
+          if (!resp.ok) continue;
+
+          const texto = await resp.text();
+          const temGblText = /\bgbl_text\b/.test(texto);
+
+          if (temGblText || configColunas[nome]) {
+            interpretarConteudo(nome, texto, temGblText);
+            alteracoesPendentes[nome] = false;
+            encontrados.push(nome);
+          }
+        } catch (err) {
+          console.warn(`Não foi possível carregar ${nome}:`, err);
+        }
+      }
+
+      if (encontrados.length === 0) {
+        document.getElementById("corpoTabela").innerHTML = `
+          <tr>
+            <td colspan="3" style="text-align:center; padding: 40px; color: #f85149;">
+              Nenhum arquivo .js com <code>gbl_text</code> foi encontrado na pasta atual.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      renderizarAbas(encontrados);
+      selecionarAba(encontrados[0], true);
+
+      document.getElementById("btnAdd").disabled = false;
+      document.getElementById("btnDiv").disabled = false;
+      document.getElementById("btnCopy").disabled = false;
+      document.getElementById("btnSave").disabled = false;
+    }
+
+    function extrairBlocoTemplate(conteudoJS) {
+      const primeiraCrase = conteudoJS.indexOf("`");
+      const ultimaCrase = conteudoJS.lastIndexOf("`");
+      if (primeiraCrase !== -1 && ultimaCrase > primeiraCrase) {
+        return conteudoJS.slice(primeiraCrase + 1, ultimaCrase);
+      }
+
+      const matchAspas = conteudoJS.match(/(?:var|let|const)\s+[a-zA-Z0-9_$]+\s*=\s*\[?\s*(['"])([\s\S]*?)\1\s*\]?\s*;?/);
+      return matchAspas ? matchAspas[2] : "";
+    }
+
+    function achatarChaves(texto) {
+      let resultado = "";
+      let dentroChaves = 0;
+
+      for (let i = 0; i < texto.length; i++) {
+        const ch = texto[i];
+
+        if (ch === "{") {
+          dentroChaves++;
+          continue;
+        }
+        if (ch === "}") {
+          dentroChaves = Math.max(0, dentroChaves - 1);
+          continue;
+        }
+
+        if (dentroChaves > 0 && (ch === "\r" || ch === "\n")) {
+          if (ch === "\r" && texto[i + 1] === "\n") i++;
+          resultado += " ";
+          continue;
+        }
+
+        resultado += ch;
+      }
+
+      return resultado.replace(/\s{2,}/g, " ").trim();
+    }
+
+    function separarLinhasForaDasChaves(blocoTexto) {
+      const linhas = [];
+      let atual = "";
+      let dentroChaves = 0;
+
+      for (let i = 0; i < blocoTexto.length; i++) {
+        const ch = blocoTexto[i];
+
+        if (ch === "{") {
+          dentroChaves++;
+          atual += ch;
+        } else if (ch === "}") {
+          dentroChaves = Math.max(0, dentroChaves - 1);
+          atual += ch;
+        } else if (ch === "\r" && blocoTexto[i + 1] === "\n") {
+          if (dentroChaves > 0) {
+            atual += " ";
+          } else {
+            linhas.push(atual);
+            atual = "";
+          }
+          i++;
+        } else if (ch === "\n" || ch === "\r") {
+          if (dentroChaves > 0) {
+            atual += " ";
+          } else {
+            linhas.push(atual);
+            atual = "";
+          }
+        } else {
+          atual += ch;
+        }
+      }
+
+      if (atual.length > 0) {
+        linhas.push(atual);
+      }
+
+      return linhas;
+    }
+
+    function interpretarConteudo(nome, conteudoJS, forcarGblText = false) {
+      const matchVar = conteudoJS.match(/(?:var|let|const)\s+([a-zA-Z0-9_$]+)\s*=/);
+      varsArquivos[nome] = forcarGblText ? "gbl_text" : (matchVar ? matchVar[1] : "gbl_text");
+
+      const colunasEsperadas = configColunas[nome] || null;
+      const blocoTexto = extrairBlocoTemplate(conteudoJS);
+
+      if (!blocoTexto) {
+        dadosArquivos[nome] = [];
+        return;
+      }
+
+      dadosArquivos[nome] = separarLinhasForaDasChaves(blocoTexto)
+        .map(l => l.trim())
+        .filter(l => l !== "")
+        .map(l => {
+          if (l.startsWith("###")) {
+            return {
+              tipo: "divisor",
+              texto: achatarChaves(l.replace(/^###\s*/, ""))
+            };
+          }
+
+          let partes = l.split("|").map(p => achatarChaves(p));
+          if (partes.length > 1 && partes[partes.length - 1] === "") {
+            partes.pop();
+          }
+
+          if (colunasEsperadas) {
+            const totalCols = colunasEsperadas.length;
+            if (partes.length > totalCols) {
+              const cabeca = partes.slice(0, totalCols - 1);
+              const cauda = partes.slice(totalCols - 1).join(" | ");
+              partes = [...cabeca, cauda];
+            } else {
+              while (partes.length < totalCols) {
+                partes.push("");
+              }
+            }
+          }
+
+          return {
+            tipo: "item",
+            campos: partes
+          };
+        });
+    }
+
+    function renderizarAbas(nomes) {
+      const container = document.getElementById("containerAbas");
+      container.innerHTML = "";
+      nomes.sort().forEach(nome => {
+        const btn = document.createElement("button");
+        btn.className = "aba";
+        btn.id = "aba-" + nome;
+        btn.innerText = nome;
+        btn.onclick = () => selecionarAba(nome);
+        container.appendChild(btn);
+      });
+    }
+
+    function selecionarAba(nome, forcar = false) {
+      if (!forcar && arquivoAtivo && arquivoAtivo !== nome && alteracoesPendentes[arquivoAtivo]) {
+        const trocar = confirm(`O arquivo "${arquivoAtivo}" tem alterações não exportadas. Deseja trocar de aba mesmo assim?`);
+        if (!trocar) return;
+      }
+
+      arquivoAtivo = nome;
+
+      document.querySelectorAll(".aba").forEach(el => el.classList.remove("ativa"));
+      const abaAtual = document.getElementById("aba-" + nome);
+      if (abaAtual) abaAtual.classList.add("ativa");
+
+      const colunas = obterColunasDoArquivo(nome, dadosArquivos[nome] || []);
+      renderizarCabecalho(colunas);
+      renderizarTabela(colunas);
+      atualizarIndicadorSalvo();
+    }
+
+    function renderizarCabecalho(colunas) {
+      const thead = document.getElementById("cabecalhoTabela");
+      const tr = document.createElement("tr");
+
+      const thOrdem = document.createElement("th");
+      thOrdem.style.width = "85px";
+      thOrdem.innerText = "Ordem";
+      tr.appendChild(thOrdem);
+
+      const idxImg = indiceColunaImagem(colunas);
+
+      colunas.forEach((nomeCol, idx) => {
+        const th = document.createElement("th");
+        th.innerText = nomeCol;
+        tr.appendChild(th);
+
+        if (idx === idxImg) {
+          const thFoto = document.createElement("th");
+          thFoto.style.width = "54px";
+          thFoto.innerText = "Foto";
+          tr.appendChild(thFoto);
+        }
+      });
+
+      const thAcao = document.createElement("th");
+      thAcao.style.width = "75px";
+      thAcao.innerText = "Ação";
+      tr.appendChild(thAcao);
+
+      thead.innerHTML = "";
+      thead.appendChild(tr);
+    }
+
+    function montarSrcImagem(caminho) {
+      const limpo = (caminho || "").trim();
+      if (!limpo) return "";
+      if (/^(https?:\/\/|data:|blob:|\.\.\/|\/)/i.test(limpo)) {
+        return limpo;
+      }
+      return `../${limpo}`;
+    }
+
+    function renderizarTabela(colunasInformadas = null) {
+      const tbody = document.getElementById("corpoTabela");
+      tbody.innerHTML = "";
+
+      const itens = dadosArquivos[arquivoAtivo] || [];
+      const colunas = colunasInformadas || obterColunasDoArquivo(arquivoAtivo, itens);
+      const idxImg = indiceColunaImagem(colunas);
+      const totalColunasVisiveis = colunas.length + 3;
+
+      if (itens.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = totalColunasVisiveis;
+        td.style.textAlign = "center";
+        td.style.padding = "20px";
+        td.innerText = 'Arquivo vazio. Clique em "+ Nova Linha" para começar.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      itens.forEach((item, i) => {
+        const tr = document.createElement("tr");
+
+        const tdOrdem = document.createElement("td");
+        const btnSubir = document.createElement("button");
+        btnSubir.className = "btn-move";
+        btnSubir.innerText = "▲";
+        btnSubir.disabled = i === 0;
+        btnSubir.onclick = () => moverLinha(i, -1);
+
+        const btnDescer = document.createElement("button");
+        btnDescer.className = "btn-move";
+        btnDescer.innerText = "▼";
+        btnDescer.disabled = i === itens.length - 1;
+        btnDescer.onclick = () => moverLinha(i, 1);
+
+        tdOrdem.appendChild(btnSubir);
+        tdOrdem.appendChild(document.createTextNode(" "));
+        tdOrdem.appendChild(btnDescer);
+        tr.appendChild(tdOrdem);
+
+        if (item.tipo === "divisor") {
+          tr.className = "linha-divisor";
+          const tdTexto = document.createElement("td");
+          tdTexto.colSpan = colunas.length + 1;
+
+          const inputDiv = document.createElement("input");
+          inputDiv.type = "text";
+          inputDiv.value = item.texto || "";
+          inputDiv.oninput = (e) => {
+            item.texto = e.target.value;
+            marcarAlterado(arquivoAtivo);
+          };
+
+          tdTexto.appendChild(inputDiv);
+          tr.appendChild(tdTexto);
+        } else {
+          if (!Array.isArray(item.campos)) {
+            item.campos = [];
+          }
+          while (item.campos.length < colunas.length) {
+            item.campos.push("");
+          }
+
+          let imgPreview = null;
+
+          colunas.forEach((_, colIdx) => {
+            const td = document.createElement("td");
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = item.campos[colIdx] ?? "";
+
+            input.oninput = (e) => {
+              item.campos[colIdx] = e.target.value;
+              marcarAlterado(arquivoAtivo);
+              if (colIdx === idxImg && imgPreview) {
+                const novoSrc = montarSrcImagem(e.target.value);
+                imgPreview.src = novoSrc;
+                imgPreview.style.opacity = novoSrc ? "1" : "0.2";
+              }
+            };
+
+            td.appendChild(input);
+            tr.appendChild(td);
+
+            if (colIdx === idxImg) {
+              const tdFoto = document.createElement("td");
+              imgPreview = document.createElement("img");
+              imgPreview.className = "preview-img";
+              const srcInicial = montarSrcImagem(item.campos[colIdx]);
+              if (srcInicial) {
+                imgPreview.src = srcInicial;
+              } else {
+                imgPreview.style.opacity = "0.2";
+              }
+              imgPreview.onerror = () => {
+                imgPreview.style.opacity = "0.2";
+              };
+              imgPreview.onload = () => {
+                imgPreview.style.opacity = "1";
+              };
+              tdFoto.appendChild(imgPreview);
+              tr.appendChild(tdFoto);
+            }
+          });
+        }
+
+        const tdAcao = document.createElement("td");
+        const btnDel = document.createElement("button");
+        btnDel.className = "btn-del";
+        btnDel.innerText = "Excluir";
+        btnDel.onclick = () => deletarLinha(i);
+        tdAcao.appendChild(btnDel);
+        tr.appendChild(tdAcao);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function moverLinha(index, direcao) {
+      const itens = dadosArquivos[arquivoAtivo];
+      const novoIndex = index + direcao;
+      if (!itens || novoIndex < 0 || novoIndex >= itens.length) return;
+      [itens[index], itens[novoIndex]] = [itens[novoIndex], itens[index]];
+      marcarAlterado(arquivoAtivo);
+      renderizarTabela();
+    }
+
+    function adicionarLinha(isDivisor) {
+      if (!arquivoAtivo) return;
+      if (!dadosArquivos[arquivoAtivo]) {
+        dadosArquivos[arquivoAtivo] = [];
+      }
+
+      if (isDivisor) {
+        dadosArquivos[arquivoAtivo].push({ tipo: "divisor", texto: "Novo Título de Seção" });
+      } else {
+        const colunas = obterColunasDoArquivo(arquivoAtivo, dadosArquivos[arquivoAtivo]);
+        const idxImg = indiceColunaImagem(colunas);
+        const campos = colunas.map((_, idx) => (idx === idxImg ? "images/" : ""));
+        dadosArquivos[arquivoAtivo].push({ tipo: "item", campos });
+      }
+
+      marcarAlterado(arquivoAtivo);
+      renderizarTabela();
+    }
+
+    function deletarLinha(index) {
+      if (!arquivoAtivo || !dadosArquivos[arquivoAtivo]) return;
+      dadosArquivos[arquivoAtivo].splice(index, 1);
+      marcarAlterado(arquivoAtivo);
+      renderizarTabela();
+    }
+
+    function escaparCrase(texto) {
+      return String(texto ?? "").replace(/`/g, "\\`");
+    }
+
+    function gerarConteudoJS(nomeArquivo) {
+      const itens = dadosArquivos[nomeArquivo] || [];
+      const varNome = varsArquivos[nomeArquivo] || "gbl_text";
+      const colunas = obterColunasDoArquivo(nomeArquivo, itens);
+
+      const linhasFormatadas = itens.map(item => {
+        if (item.tipo === "divisor") {
+          return `  ### ${escaparCrase((item.texto || "").trim())}`;
+        }
+        const valores = Array.from({ length: colunas.length }, (_, idx) =>
+          escaparCrase(((item.campos && item.campos[idx]) || "").trim())
+        );
+        return `  ${valores.join(" | ")} |`;
+      });
+
+      return `var ${varNome} = [\n  \`\n${linhasFormatadas.join("\n")}\n  \`\n];\n`;
+    }
+
+    async function copiarCodigoJS() {
+      if (!arquivoAtivo) return;
+      const conteudo = gerarConteudoJS(arquivoAtivo);
+      try {
+        await navigator.clipboard.writeText(conteudo);
+        alteracoesPendentes[arquivoAtivo] = false;
+        atualizarIndicadorSalvo();
+        mostrarAviso(`${arquivoAtivo} copiado!`);
+      } catch (err) {
+        alert("Não foi possível copiar automaticamente. Use o botão Baixar .js.");
+        console.error(err);
+      }
+    }
+
+    function baixarArquivoJS() {
+      if (!arquivoAtivo) return;
+      const conteudo = gerarConteudoJS(arquivoAtivo);
+      const blob = new Blob([conteudo], { type: "application/javascript;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = arquivoAtivo;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      alteracoesPendentes[arquivoAtivo] = false;
+      atualizarIndicadorSalvo();
+      mostrarAviso(`${arquivoAtivo} baixado!`);
+    }
+  </script>
+
+</body>
+</html>
