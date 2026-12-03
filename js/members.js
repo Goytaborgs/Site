@@ -65,7 +65,7 @@ $(function () {
         areaicon = `<i style='color:#9400D3' class="bi bi-chat-right-dots"></i>`;
       }
 
-      /* Capitanias e classe do card */
+      /* Capitanias e classe do card (lendo apenas a primeira linha/cargo) */
       poswrite = "";
       positions = (dados[2] || "").split("/");
       if (positions.length > 1) {
@@ -76,42 +76,37 @@ $(function () {
         poswrite = "<p class='mb-1'>" + (dados[2] || "").trim() + "</p>\n";
       }
 
-      if (
-        !(dados[2] || "").toLowerCase().includes("ex") &&
-        ((dados[2] || "").toLowerCase().includes("orientador") ||
-          (dados[2] || "").toLowerCase().includes("capitã"))
-      ) {
-        cardClass = "card-capitao";
-      } else {
-        cardClass = "card-normal";
-      }
+      var primeiraLinhaCargo = ((dados[2] || "").split(/[\/\n]/)[0] || "").trim().toLowerCase();
+      var saidaTexto = (dados[5] || "").trim().toLowerCase();
+      var temSaida =
+        saidaTexto !== "" &&
+        saidaTexto !== "-" &&
+        saidaTexto !== "—" &&
+        saidaTexto !== "–" &&
+        saidaTexto !== "atual" &&
+        saidaTexto !== "null" &&
+        saidaTexto !== "undefined";
 
-      // Ex membros
-      if (
-        (dados[2] || "").toLowerCase().includes("ex") &&
-        (!(dados[5] || "").toLowerCase().includes(" ") ||
-          !(dados[5] || "").toLowerCase().includes("-"))
-      ) {
+      var temEx = primeiraLinhaCargo.includes("ex");
+      var ehCapitao =
+        primeiraLinhaCargo.includes("orientador") ||
+        primeiraLinhaCargo.includes("capitã") ||
+        primeiraLinhaCargo.includes("capitão") ||
+        primeiraLinhaCargo.includes("capita") ||
+        primeiraLinhaCargo.includes("capitao");
+
+      // Da condição mais específica (maior) para a mais simples, sobrescrevendo na ordem
+      cardClass = "card-normal";
+
+      if (temEx && ehCapitao && !temSaida) {
+        cardClass = "card-ataxcap";
+      } else if (temEx && ehCapitao && temSaida) {
         cardClass = "card-excap";
-      }
-      if (
-        (!dados[2] || "").toLowerCase().includes("ex") &&
-        (!(dados[5] || "").toLowerCase().includes(" ") ||
-          !(dados[5] || "").toLowerCase().includes("-"))
-      ) {
+      } else if (!temEx && ehCapitao && !temSaida) {
+        cardClass = "card-capitao";
+      } else if (temSaida || temEx) {
         cardClass = "card-excom";
       }
-
-
-      if (
-        (dados[2] || "").toLowerCase().includes("ex") &&
-        ((dados[5] || "").toLowerCase().includes(" ") ||
-        (dados[5] || "").toLowerCase().includes(" - ") ||
-          (dados[5] || "").toLowerCase().includes("-"))
-      ) {
-        cardClass = "card-ataxcap";
-      }
-      
 
       /* Imagem padrão caso não haja dados */
       imgSrc = dados[6] ? dados[6].trim() : "";
