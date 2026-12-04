@@ -149,7 +149,7 @@
       "lojalista.js": ["Produto", "Preço", "Imagem", "Link de Compra"],
       "membroslista.js": ["Nome", "Cargo", "Capitania", "Curso", "Entrada", "Saída", "Imagem", "Redes"],
       "premioslista.js": ["Nome", "Ano", "Imagem", "Prêmios"],
-      "projetoslista.js": ["Categoria", "Controle", "Nome", "Imagem", "Troféus", "Descrição"]
+      "projetoslista.js": ["Categoria", "Controle", "Nome", "Imagem", "Troféus", "Descrição", "Status"]
     };
 
     const ORDEM_CARGOS_MEMBROS = [
@@ -198,6 +198,7 @@
       },
       "projetoslista.js": {
         "Controle": ["rc", "aut"],
+        "Status": ["ativo", "inativo"],
         "Categoria": [
           "Combate - Cupim",
           "Combate - Fairyweight",
@@ -403,6 +404,67 @@
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, " ")
         .trim();
+    }
+
+    function obterStatusProjeto(item) {
+      const raw = String(item?.campos?.[6] ?? "").trim().toLowerCase();
+      return raw === "inativo" ? "inativo" : "ativo";
+    }
+
+    function ehDivisorProjetosAtivos(chave) {
+      return chave === "projetosativos" || chave === "ativos";
+    }
+
+    function ehDivisorProjetosAposentados(chave) {
+      return chave === "projetosaposentados" || chave === "aposentados" || chave === "inativos";
+    }
+
+    // Organiza projetoslista.js nas divisões ###Projetos Ativos e ###Projetos Aposentados preservando a ordem de chegada
+    function organizarProjetosPorStatus(inserirAoFinal = false, itemAlvo = null) {
+      const itens = dadosArquivos["projetoslista.js"];
+      if (!Array.isArray(itens)) return;
+
+      const ativos = [];
+      const aposentados = [];
+      const outrosDivisores = [];
+
+      for (const item of itens) {
+        if (item.tipo === "divisor") {
+          const chave = normalizarChaveSecao(item.texto);
+          if (!ehDivisorProjetosAtivos(chave) && !ehDivisorProjetosAposentados(chave)) {
+            outrosDivisores.push(item);
+          }
+          continue;
+        }
+
+        if (itemAlvo && item === itemAlvo && !inserirAoFinal) {
+          continue;
+        }
+
+        if (obterStatusProjeto(item) === "inativo") {
+          aposentados.push(item);
+        } else {
+          ativos.push(item);
+        }
+      }
+
+      if (itemAlvo) {
+        if (obterStatusProjeto(itemAlvo) === "inativo") {
+          if (!aposentados.includes(itemAlvo)) aposentados.push(itemAlvo);
+        } else {
+          if (!ativos.includes(itemAlvo)) ativos.push(itemAlvo);
+        }
+      }
+
+      const resultado = [
+        { tipo: "divisor", texto: "Projetos Ativos" },
+        ...ativos,
+        { tipo: "divisor", texto: "Projetos Aposentados" },
+        ...aposentados,
+        ...outrosDivisores
+      ];
+
+      dadosArquivos["projetoslista.js"] = resultado;
     }
 
     function possuiDataRealSaida(valorSaida) {
@@ -750,6 +812,9 @@
 
           if (temGblText || configColunas[nome]) {
             interpretarConteudo(nome, texto, temGblText);
+            if (nome === "projetoslista.js") {
+              organizarProjetosPorStatus();
+            }
             alteracoesPendentes[nome] = false;
             encontrados.push(nome);
           }
@@ -910,6 +975,9 @@
               while (partes.length < totalCols) {
                 partes.push("");
               }
+            }
+            if (nome === "projetoslista.js" && !partes[totalCols - 1]) {
+              partes[totalCols - 1] = "ativo";
             }
           }
 
@@ -1092,6 +1160,9 @@
                 } else if (arquivoAtivo === "membroslista.js" && (nomeCol === "Entrada" || nomeCol === "Cargo")) {
                   organizarMembrosAutomaticamente();
                   renderizarTabela();
+                } else if (arquivoAtivo === "projetoslista.js" && nomeCol === "Status") {
+                  organizarProjetosPorStatus(false, item);
+                  renderizarTabela();
                 }
               };
               controleEdicao = select;
@@ -1246,8 +1317,16 @@
       } else {
         const colunas = obterColunasDoArquivo(arquivoAtivo, dadosArquivos[arquivoAtivo]);
         const idxImg = indiceColunaImagem(colunas);
-        const campos = colunas.map((_, idx) => (idx === idxImg ? "images/" : ""));
-        dadosArquivos[arquivoAtivo].push({ tipo: "item", campos });
+        const campos = colunas.map((col, idx) => {
+          if (idx === idxImg) return "images/";
+          if (arquivoAtivo === "projetoslista.js" && col === "Status") return "ativo";
+          return "";
+        });
+        const novoItem = { tipo: "item", campos };
+        dadosArquivos[arquivoAtivo].push(novoItem);
+        if (arquivoAtivo === "projetoslista.js") {
+          organizarProjetosPorStatus(true, novoItem);
+        }
       }
 
       marcarAlterado(arquivoAtivo);
