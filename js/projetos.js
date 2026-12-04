@@ -60,14 +60,12 @@ $(function () {
       var linhaLimpa = lines[line].trim();
       if (!linhaLimpa) continue;
 
-      // A cada ###, inicia uma nova seção
       if (linhaLimpa.startsWith("###")) {
         var tituloDivisor = linhaLimpa.replace(/^###\s*/, "").trim();
         abrirSecao(tituloDivisor);
         continue;
       }
 
-      // Garante uma seção padrão caso haja registros antes do primeiro ###
       if (!secaoAberta) {
         abrirSecao("");
       }
@@ -148,17 +146,19 @@ $(function () {
   container.innerHTML += htmlSaida;
 
   window.atualizarAlternanciaCards = function () {
-    // Alterna os cards visíveis dentro de CADA <section> separadamente
     $(".secao-projetos").each(function () {
       var $secao = $(this);
-      var visiveis = $secao.find(".project-box:visible");
+      var visiveis = $secao.find(".project-box").filter(function () {
+        return $(this).css("display") !== "none";
+      });
 
-      // Se a seção não tiver nenhum card visível, oculta o cabeçalho da seção também
       if (visiveis.length === 0) {
         $secao.hide();
+        $secao.find(".divisor-secao-projetos").closest(".row").hide();
         return;
       } else {
         $secao.show();
+        $secao.find(".divisor-secao-projetos").closest(".row").show();
       }
 
       visiveis.each(function (index) {
