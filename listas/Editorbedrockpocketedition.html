@@ -154,6 +154,13 @@
       "projetoslista.js": ["Categoria", "Controle", "Nome", "Imagem", "Troféus", "Descrição", "Status"]
     };
 
+    const PREFIXO_IMAGEM_POR_ARQUIVO = {
+      "lojalista.js": "images/produtos/",
+      "membroslista.js": "images/membros/",
+      "premioslista.js": "images/premiacoes/",
+      "projetoslista.js": "images/robos/"
+    };
+
     const ORDEM_CARGOS_MEMBROS = [
       "Comunicação",
       "Eletrônica",
@@ -174,7 +181,7 @@
       "premioslista.js": new Set(["Prêmios"])
     };
 
-    // Colunas com lista de anos (ANO_MINIMO_DATA até o ano atual)
+    // Colunas com lista de anos (ANO_MINIMO_DATA até o ano atual seguro)
     const colunasDataDinamica = {
       "membroslista.js": new Set(["Entrada", "Saída"]),
       "premioslista.js": new Set(["Ano"])
@@ -261,6 +268,14 @@
       });
     });
 
+    function obterAnoAtualSeguro() {
+      const anoSistema = new Date().getFullYear();
+      if (!Number.isFinite(anoSistema) || anoSistema < ANO_MINIMO_DATA) {
+        return ANO_MINIMO_DATA;
+      }
+      return anoSistema;
+    }
+
     function formatarOrdinal(numero) {
       return `${numero}º`;
     }
@@ -274,11 +289,11 @@
     }
 
     function possuiColunaNumeroCardinal(nomeArquivo) {
-      return nomeArquivo === "projetoslista.js";
+      return nomeArquivo === "projetoslista.js" || nomeArquivo === "premioslista.js";
     }
 
     function possuiColunaOrdemSetas(nomeArquivo) {
-      return nomeArquivo !== "membroslista.js" && nomeArquivo !== "projetoslista.js";
+      return nomeArquivo !== "membroslista.js";
     }
 
     function removerChavesExternas(texto) {
@@ -290,8 +305,7 @@
     }
 
     function obterListaAnosDinamica() {
-      const anoAtual = new Date().getFullYear();
-      const limiteSuperior = Math.max(ANO_MINIMO_DATA, anoAtual);
+      const limiteSuperior = obterAnoAtualSeguro();
       const anos = [];
       for (let ano = limiteSuperior; ano >= ANO_MINIMO_DATA; ano--) {
         anos.push(String(ano));
@@ -715,6 +729,8 @@
             destino = novoIdxExMembros;
           }
         }
+      } else if (novoIdxMembros >= 0) {
+        destino = novoIdxMembros + 1;
       }
 
       if (destino === null) {
@@ -832,7 +848,6 @@
       const btnSort = document.getElementById("btnSortEntrada");
       const controlePassos = document.getElementById("controlePassos");
       const ehMembros = arquivoAtivo === "membroslista.js";
-      const ocultaPassos = ehMembros || arquivoAtivo === "projetoslista.js";
 
       if (btnSort) {
         btnSort.style.display = ehMembros ? "inline-block" : "none";
@@ -840,7 +855,7 @@
       }
 
       if (controlePassos) {
-        controlePassos.style.display = ocultaPassos ? "none" : "inline-flex";
+        controlePassos.style.display = ehMembros ? "none" : "inline-flex";
       }
     }
 
@@ -885,6 +900,18 @@
     function indiceColunaImagem(colunas) {
       const idx = colunas.findIndex(col => /imagem|foto|img/i.test(col));
       return idx >= 0 ? idx : 2;
+    }
+
+    function calcularProximoNumeroCategoria(itens = []) {
+      let contador = 0;
+      for (const item of itens) {
+        if (item.tipo === "divisor") {
+          contador = 0;
+        } else if (item.tipo === "item") {
+          contador++;
+        }
+      }
+      return contador + 1;
     }
 
     // Varre os arquivos conhecidos e carrega todos os que possuem gbl_text (ou variável padrão)
@@ -1473,6 +1500,15 @@
       sentidoOrdenacaoEntrada = sentidoOrdenacaoEntrada === "asc" ? "desc" : "asc";
     }
 
+    function obterImagemPadraoNovoItem(nomeArquivo, itens = []) {
+      const prefixo = PREFIXO_IMAGEM_POR_ARQUIVO[nomeArquivo] || "images/";
+      if (nomeArquivo === "premioslista.js") {
+        const proximoNumero = calcularProximoNumeroCategoria(itens);
+        return `${prefixo}${proximoNumero}.png`;
+      }
+      return prefixo;
+    }
+
     function adicionarLinha(isDivisor) {
       if (!arquivoAtivo) return;
       if (!dadosArquivos[arquivoAtivo]) {
@@ -1482,17 +1518,29 @@
       if (isDivisor) {
         dadosArquivos[arquivoAtivo].push({ tipo: "divisor", texto: "Novo Título de Seção" });
       } else {
-        const colunas = obterColunasDoArquivo(arquivoAtivo, dadosArquivos[arquivoAtivo]);
+        const listaAtual = dadosArquivos[arquivoAtivo];
+        const colunas = obterColunasDoArquivo(arquivoAtivo, listaAtual);
         const idxImg = indiceColunaImagem(colunas);
+        const imgPadrao = obterImagemPadraoNovoItem(arquivoAtivo, listaAtual);
+        const anoAtualSeguro = String(obterAnoAtualSeguro());
+
         const campos = colunas.map((col, idx) => {
-          if (idx === idxImg) return "images/";
+          if (idx === idxImg) return imgPadrao;
           if (arquivoAtivo === "projetoslista.js" && col === "Status") return "ativo";
+          if (arquivoAtivo === "membroslista.js" && col === "Entrada") return anoAtualSeguro;
+          if (arquivoAtivo === "membroslista.js" && col === "Saída") return "atuante";
+          if (arquivoAtivo === "premioslista.js" && col === "Ano") return anoAtualSeguro;
           return "";
         });
+
         const novoItem = { tipo: "item", campos };
-        dadosArquivos[arquivoAtivo].push(novoItem);
+        listaAtual.push(novoItem);
+
         if (arquivoAtivo === "projetoslista.js") {
           organizarProjetosPorStatus(true, novoItem);
+        } else if (arquivoAtivo === "membroslista.js") {
+          const novoIdx = listaAtual.length - 1;
+          reposicionarMembroPorStatus(novoIdx);
         }
       }
 
