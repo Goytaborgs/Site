@@ -1,25 +1,10 @@
 $(function () {
-  var categoria;
-  var tipo;
-  var nome;
-  var foto;
-  var trofeus;
-  var descricao;
+  var container = document.getElementById("Projetos");
+  if (!container || typeof gbl_text === "undefined" || !Array.isArray(gbl_text)) return;
 
-  var dados;
-  var lines;
-  var line;
-  var t;
-  var i;
-  var listaTrofeus;
-  var trofeuCod;
-  var trofeusWrite = "";
-  var classeCategoria;
-  var classeTipo;
-  var htmlSaida = "";
-
-  var categoriasValidas = ["combate", "corrida", "sumo", "arte", "trekking"];
+  var categoriasValidas = [];
   var tiposValidos = ["aut", "rc"];
+  var statusValidos = ["ativo", "inativo"];
 
   var clipEsquerda = "polygon(0 0, 100% 0, 100% 65%, 70% 100%, 0 100%)";
   var clipDireita = "polygon(0 0, 100% 0, 100% 100%, 30% 100%, 0 65%)";
@@ -27,7 +12,7 @@ $(function () {
   function extrairRegistrosComChaves(textoBruto) {
     var marcadorQuebra = "@@NL@@";
 
-    var textoProtegido = textoBruto.replace(/\{([\s\S]*?)\}/g, function (_, miolo) {
+    var textoProtegido = String(textoBruto).replace(/\{([\s\S]*?)\}/g, function (_, miolo) {
       var limpo = miolo.replace(/\n/g, marcadorQuebra);
       return "{" + limpo + "}";
     });
@@ -46,34 +31,75 @@ $(function () {
     return registros;
   }
 
-  for (t = 0; t < gbl_text.length; t++) {
-    lines = extrairRegistrosComChaves(gbl_text[t]);
+  var htmlSaida = "";
+  var secaoAberta = false;
+  var indiceSecao = 0;
 
-    for (line = 0; line < lines.length; line++) {
-      dados = lines[line].split("|");
+  function fecharSecao() {
+    if (secaoAberta) {
+      htmlSaida += `</section>\n`;
+      secaoAberta = false;
+    }
+  }
 
-      categoria = dados[0] ? dados[0].trim().toLowerCase() : "";
-      tipo = dados[1] ? dados[1].trim().toLowerCase() : "";
-      nome = dados[2] ? dados[2].trim() : "";
-      foto = dados[3] ? dados[3].trim() : "";
-      trofeus = dados[4] ? dados[4].trim() : "";
-      descricao = dados[5]
-        ? dados[5]
-            .trim()
-            .replace(/^\{\s*/, "")
-            .replace(/\s*\}$/, "")
-            .replace(/\s+/g, " ")
-            .trim()
-        : "";
+  function abrirSecao(tituloSecao) {
+    fecharSecao();
+    indiceSecao++;
+    var cabecalhoHtml = tituloSecao
+      ? `<div class="row mb-4"><div class="col-12"><h3 class="divisor-secao-projetos">${tituloSecao}</h3></div></div>`
+      : "";
 
-      classeCategoria = categoriasValidas.indexOf(categoria) !== -1 ? categoria : "";
-      classeTipo = tiposValidos.indexOf(tipo) !== -1 ? tipo : "";
+    htmlSaida += `<section class="secao-projetos" data-secao="${indiceSecao}">\n${cabecalhoHtml}`;
+    secaoAberta = true;
+  }
 
-      trofeusWrite = "";
+  for (var t = 0; t < gbl_text.length; t++) {
+    var lines = extrairRegistrosComChaves(gbl_text[t]);
+
+    for (var line = 0; line < lines.length; line++) {
+      var linhaLimpa = lines[line].trim();
+      if (!linhaLimpa) continue;
+
+      // A cada ###, inicia uma nova seção
+      if (linhaLimpa.startsWith("###")) {
+        var tituloDivisor = linhaLimpa.replace(/^###\s*/, "").trim();
+        abrirSecao(tituloDivisor);
+        continue;
+      }
+
+      // Garante uma seção padrão caso haja registros antes do primeiro ###
+      if (!secaoAberta) {
+        abrirSecao("");
+      }
+
+      var dados = linhaLimpa.split("|").map(function (item) {
+        return item.trim();
+      });
+
+      if (dados.length < 3 || !dados[2]) continue;
+
+      var categoria = (dados[0] || "").toLowerCase();
+      var tipo = (dados[1] || "").toLowerCase();
+      var nome = dados[2] || "";
+      var foto = dados[3] || "";
+      var trofeus = dados[4] || "";
+      var descricao = (dados[5] || "")
+        .replace(/^\{\s*/, "")
+        .replace(/\s*\}$/, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      var statusRaw = (dados[dados.length - 1] || "").toLowerCase();
+
+      var classeCategoria = categoriasValidas.indexOf(categoria) !== -1 ? categoria : "";
+      var classeTipo = tiposValidos.indexOf(tipo) !== -1 ? tipo : "";
+      var classeStatus = statusValidos.indexOf(statusRaw) !== -1 ? statusRaw : "ativo";
+
+      var trofeusWrite = "";
       if (trofeus !== "") {
-        listaTrofeus = trofeus.split("/");
-        for (i = 0; i < listaTrofeus.length; i++) {
-          trofeuCod = listaTrofeus[i].trim();
+        var listaTrofeus = trofeus.split("/");
+        for (var i = 0; i < listaTrofeus.length; i++) {
+          var trofeuCod = listaTrofeus[i].trim();
 
           if (trofeuCod === "1") {
             trofeusWrite += `<i style="color: #f7d917" class="bi-trophy-fill"></i>\n`;
@@ -86,7 +112,7 @@ $(function () {
       }
 
       htmlSaida += `
-        <div class="row justify-content-start mb-3 project-box ${classeCategoria} ${classeTipo}">
+        <div class="row justify-content-start mb-3 project-box ${classeCategoria} ${classeTipo} ${classeStatus}">
           <div class="card col-lg-8" style="border: 2px solid #135a32">
             <div class="card-body">
               <div class="row row-cols-1 row-cols-lg-2 justify-content-evenly">
@@ -118,27 +144,55 @@ $(function () {
     }
   }
 
-  document.getElementById("Projetos").innerHTML += htmlSaida;
+  fecharSecao();
+  container.innerHTML += htmlSaida;
 
   window.atualizarAlternanciaCards = function () {
-    $(".project-box:visible").each(function (index) {
-      var $box = $(this);
-      var $imgCol = $box.find(".project-img-col");
-      var $textCol = $box.find(".project-text-col");
-      var $img = $box.find(".project-img");
+    // Alterna os cards visíveis dentro de CADA <section> separadamente
+    $(".secao-projetos").each(function () {
+      var $secao = $(this);
+      var visiveis = $secao.find(".project-box:visible");
 
-      if (index % 2 === 0) {
-        $box.removeClass("justify-content-end").addClass("justify-content-start");
-        $imgCol.removeClass("order-xl-1");
-        $textCol.removeClass("order-xl-0");
-        $img.css("clip-path", clipEsquerda);
+      // Se a seção não tiver nenhum card visível, oculta o cabeçalho da seção também
+      if (visiveis.length === 0) {
+        $secao.hide();
+        return;
       } else {
-        $box.removeClass("justify-content-start").addClass("justify-content-end");
-        $imgCol.addClass("order-xl-1");
-        $textCol.addClass("order-xl-0");
-        $img.css("clip-path", clipDireita);
+        $secao.show();
+      }
+
+      visiveis.each(function (index) {
+        var $box = $(this);
+        var $imgCol = $box.find(".project-img-col");
+        var $textCol = $box.find(".project-text-col");
+        var $img = $box.find(".project-img");
+
+        if (index % 2 === 0) {
+          $box.removeClass("justify-content-end").addClass("justify-content-start");
+          $imgCol.removeClass("order-xl-1");
+          $textCol.removeClass("order-xl-0");
+          $img.css("clip-path", clipEsquerda);
+        } else {
+          $box.removeClass("justify-content-start").addClass("justify-content-end");
+          $imgCol.addClass("order-xl-1");
+          $textCol.addClass("order-xl-0");
+          $img.css("clip-path", clipDireita);
+        }
+      });
+    });
+  };
+
+  window.filtrarStatusProjetos = function (statusAlvo) {
+    var alvo = (statusAlvo || "todos").toLowerCase();
+    $(".project-box").each(function () {
+      var $box = $(this);
+      if (alvo === "todos" || $box.hasClass(alvo)) {
+        $box.show();
+      } else {
+        $box.hide();
       }
     });
+    window.atualizarAlternanciaCards();
   };
 
   window.atualizarAlternanciaCards();
