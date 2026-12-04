@@ -14,6 +14,8 @@
     table { width: 100%; border-collapse: collapse; min-width: 780px; }
     th, td { border-bottom: 1px solid #30363d; padding: 10px; text-align: left; vertical-align: middle; }
     th { background: #21262d; color: #f0f6fc; font-size: 13px; white-space: nowrap; }
+    .celula-posicao { font-weight: 700; color: #8b949e; font-size: 13px; text-align: center; white-space: nowrap; }
+    .linha-divisor .celula-posicao { color: #58a6ff; }
     .cell-edit-wrap { display: flex; align-items: center; gap: 6px; }
     input[type="text"], select.campo-select { background: #0d1117; color: #c9d1d9; border: 1px solid #30363d; padding: 7px 9px; border-radius: 6px; width: 100%; box-sizing: border-box; font-size: 14px; min-width: 110px; }
     input[type="text"]:focus, select.campo-select:focus { border-color: #58a6ff; outline: none; }
@@ -77,7 +79,7 @@
     <button class="btn-add" id="btnAdd" onclick="adicionarLinha(false)" disabled>+ Nova Linha</button>
     <button class="btn-div" id="btnDiv" onclick="adicionarLinha(true)" disabled>+ Divisor (###)</button>
 
-    <label class="passo-controle" for="inputPassos" title="Quantidade de linhas para mover ao clicar em ▲ ou ▼">
+    <label class="passo-controle" id="controlePassos" for="inputPassos" title="Quantidade de linhas para mover ao clicar em ▲ ou ▼">
       Mover:
       <input type="number" id="inputPassos" class="input-passos" value="1" min="1" max="999" onchange="normalizarPassos()">
       linhas
@@ -272,6 +274,26 @@
       });
     });
 
+    function formatarOrdinal(numero) {
+      return `${numero}º`;
+    }
+
+    function formatarCardinal(numero) {
+      return String(numero);
+    }
+
+    function possuiColunaPosicaoOrdinal(nomeArquivo) {
+      return nomeArquivo === "lojalista.js";
+    }
+
+    function possuiColunaNumeroCardinal(nomeArquivo) {
+      return nomeArquivo === "projetoslista.js";
+    }
+
+    function possuiColunaOrdemSetas(nomeArquivo) {
+      return nomeArquivo !== "membroslista.js" && nomeArquivo !== "projetoslista.js";
+    }
+
     function removerChavesExternas(texto) {
       let limpo = String(texto ?? "").trim();
       if (limpo.startsWith("{") && limpo.endsWith("}")) {
@@ -411,6 +433,41 @@
       return raw === "inativo" ? "inativo" : "ativo";
     }
 
+    // Calcula a pontuação de troféus: ouro = 3, prata = 2, bronze = 1
+    function calcularPontuacaoTrofeus(valorTrofeus) {
+      const limpo = removerChavesExternas(String(valorTrofeus ?? "")).trim();
+      if (!limpo) return 0;
+
+      const tokens = limpo.split(/[/,;\s]+/).map(t => t.trim().toLowerCase()).filter(Boolean);
+      let pontos = 0;
+
+      for (const token of tokens) {
+        if (token === "1" || token === "ouro" || token === "gold") {
+          pontos += 3;
+        } else if (token === "2" || token === "prata" || token === "silver") {
+          pontos += 2;
+        } else if (token === "3" || token === "bronze") {
+          pontos += 1;
+        }
+      }
+
+      return pontos;
+    }
+
+    function ordenarListaProjetosPorTrofeus(lista) {
+      return lista
+        .map((item, idxOriginal) => ({
+          item,
+          idxOriginal,
+          pontos: calcularPontuacaoTrofeus(item?.campos?.[4] ?? "")
+        }))
+        .sort((a, b) => {
+          if (b.pontos !== a.pontos) return b.pontos - a.pontos;
+          return a.idxOriginal - b.idxOriginal;
+        })
+        .map(entry => entry.item);
+    }
+
     function ehDivisorProjetosAtivos(chave) {
       return chave === "projetosativos" || chave === "ativos";
     }
@@ -419,7 +476,8 @@
       return chave === "projetosaposentados" || chave === "aposentados" || chave === "inativos";
     }
 
-    // Organiza projetoslista.js nas divisões ###Projetos Ativos e ###Projetos Aposentados preservando a ordem de chegada
+    // Organiza projetoslista.js nas divisões ###Projetos Ativos e ###Projetos Aposentados
+    // ordenando pela pontuação de troféus (ouro=3, prata=2, bronze=1) e preservando ordem de chegada em empates
     function organizarProjetosPorStatus(inserirAoFinal = false, itemAlvo = null) {
       const itens = dadosArquivos["projetoslista.js"];
       if (!Array.isArray(itens)) return;
@@ -456,11 +514,14 @@
         }
       }
 
+      const ativosOrdenados = ordenarListaProjetosPorTrofeus(ativos);
+      const aposentadosOrdenados = ordenarListaProjetosPorTrofeus(aposentados);
+
       const resultado = [
         { tipo: "divisor", texto: "Projetos Ativos" },
-        ...ativos,
+        ...ativosOrdenados,
         { tipo: "divisor", texto: "Projetos Aposentados" },
-        ...aposentados,
+        ...aposentadosOrdenados,
         ...outrosDivisores
       ];
 
@@ -711,6 +772,8 @@
 
         if (nomeArquivo === "membroslista.js" && nomeColuna === "Capitania") {
           reposicionarMembroPorStatus(linhaIndex);
+        } else if (nomeArquivo === "projetoslista.js" && nomeColuna === "Troféus") {
+          organizarProjetosPorStatus(false, itens[linhaIndex]);
         }
 
         if (inputRef && inputRef.isConnected) {
@@ -739,10 +802,18 @@
 
     function atualizarBotoesContextuais() {
       const btnSort = document.getElementById("btnSortEntrada");
-      if (!btnSort) return;
+      const controlePassos = document.getElementById("controlePassos");
       const ehMembros = arquivoAtivo === "membroslista.js";
-      btnSort.style.display = ehMembros ? "inline-block" : "none";
-      btnSort.disabled = !ehMembros || !(dadosArquivos[arquivoAtivo]?.length);
+      const ocultaPassos = ehMembros || arquivoAtivo === "projetoslista.js";
+
+      if (btnSort) {
+        btnSort.style.display = ehMembros ? "inline-block" : "none";
+        btnSort.disabled = !ehMembros || !(dadosArquivos[arquivoAtivo]?.length);
+      }
+
+      if (controlePassos) {
+        controlePassos.style.display = ocultaPassos ? "none" : "inline-flex";
+      }
     }
 
     function temAlteracoesPendentes() {
@@ -1024,10 +1095,34 @@
       const thead = document.getElementById("cabecalhoTabela");
       const tr = document.createElement("tr");
 
-      const thOrdem = document.createElement("th");
-      thOrdem.style.width = "95px";
-      thOrdem.innerText = "Ordem";
-      tr.appendChild(thOrdem);
+      if (possuiColunaPosicaoOrdinal(arquivoAtivo)) {
+        const thPosicao = document.createElement("th");
+        thPosicao.style.width = "76px";
+        thPosicao.style.textAlign = "center";
+        thPosicao.innerText = "Posição";
+        tr.appendChild(thPosicao);
+      }
+
+      if (possuiColunaNumeroCardinal(arquivoAtivo)) {
+        const thCardinal = document.createElement("th");
+        thCardinal.style.width = "64px";
+        thCardinal.style.textAlign = "center";
+        thCardinal.innerText = "#";
+        tr.appendChild(thCardinal);
+      }
+
+      if (arquivoAtivo === "membroslista.js") {
+        const thNumCategoria = document.createElement("th");
+        thNumCategoria.style.width = "64px";
+        thNumCategoria.style.textAlign = "center";
+        thNumCategoria.innerText = "#";
+        tr.appendChild(thNumCategoria);
+      } else if (possuiColunaOrdemSetas(arquivoAtivo)) {
+        const thOrdem = document.createElement("th");
+        thOrdem.style.width = "95px";
+        thOrdem.innerText = "Ordem";
+        tr.appendChild(thOrdem);
+      }
 
       const idxImg = indiceColunaImagem(colunas);
 
@@ -1069,7 +1164,15 @@
       const itens = dadosArquivos[arquivoAtivo] || [];
       const colunas = colunasInformadas || obterColunasDoArquivo(arquivoAtivo, itens);
       const idxImg = indiceColunaImagem(colunas);
-      const totalColunasVisiveis = colunas.length + 3;
+      const temPosicaoOrdinal = possuiColunaPosicaoOrdinal(arquivoAtivo);
+      const temNumeroCardinal = possuiColunaNumeroCardinal(arquivoAtivo);
+      const temOrdemSetas = arquivoAtivo !== "membroslista.js" && possuiColunaOrdemSetas(arquivoAtivo);
+      const temNumMembros = arquivoAtivo === "membroslista.js";
+      const colunasPrefixo =
+        (temPosicaoOrdinal ? 1 : 0) +
+        (temNumeroCardinal ? 1 : 0) +
+        (temOrdemSetas || temNumMembros ? 1 : 0);
+      const totalColunasVisiveis = colunas.length + colunasPrefixo + 2;
 
       if (itens.length === 0) {
         const tr = document.createElement("tr");
@@ -1084,28 +1187,59 @@
         return;
       }
 
+      let contadorOrdinal = 0;
+      let contadorCategoria = 0;
+
       itens.forEach((item, i) => {
         const tr = document.createElement("tr");
 
-        const tdOrdem = document.createElement("td");
-        const btnSubir = document.createElement("button");
-        btnSubir.className = "btn-move";
-        btnSubir.innerText = "▲";
-        btnSubir.title = "Mover para cima conforme quantidade definida";
-        btnSubir.disabled = i === 0;
-        btnSubir.onclick = () => moverLinha(i, -1);
+        if (item.tipo === "divisor") {
+          contadorCategoria = 0;
+        } else {
+          contadorOrdinal++;
+          contadorCategoria++;
+        }
 
-        const btnDescer = document.createElement("button");
-        btnDescer.className = "btn-move";
-        btnDescer.innerText = "▼";
-        btnDescer.title = "Mover para baixo conforme quantidade definida";
-        btnDescer.disabled = i === itens.length - 1;
-        btnDescer.onclick = () => moverLinha(i, 1);
+        if (temPosicaoOrdinal) {
+          const tdPosicao = document.createElement("td");
+          tdPosicao.className = "celula-posicao";
+          tdPosicao.innerText = item.tipo === "divisor" ? "—" : formatarOrdinal(contadorOrdinal);
+          tr.appendChild(tdPosicao);
+        }
 
-        tdOrdem.appendChild(btnSubir);
-        tdOrdem.appendChild(document.createTextNode(" "));
-        tdOrdem.appendChild(btnDescer);
-        tr.appendChild(tdOrdem);
+        if (temNumeroCardinal) {
+          const tdCardinal = document.createElement("td");
+          tdCardinal.className = "celula-posicao";
+          tdCardinal.innerText = item.tipo === "divisor" ? "—" : formatarCardinal(contadorCategoria);
+          tr.appendChild(tdCardinal);
+        }
+
+        if (temNumMembros) {
+          const tdNum = document.createElement("td");
+          tdNum.className = "celula-posicao";
+          tdNum.innerText = item.tipo === "divisor" ? "—" : String(contadorCategoria);
+          tr.appendChild(tdNum);
+        } else if (temOrdemSetas) {
+          const tdOrdem = document.createElement("td");
+          const btnSubir = document.createElement("button");
+          btnSubir.className = "btn-move";
+          btnSubir.innerText = "▲";
+          btnSubir.title = "Mover para cima conforme quantidade definida";
+          btnSubir.disabled = i === 0;
+          btnSubir.onclick = () => moverLinha(i, -1);
+
+          const btnDescer = document.createElement("button");
+          btnDescer.className = "btn-move";
+          btnDescer.innerText = "▼";
+          btnDescer.title = "Mover para baixo conforme quantidade definida";
+          btnDescer.disabled = i === itens.length - 1;
+          btnDescer.onclick = () => moverLinha(i, 1);
+
+          tdOrdem.appendChild(btnSubir);
+          tdOrdem.appendChild(document.createTextNode(" "));
+          tdOrdem.appendChild(btnDescer);
+          tr.appendChild(tdOrdem);
+        }
 
         if (item.tipo === "divisor") {
           tr.className = "linha-divisor";
@@ -1189,6 +1323,11 @@
               } else if (arquivoAtivo === "membroslista.js" && nomeCol === "Nome") {
                 input.onchange = () => {
                   organizarMembrosAutomaticamente();
+                  renderizarTabela();
+                };
+              } else if (arquivoAtivo === "projetoslista.js" && nomeCol === "Troféus") {
+                input.onchange = () => {
+                  organizarProjetosPorStatus(false, item);
                   renderizarTabela();
                 };
               }
