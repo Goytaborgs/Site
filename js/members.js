@@ -25,6 +25,13 @@ $(function () {
   var finalHtml = "";
   var blocoCards = "";
 
+  function normalizarTexto(texto) {
+    return String(texto || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  }
+
   function fecharBlocoCards() {
     if (blocoCards) {
       finalHtml += `<div class="${classesOriginais}">${blocoCards}</div>`;
@@ -65,7 +72,7 @@ $(function () {
         areaicon = `<i style='color:#9400D3' class="bi bi-chat-right-dots"></i>`;
       }
 
-      /* Capitanias e classe do card (lendo apenas a primeira linha/cargo) */
+      /* Capitanias e classe do card */
       poswrite = "";
       positions = (dados[2] || "").split("/");
       if (positions.length > 1) {
@@ -76,7 +83,10 @@ $(function () {
         poswrite = "<p class='mb-1'>" + (dados[2] || "").trim() + "</p>\n";
       }
 
-      var primeiraLinhaCargo = ((dados[2] || "").split(/[\/\n]/)[0] || "").trim().toLowerCase();
+      var capitaniaCompletaNorm = normalizarTexto(dados[2] || "");
+      var primeiraLinhaCargo = normalizarTexto(((dados[2] || "").split(/[\/\n]/)[0] || "").trim());
+      var areaNorm = normalizarTexto(dados[1] || "");
+
       var saidaTexto = (dados[5] || "").trim().toLowerCase();
       var temSaida =
         saidaTexto !== "" &&
@@ -87,18 +97,22 @@ $(function () {
         saidaTexto !== "null" &&
         saidaTexto !== "undefined";
 
-      var temEx = primeiraLinhaCargo.includes("ex");
+      var temEx = /\bex\b/.test(primeiraLinhaCargo) || /\bex[-_\s]/.test(primeiraLinhaCargo);
+      var ehFundador =
+        /\bfundador(?:a|es|as)?\b/.test(capitaniaCompletaNorm) ||
+        /\bfundador(?:a|es|as)?\b/.test(areaNorm);
       var ehCapitao =
         primeiraLinhaCargo.includes("orientador") ||
-        primeiraLinhaCargo.includes("capitã") ||
-        primeiraLinhaCargo.includes("capitão") ||
-        primeiraLinhaCargo.includes("capita") ||
-        primeiraLinhaCargo.includes("capitao");
+        primeiraLinhaCargo.includes("capita");
 
-      // Da condição mais específica (maior) para a mais simples, sobrescrevendo na ordem
+      // Da condição mais específica para a mais simples
       cardClass = "card-normal";
 
-      if (temEx && ehCapitao && !temSaida) {
+      if (ehFundador && temSaida) {
+        cardClass = "card-exfundador";
+      } else if (ehFundador && !temSaida) {
+        cardClass = "card-fundador";
+      } else if (temEx && ehCapitao && !temSaida) {
         cardClass = "card-ataxcap";
       } else if (temEx && ehCapitao && temSaida) {
         cardClass = "card-excap";
