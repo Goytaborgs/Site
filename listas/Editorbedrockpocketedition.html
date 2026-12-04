@@ -162,19 +162,6 @@
       "Software"
     ];
 
-    const ORDEM_CAPITANIAS = [
-      "Orientador",
-      "Geral",
-      "Vice Geral",
-      "Comunicação",
-      "Eletrônica",
-      "Gestão",
-      "Mecânica",
-      "Radio-Controlados",
-      "Software Embarcado",
-      "Software Web"
-    ];
-
     // Colunas que abrem o pop-up de visualização/edição detalhada por arquivo
     const colunasComPopup = {
       "membroslista.js": new Set(["Capitania", "Redes"]),
@@ -554,21 +541,57 @@
       return idx >= 0 ? idx : ORDEM_CARGOS_MEMBROS.length;
     }
 
-    function obterIndiceCapitania(valorCapitania) {
+    function temTermoVice(textoNorm) {
+      return /\bvice\b/.test(textoNorm);
+    }
+
+    // Captura o cargo/capitania sem duplicar gênero (capitão/capitã) e separa Vice Geral abaixo de Geral
+    function obterChaveHierarquiaCapitania(valorCapitania) {
       const limpo = String(valorCapitania ?? "").trim();
-      if (!limpo) return ORDEM_CAPITANIAS.length;
+      if (!limpo) {
+        return { base: 99, sub: 0 };
+      }
+
       const primeiroTrecho = limpo.split(/[,;/|\n]+/)[0].trim();
       const norm = normalizarComparacaoTexto(primeiroTrecho);
-      if (!norm) return ORDEM_CAPITANIAS.length;
+      if (!norm) {
+        return { base: 99, sub: 0 };
+      }
 
-      const idxExato = ORDEM_CAPITANIAS.findIndex(cap => normalizarComparacaoTexto(cap) === norm);
-      if (idxExato >= 0) return idxExato;
+      const ehVice = temTermoVice(norm);
 
-      const idxContem = ORDEM_CAPITANIAS.findIndex(cap => {
-        const capNorm = normalizarComparacaoTexto(cap);
-        return norm.startsWith(capNorm) || norm.includes(capNorm);
-      });
-      return idxContem >= 0 ? idxContem : ORDEM_CAPITANIAS.length;
+      if (/\borientador(?:a)?\b/.test(norm)) {
+        return { base: 0, sub: ehVice ? 1 : 0 };
+      }
+      if (/\bgeral\b/.test(norm)) {
+        return { base: 1, sub: ehVice ? 1 : 0 };
+      }
+      if (/\bcomunicacao\b/.test(norm)) {
+        return { base: 2, sub: ehVice ? 1 : 0 };
+      }
+      if (/\beletronica\b/.test(norm)) {
+        return { base: 3, sub: ehVice ? 1 : 0 };
+      }
+      if (/\bgestao\b/.test(norm)) {
+        return { base: 4, sub: ehVice ? 1 : 0 };
+      }
+      if (/\bmecanica\b/.test(norm)) {
+        return { base: 5, sub: ehVice ? 1 : 0 };
+      }
+      if (/\bradios?\b/.test(norm)) {
+        return { base: 6, sub: ehVice ? 1 : 0 };
+      }
+      if (/\bsoftware\s+embarcado\b/.test(norm)) {
+        return { base: 7, sub: ehVice ? 1 : 0 };
+      }
+      if (/\bsoftware\s+web\b/.test(norm)) {
+        return { base: 8, sub: ehVice ? 1 : 0 };
+      }
+      if (/\bsoftware\b/.test(norm)) {
+        return { base: 9, sub: ehVice ? 1 : 0 };
+      }
+
+      return { base: 99, sub: ehVice ? 1 : 0 };
     }
 
     function compararNomesAlfabeticos(a, b) {
@@ -582,10 +605,15 @@
         .map((item, idxOriginal) => ({
           item,
           idxOriginal,
-          capIdx: obterIndiceCapitania(item.campos?.[2] ?? "")
+          hierarquia: obterChaveHierarquiaCapitania(item.campos?.[2] ?? "")
         }))
         .sort((a, b) => {
-          if (a.capIdx !== b.capIdx) return a.capIdx - b.capIdx;
+          if (a.hierarquia.base !== b.hierarquia.base) {
+            return a.hierarquia.base - b.hierarquia.base;
+          }
+          if (a.hierarquia.sub !== b.hierarquia.sub) {
+            return a.hierarquia.sub - b.hierarquia.sub;
+          }
           const cmpNome = compararNomesAlfabeticos(a.item, b.item);
           return cmpNome !== 0 ? cmpNome : a.idxOriginal - b.idxOriginal;
         })
