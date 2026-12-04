@@ -33,10 +33,6 @@
     .btn-refresh:hover { background: #30363d; }
     .btn-add { background: #30363d; color: #f0f6fc; }
     .btn-add:hover:not(:disabled) { background: #484f58; }
-    .btn-div { background: #1f6feb; color: white; }
-    .btn-div:hover:not(:disabled) { background: #388bfd; }
-    .btn-sort { background: #1b4b72; color: #e6edf3; border-color: #2f81f7; display: none; }
-    .btn-sort:hover:not(:disabled) { background: #235f90; }
     .btn-move { background: #21262d; color: #c9d1d9; padding: 4px 8px; }
     .btn-move:hover:not(:disabled) { background: #30363d; }
     .btn-move:disabled, button:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -74,18 +70,15 @@
 
   <div class="header-box">
     <button class="btn-connect" onclick="carregarArquivosAdjacentes()">🔄 Carregar Listas</button>
-    <button type="button" class="btn-refresh" id="btnAtualizar">🔄 Atualizar</button>
+    <button type="button" class="btn-refresh" id="btnAtualizar" onclick="carregarArquivosAdjacentes()">🔄 Atualizar</button>
 
-    <button class="btn-add" id="btnAdd" onclick="adicionarLinha(false)" disabled>+ Nova Linha</button>
-    <button class="btn-div" id="btnDiv" onclick="adicionarLinha(true)" disabled>+ Divisor (###)</button>
+    <button class="btn-add" id="btnAdd" onclick="adicionarLinha()" disabled>+ Nova Linha</button>
 
     <label class="passo-controle" id="controlePassos" for="inputPassos" title="Quantidade de linhas para mover ao clicar em ▲ ou ▼">
       Mover:
       <input type="number" id="inputPassos" class="input-passos" value="1" min="1" max="999" onchange="normalizarPassos()">
       linhas
     </label>
-
-    <button class="btn-sort" id="btnSortEntrada" onclick="ordenarMembrosPorEntrada()" disabled>📅 Ordenar por Entrada</button>
 
     <span id="msgPendente" class="status-pendente">● Alterações não exportadas</span>
     <span id="msgSalvo" class="status-salvo">✔ Pronto!</span>
@@ -152,6 +145,13 @@
       "membroslista.js": ["Nome", "Cargo", "Capitania", "Curso", "Entrada", "Saída", "Imagem", "Redes"],
       "premioslista.js": ["Nome", "Ano", "Imagem", "Prêmios"],
       "projetoslista.js": ["Categoria", "Controle", "Nome", "Imagem", "Troféus", "Descrição", "Status"]
+    };
+
+    const ROTULO_NOVO_ITEM_POR_ARQUIVO = {
+      "lojalista.js": "+ Novo Produto",
+      "membroslista.js": "+ Novo Membro",
+      "projetoslista.js": "+ Novo Projeto",
+      "premioslista.js": "+ Novo Prêmio"
     };
 
     const PREFIXO_IMAGEM_POR_ARQUIVO = {
@@ -233,7 +233,7 @@
     let varsArquivos = {};
     let alteracoesPendentes = {};
     let arquivoAtivo = null;
-    let sentidoOrdenacaoEntrada = "asc"; // alterna entre "asc" e "desc" a cada clique
+    const sentidoOrdenacaoEntrada = "asc";
 
     // Controle do pop-up
     let contextoModal = null; // { nomeArquivo, linhaIndex, colIdx, nomeColuna, inputRef }
@@ -844,15 +844,18 @@
       input.value = String(obterQuantidadePassos());
     }
 
+    function atualizarBotaoAdicionar() {
+      const btnAdd = document.getElementById("btnAdd");
+      if (!btnAdd) return;
+      btnAdd.innerText = ROTULO_NOVO_ITEM_POR_ARQUIVO[arquivoAtivo] || "+ Nova Linha";
+      btnAdd.disabled = !arquivoAtivo;
+    }
+
     function atualizarBotoesContextuais() {
-      const btnSort = document.getElementById("btnSortEntrada");
       const controlePassos = document.getElementById("controlePassos");
       const ehMembros = arquivoAtivo === "membroslista.js";
 
-      if (btnSort) {
-        btnSort.style.display = ehMembros ? "inline-block" : "none";
-        btnSort.disabled = !ehMembros || !(dadosArquivos[arquivoAtivo]?.length);
-      }
+      atualizarBotaoAdicionar();
 
       if (controlePassos) {
         controlePassos.style.display = ehMembros ? "none" : "inline-flex";
@@ -940,6 +943,8 @@
             interpretarConteudo(nome, texto, temGblText);
             if (nome === "projetoslista.js") {
               organizarProjetosPorStatus();
+            } else if (nome === "membroslista.js") {
+              organizarMembrosAutomaticamente();
             }
             alteracoesPendentes[nome] = false;
             encontrados.push(nome);
@@ -957,6 +962,7 @@
             </td>
           </tr>
         `;
+        atualizarBotoesContextuais();
         return;
       }
 
@@ -964,7 +970,6 @@
       selecionarAba(encontrados[0], true);
 
       document.getElementById("btnAdd").disabled = false;
-      document.getElementById("btnDiv").disabled = false;
       document.getElementById("btnCopy").disabled = false;
       document.getElementById("btnSave").disabled = false;
     }
@@ -1235,7 +1240,8 @@
         td.colSpan = totalColunasVisiveis;
         td.style.textAlign = "center";
         td.style.padding = "20px";
-        td.innerText = 'Arquivo vazio. Clique em "+ Nova Linha" para começar.';
+        const rotuloAdd = ROTULO_NOVO_ITEM_POR_ARQUIVO[arquivoAtivo] || "+ Nova Linha";
+        td.innerText = `Arquivo vazio. Clique em "${rotuloAdd}" para começar.`;
         tr.appendChild(td);
         tbody.appendChild(tr);
         atualizarBotoesContextuais();
@@ -1486,20 +1492,6 @@
       return null;
     }
 
-    function ordenarMembrosPorEntrada() {
-      if (arquivoAtivo !== "membroslista.js") return;
-      const itens = dadosArquivos[arquivoAtivo];
-      if (!Array.isArray(itens) || itens.length === 0) return;
-
-      organizarMembrosAutomaticamente(sentidoOrdenacaoEntrada);
-      marcarAlterado(arquivoAtivo);
-      renderizarTabela();
-
-      const direcaoLabel = sentidoOrdenacaoEntrada === "asc" ? "mais antigos primeiro" : "mais recentes primeiro";
-      mostrarAviso(`Organização automática aplicada (${direcaoLabel})`);
-      sentidoOrdenacaoEntrada = sentidoOrdenacaoEntrada === "asc" ? "desc" : "asc";
-    }
-
     function obterImagemPadraoNovoItem(nomeArquivo, itens = []) {
       const prefixo = PREFIXO_IMAGEM_POR_ARQUIVO[nomeArquivo] || "images/";
       if (nomeArquivo === "premioslista.js") {
@@ -1509,39 +1501,35 @@
       return prefixo;
     }
 
-    function adicionarLinha(isDivisor) {
+    function adicionarLinha() {
       if (!arquivoAtivo) return;
       if (!dadosArquivos[arquivoAtivo]) {
         dadosArquivos[arquivoAtivo] = [];
       }
 
-      if (isDivisor) {
-        dadosArquivos[arquivoAtivo].push({ tipo: "divisor", texto: "Novo Título de Seção" });
-      } else {
-        const listaAtual = dadosArquivos[arquivoAtivo];
-        const colunas = obterColunasDoArquivo(arquivoAtivo, listaAtual);
-        const idxImg = indiceColunaImagem(colunas);
-        const imgPadrao = obterImagemPadraoNovoItem(arquivoAtivo, listaAtual);
-        const anoAtualSeguro = String(obterAnoAtualSeguro());
+      const listaAtual = dadosArquivos[arquivoAtivo];
+      const colunas = obterColunasDoArquivo(arquivoAtivo, listaAtual);
+      const idxImg = indiceColunaImagem(colunas);
+      const imgPadrao = obterImagemPadraoNovoItem(arquivoAtivo, listaAtual);
+      const anoAtualSeguro = String(obterAnoAtualSeguro());
 
-        const campos = colunas.map((col, idx) => {
-          if (idx === idxImg) return imgPadrao;
-          if (arquivoAtivo === "projetoslista.js" && col === "Status") return "ativo";
-          if (arquivoAtivo === "membroslista.js" && col === "Entrada") return anoAtualSeguro;
-          if (arquivoAtivo === "membroslista.js" && col === "Saída") return "atuante";
-          if (arquivoAtivo === "premioslista.js" && col === "Ano") return anoAtualSeguro;
-          return "";
-        });
+      const campos = colunas.map((col, idx) => {
+        if (idx === idxImg) return imgPadrao;
+        if (arquivoAtivo === "projetoslista.js" && col === "Status") return "ativo";
+        if (arquivoAtivo === "membroslista.js" && col === "Entrada") return anoAtualSeguro;
+        if (arquivoAtivo === "membroslista.js" && col === "Saída") return "atuante";
+        if (arquivoAtivo === "premioslista.js" && col === "Ano") return anoAtualSeguro;
+        return "";
+      });
 
-        const novoItem = { tipo: "item", campos };
-        listaAtual.push(novoItem);
+      const novoItem = { tipo: "item", campos };
+      listaAtual.push(novoItem);
 
-        if (arquivoAtivo === "projetoslista.js") {
-          organizarProjetosPorStatus(true, novoItem);
-        } else if (arquivoAtivo === "membroslista.js") {
-          const novoIdx = listaAtual.length - 1;
-          reposicionarMembroPorStatus(novoIdx);
-        }
+      if (arquivoAtivo === "projetoslista.js") {
+        organizarProjetosPorStatus(true, novoItem);
+      } else if (arquivoAtivo === "membroslista.js") {
+        const novoIdx = listaAtual.length - 1;
+        reposicionarMembroPorStatus(novoIdx);
       }
 
       marcarAlterado(arquivoAtivo);
