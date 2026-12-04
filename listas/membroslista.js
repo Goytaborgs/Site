@@ -9,7 +9,7 @@ Caroline Leal | Mecânica | Vice Capitã Geral| Engenharia Mecânica | 2024 | - 
 Carlos Henrique Júnior |  Comunicação | Capitão da Comunicação | Bacharelado em Design | 2025 | - | images/membros/Carlos_Henrique_de_Souza_Júnior.jpg | I:c.hjunior / E:henrique.junior.sf@gmail.com / L:carlos-henrique-de-souza-j%C3%BAnior-1673a2163 |
 Breno Tavares Inacio | Eletrônica | Capitão de Eletrônica | Engenharia Elétrica | 2025 | - | images/membros/Breno_Tavares.jpg | L:brenotavaresinacio E:breno.i@gsuite.iff.edu.br |
 Gustavo Rimes | Gestão | Capitão de Gestão | Engenharia Mecânica | 2024 | - |  |
-Ezequias Fernandes | Mecânica |Capitão da Mecânica | Engenharia Mecânica | 2024 | - |  | - |
+Ezequias da Silva Fernandes | Mecânica |Capitão da Mecânica | Engenharia Mecânica | 2024 | - |  | - |
 Pedro Thalles | Eletrônica | Capitão dos Rádios Controlados | Engenharia de Controle | 2025 | - | images/membros/Pedro_Thalles.jpg | - |
 Theo Nascimento | Software | Capitão do Software Embarcado | Engenharia de Computação | 2025 | - |  | - |
 Kauã Vieira de Souza Araújo | Software | Capitão do Software Web | Engenharia de Computação | 2026 | - |  | - |
@@ -50,7 +50,7 @@ Kauã Vieira de Souza Araújo | Software | Capitão do Software Web | Engenharia
   Carolina Ribeiro de Souza | Mecânica | | Engenharia de Controle e Automação | 2026 | - |  |  |
   Fernanda Panisset | Mecânica | | Engenharia Mecânica | 2026 | - |  |  |
   Gustavo Cândido | Mecânica | | Engenharia de Controle e Automação | 2026 | - |  |  |
-  Maria Luiza da Silva | Mecânica | | Engenharia Mecânica | 2026 | - |  |  |
+  Maria Luiza da Silva Madeira Leite | Mecânica | | Engenharia Mecânica | 2026 | - |  |  |
   Nicolas Carusi | Mecânica | | Engenharia Mecânica | 2026 | - |  |  |
   Davi Ramos | Software | | Engenharia de Controle e Automação | 2026 | - |  | - |
   Miria de Souza Rangel | Software | | Engenharia de Computação | 2026 | - |  | - |
