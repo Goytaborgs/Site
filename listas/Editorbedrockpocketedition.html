@@ -14,17 +14,27 @@
     table { width: 100%; border-collapse: collapse; min-width: 780px; }
     th, td { border-bottom: 1px solid #30363d; padding: 10px; text-align: left; vertical-align: middle; }
     th { background: #21262d; color: #f0f6fc; font-size: 13px; white-space: nowrap; }
-    input[type="text"] { background: #0d1117; color: #c9d1d9; border: 1px solid #30363d; padding: 7px 9px; border-radius: 6px; width: 100%; box-sizing: border-box; font-size: 14px; min-width: 110px; }
-    input[type="text"]:focus { border-color: #58a6ff; outline: none; }
+    .cell-edit-wrap { display: flex; align-items: center; gap: 6px; }
+    input[type="text"], select.campo-select { background: #0d1117; color: #c9d1d9; border: 1px solid #30363d; padding: 7px 9px; border-radius: 6px; width: 100%; box-sizing: border-box; font-size: 14px; min-width: 110px; }
+    input[type="text"]:focus, select.campo-select:focus { border-color: #58a6ff; outline: none; }
+    .btn-expand { background: #21262d; color: #58a6ff; border: 1px solid #30363d; padding: 6px 8px; border-radius: 6px; font-size: 13px; line-height: 1; flex-shrink: 0; }
+    .btn-expand:hover { background: #30363d; border-color: #58a6ff; color: #79c0ff; }
+    .passo-controle { display: inline-flex; align-items: center; gap: 6px; background: #0d1117; border: 1px solid #30363d; padding: 4px 8px; border-radius: 6px; font-size: 13px; color: #8b949e; }
+    .input-passos { width: 58px; background: #161b22; color: #f0f6fc; border: 1px solid #30363d; border-radius: 4px; padding: 4px 6px; font-size: 13px; text-align: center; }
+    .input-passos:focus { border-color: #58a6ff; outline: none; }
     .linha-divisor { background: #1c2431; }
     .linha-divisor input { font-weight: bold; color: #58a6ff; }
     button { padding: 8px 14px; cursor: pointer; border: 1px solid rgba(240,246,252,0.1); border-radius: 6px; font-weight: 600; font-size: 13px; transition: 0.2s; }
     .btn-connect { background: #238636; color: white; font-size: 14px; }
     .btn-connect:hover { background: #2ea043; }
+    .btn-refresh { background: #21262d; color: #c9d1d9; }
+    .btn-refresh:hover { background: #30363d; }
     .btn-add { background: #30363d; color: #f0f6fc; }
     .btn-add:hover:not(:disabled) { background: #484f58; }
     .btn-div { background: #1f6feb; color: white; }
     .btn-div:hover:not(:disabled) { background: #388bfd; }
+    .btn-sort { background: #1b4b72; color: #e6edf3; border-color: #2f81f7; display: none; }
+    .btn-sort:hover:not(:disabled) { background: #235f90; }
     .btn-move { background: #21262d; color: #c9d1d9; padding: 4px 8px; }
     .btn-move:hover:not(:disabled) { background: #30363d; }
     .btn-move:disabled, button:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -37,15 +47,43 @@
     .status-salvo { color: #3fb950; font-weight: bold; font-size: 13px; display: none; }
     .status-pendente { color: #d29922; font-weight: bold; font-size: 13px; display: none; }
     .preview-img { width: 38px; height: 38px; object-fit: cover; border-radius: 4px; border: 1px solid #30363d; background: #0d1117; display: block; }
+
+    /* Modal / Pop-up de Edição Ampliada */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(1, 4, 9, 0.78); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+    .modal-backdrop.aberto { display: flex; }
+    .modal-box { background: #161b22; border: 1px solid #30363d; border-radius: 10px; width: 100%; max-width: 720px; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65); overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 20px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid #30363d; padding-bottom: 12px; }
+    .modal-titulo { margin: 0; font-size: 17px; color: #f0f6fc; }
+    .modal-subtitulo { margin: 4px 0 0; font-size: 13px; color: #8b949e; }
+    .modal-textarea { width: 100%; min-height: 210px; max-height: 55vh; resize: vertical; background: #0d1117; color: #e6edf3; border: 1px solid #30363d; border-radius: 8px; padding: 12px; font-family: inherit; font-size: 14px; line-height: 1.5; box-sizing: border-box; }
+    .modal-textarea:focus { border-color: #58a6ff; outline: none; }
+    .modal-preview-box { background: #0d1117; border: 1px solid #21262d; border-radius: 6px; padding: 10px 12px; font-size: 12px; color: #8b949e; }
+    .modal-preview-box strong { color: #c9d1d9; }
+    .modal-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 4px; }
+    .modal-meta { font-size: 12px; color: #8b949e; }
+    .modal-acoes { display: flex; gap: 8px; }
+    .btn-modal-cancelar { background: #21262d; color: #c9d1d9; }
+    .btn-modal-cancelar:hover { background: #30363d; }
+    .btn-modal-aplicar { background: #238636; color: #ffffff; }
+    .btn-modal-aplicar:hover { background: #2ea043; }
   </style>
 </head>
 <body>
 
   <div class="header-box">
     <button class="btn-connect" onclick="carregarArquivosAdjacentes()">🔄 Carregar Listas</button>
+    <button type="button" class="btn-refresh" id="btnAtualizar">🔄 Atualizar</button>
 
     <button class="btn-add" id="btnAdd" onclick="adicionarLinha(false)" disabled>+ Nova Linha</button>
     <button class="btn-div" id="btnDiv" onclick="adicionarLinha(true)" disabled>+ Divisor (###)</button>
+
+    <label class="passo-controle" for="inputPassos" title="Quantidade de linhas para mover ao clicar em ▲ ou ▼">
+      Mover:
+      <input type="number" id="inputPassos" class="input-passos" value="1" min="1" max="999" onchange="normalizarPassos()">
+      linhas
+    </label>
+
+    <button class="btn-sort" id="btnSortEntrada" onclick="ordenarMembrosPorEntrada()" disabled>📅 Ordenar por Entrada</button>
 
     <span id="msgPendente" class="status-pendente">● Alterações não exportadas</span>
     <span id="msgSalvo" class="status-salvo">✔ Pronto!</span>
@@ -60,7 +98,7 @@
     <table>
       <thead id="cabecalhoTabela">
         <tr>
-          <th style="width: 85px;">Ordem</th>
+          <th style="width: 95px;">Ordem</th>
           <th>Dados</th>
           <th style="width: 75px;">Ação</th>
         </tr>
@@ -75,8 +113,37 @@
     </table>
   </div>
 
+  <!-- Pop-up de Visualização e Edição -->
+  <div id="modalEditorCampo" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitulo" class="modal-titulo">Editar Campo</h3>
+          <p id="modalSubtitulo" class="modal-subtitulo"></p>
+        </div>
+        <button type="button" class="btn-modal-cancelar" onclick="fecharModalCampo()">✕</button>
+      </div>
+
+      <textarea id="modalTextarea" class="modal-textarea" placeholder="Digite o conteúdo do campo..." oninput="atualizarPreviewModal()"></textarea>
+
+      <div class="modal-preview-box">
+        <strong>Saída no código .js:</strong>
+        <pre id="modalPreviewNormalizado" style="margin: 6px 0 0; color: #c9d1d9; white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;"></pre>
+      </div>
+
+      <div class="modal-footer">
+        <span id="modalContador" class="modal-meta">0 caracteres • Ctrl+Enter para aplicar</span>
+        <div class="modal-acoes">
+          <button type="button" class="btn-modal-cancelar" onclick="fecharModalCampo()">Cancelar</button>
+          <button type="button" class="btn-modal-aplicar" onclick="aplicarModalCampo()">Aplicar alteração</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const PASTA_LISTAS = "./";
+    const ANO_MINIMO_DATA = 2017;
 
     const configColunas = {
       "lojalista.js": ["Produto", "Preço", "Imagem", "Link de Compra"],
@@ -85,12 +152,94 @@
       "projetoslista.js": ["Categoria", "Controle", "Nome", "Imagem", "Troféus", "Descrição"]
     };
 
+    const ORDEM_CARGOS_MEMBROS = [
+      "Comunicação",
+      "Eletrônica",
+      "Gestão",
+      "Mecânica",
+      "Software"
+    ];
+
+    const ORDEM_CAPITANIAS = [
+      "Orientador",
+      "Geral",
+      "Vice Geral",
+      "Comunicação",
+      "Eletrônica",
+      "Gestão",
+      "Mecânica",
+      "Radio-Controlados",
+      "Software Embarcado",
+      "Software Web"
+    ];
+
+    // Colunas que abrem o pop-up de visualização/edição detalhada por arquivo
+    const colunasComPopup = {
+      "membroslista.js": new Set(["Capitania", "Redes"]),
+      "projetoslista.js": new Set(["Troféus", "Descrição"]),
+      "premioslista.js": new Set(["Prêmios"])
+    };
+
+    // Colunas que preservam quebras de linha dentro de { ... } no código .js (ex.: Prêmios)
+    const colunasMultilinhaChaves = {
+      "premioslista.js": new Set(["Prêmios"])
+    };
+
+    // Colunas com lista de anos (ANO_MINIMO_DATA até o ano atual)
+    const colunasDataDinamica = {
+      "membroslista.js": new Set(["Entrada", "Saída"]),
+      "premioslista.js": new Set(["Ano"])
+    };
+
+    // Colunas com opções fechadas por arquivo
+    const colunasOpcoesFixas = {
+      "membroslista.js": {
+        "Cargo": ORDEM_CARGOS_MEMBROS
+      },
+      "projetoslista.js": {
+        "Controle": ["rc", "aut"],
+        "Categoria": [
+          "Combate - Cupim",
+          "Combate - Fairyweight",
+          "Combate - Antweight",
+          "Combate - Beetleweight",
+          "Combate - Hobbyweight",
+          "Combate - Featherweight",
+          "Combate - Lightweight",
+          "Combate - Middleweight",
+          "Combate - Heavyweight",
+          "Sumô - Mini Sumô - RC",
+          "Sumô - Mini Sumô - Auto",
+          "Sumô - Mega Sumô - RC",
+          "Sumô - Mega Sumô - Auto",
+          "Sumô - 500g - RC",
+          "Sumô - 500g - Auto",
+          "Sumô - Lego",
+          "Hockey - Micro",
+          "Hockey - Mini",
+          "Hockey - Pro",
+          "Seguidor de Linha",
+          "Perseguidor de Linha",
+          "Seguidor e Perseguidor de Linha",
+          "Trekking",
+          "ArtBot",
+          "Micromouse",
+          "Futebol",
+          "Drone"
+        ]
+      }
+    };
+
     const arquivosConhecidos = Object.keys(configColunas);
 
     let dadosArquivos = {};
     let varsArquivos = {};
     let alteracoesPendentes = {};
     let arquivoAtivo = null;
+    let sentidoOrdenacaoEntrada = "asc"; // alterna entre "asc" e "desc" a cada clique
+
+    // Controle do pop-up
+    let contextoModal = null; // { nomeArquivo, linhaIndex, colIdx, nomeColuna, inputRef }
 
     window.addEventListener("beforeunload", (event) => {
       if (temAlteracoesPendentes()) {
@@ -101,7 +250,438 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       carregarArquivosAdjacentes(true);
+
+      const backdrop = document.getElementById("modalEditorCampo");
+      const textarea = document.getElementById("modalTextarea");
+
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) {
+          fecharModalCampo();
+        }
+      });
+
+      textarea.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          fecharModalCampo();
+        } else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          aplicarModalCampo();
+        }
+      });
     });
+
+    function removerChavesExternas(texto) {
+      let limpo = String(texto ?? "").trim();
+      if (limpo.startsWith("{") && limpo.endsWith("}")) {
+        limpo = limpo.slice(1, -1).trim();
+      }
+      return limpo;
+    }
+
+    function obterListaAnosDinamica() {
+      const anoAtual = new Date().getFullYear();
+      const limiteSuperior = Math.max(ANO_MINIMO_DATA, anoAtual);
+      const anos = [];
+      for (let ano = limiteSuperior; ano >= ANO_MINIMO_DATA; ano--) {
+        anos.push(String(ano));
+      }
+      return anos;
+    }
+
+    function ehSaidaMembros(nomeArquivo, nomeColuna) {
+      return nomeArquivo === "membroslista.js" && nomeColuna === "Saída";
+    }
+
+    function exibirValorCampo(nomeArquivo, nomeColuna, valorCampo) {
+      const texto = String(valorCampo ?? "");
+      if (ehSaidaMembros(nomeArquivo, nomeColuna) && texto.trim().toLowerCase() === "atuante") {
+        return "-";
+      }
+      if (campoMultilinhaChaves(nomeArquivo, nomeColuna)) {
+        return removerChavesExternas(texto).replace(/\n+/g, " / ");
+      }
+      return texto;
+    }
+
+    function obterOpcoesSelectCampo(nomeArquivo, nomeColuna, valorAtual) {
+      const limpo = String(valorAtual ?? "").trim();
+
+      if (ehSaidaMembros(nomeArquivo, nomeColuna)) {
+        const anos = obterListaAnosDinamica();
+        const opcoes = [
+          { value: "", label: "Selecione..." },
+          { value: "atuante", label: "-" },
+          ...anos.map(a => ({ value: a, label: a }))
+        ];
+        const normalizado = limpo === "-" ? "atuante" : limpo;
+        if (normalizado && normalizado !== "atuante" && !anos.includes(normalizado)) {
+          opcoes.push({ value: normalizado, label: `${normalizado} (atual)` });
+        }
+        return opcoes;
+      }
+
+      if (colunasDataDinamica[nomeArquivo]?.has(nomeColuna)) {
+        const anos = obterListaAnosDinamica();
+        const opcoes = [{ value: "", label: "Selecione..." }, ...anos.map(a => ({ value: a, label: a }))];
+        if (limpo && !anos.includes(limpo)) {
+          opcoes.push({ value: limpo, label: `${limpo} (atual)` });
+        }
+        return opcoes;
+      }
+
+      const opcoesFixas = colunasOpcoesFixas[nomeArquivo]?.[nomeColuna];
+      if (Array.isArray(opcoesFixas)) {
+        const opcoes = [{ value: "", label: "Selecione..." }, ...opcoesFixas.map(v => ({ value: v, label: v }))];
+        if (limpo && !opcoesFixas.includes(limpo)) {
+          opcoes.push({ value: limpo, label: `${limpo} (atual)` });
+        }
+        return opcoes;
+      }
+
+      return null;
+    }
+
+    function campoPossuiPopup(nomeArquivo, nomeColuna) {
+      const setColunas = colunasComPopup[nomeArquivo];
+      return Boolean(setColunas && setColunas.has(nomeColuna));
+    }
+
+    function campoMultilinhaChaves(nomeArquivo, nomeColuna) {
+      return Boolean(colunasMultilinhaChaves[nomeArquivo]?.has(nomeColuna));
+    }
+
+    function normalizarTextoCampo(valor, preservarQuebrasEmChaves = false) {
+      const texto = String(valor ?? "").replace(/\r\n?/g, "\n");
+      if (preservarQuebrasEmChaves) {
+        return removerChavesExternas(texto)
+          .split("\n")
+          .map(linha => linha.replace(/[ \t]+/g, " ").trim())
+          .join("\n")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+      }
+      return texto.replace(/\n+/g, " ").replace(/\s{2,}/g, " ");
+    }
+
+    function formatarBlocoChaves(valor) {
+      const semChaves = removerChavesExternas(String(valor ?? "").replace(/\r\n?/g, "\n"));
+      if (!semChaves) return "";
+
+      if (semChaves.includes("\n")) {
+        const linhasInternas = semChaves
+          .split("\n")
+          .map(l => l.trim())
+          .filter(Boolean)
+          .map(l => `    ${escaparCrase(l)}`);
+        return `{\n${linhasInternas.join("\n")}\n  }`;
+      }
+
+      return `{ ${escaparCrase(semChaves)} }`;
+    }
+
+    function formatarValorCampoParaJS(nomeArquivo, nomeColuna, valorCampo) {
+      const texto = String(valorCampo ?? "").trim();
+      if (campoMultilinhaChaves(nomeArquivo, nomeColuna)) {
+        return formatarBlocoChaves(texto);
+      }
+      return escaparCrase(texto);
+    }
+
+    function normalizarChaveSecao(texto) {
+      return String(texto || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "");
+    }
+
+    function normalizarComparacaoTexto(texto) {
+      return String(texto || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    }
+
+    function possuiDataRealSaida(valorSaida) {
+      const limpo = String(valorSaida ?? "").trim();
+      if (!limpo || limpo === "-" || limpo.toLowerCase() === "atuante") {
+        return false;
+      }
+      return /\b(19\d{2}|20\d{2})\b/.test(limpo) || /\d/.test(limpo);
+    }
+
+    function primeiroCargoCapitaniaComecaComEx(valorCapitania) {
+      const limpo = String(valorCapitania ?? "").trim();
+      if (!limpo) return false;
+      const primeiroTrecho = limpo.split(/[,;/|\n]+/)[0].trim();
+      const semAcento = primeiroTrecho
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+      return /^ex(?:\b|[\s\-–—:/]+)/i.test(semAcento);
+    }
+
+    function obterIndiceCargo(valorCargo) {
+      const norm = normalizarComparacaoTexto(valorCargo);
+      if (!norm) return ORDEM_CARGOS_MEMBROS.length;
+      const idx = ORDEM_CARGOS_MEMBROS.findIndex(c => normalizarComparacaoTexto(c) === norm);
+      return idx >= 0 ? idx : ORDEM_CARGOS_MEMBROS.length;
+    }
+
+    function obterIndiceCapitania(valorCapitania) {
+      const limpo = String(valorCapitania ?? "").trim();
+      if (!limpo) return ORDEM_CAPITANIAS.length;
+      const primeiroTrecho = limpo.split(/[,;/|\n]+/)[0].trim();
+      const norm = normalizarComparacaoTexto(primeiroTrecho);
+      if (!norm) return ORDEM_CAPITANIAS.length;
+
+      const idxExato = ORDEM_CAPITANIAS.findIndex(cap => normalizarComparacaoTexto(cap) === norm);
+      if (idxExato >= 0) return idxExato;
+
+      const idxContem = ORDEM_CAPITANIAS.findIndex(cap => {
+        const capNorm = normalizarComparacaoTexto(cap);
+        return norm.startsWith(capNorm) || norm.includes(capNorm);
+      });
+      return idxContem >= 0 ? idxContem : ORDEM_CAPITANIAS.length;
+    }
+
+    function compararNomesAlfabeticos(a, b) {
+      const nomeA = String(a?.campos?.[0] ?? "").trim();
+      const nomeB = String(b?.campos?.[0] ?? "").trim();
+      return nomeA.localeCompare(nomeB, "pt-BR", { sensitivity: "base" });
+    }
+
+    function ordenarBlocoCapitaes(blocoItens) {
+      return blocoItens
+        .map((item, idxOriginal) => ({
+          item,
+          idxOriginal,
+          capIdx: obterIndiceCapitania(item.campos?.[2] ?? "")
+        }))
+        .sort((a, b) => {
+          if (a.capIdx !== b.capIdx) return a.capIdx - b.capIdx;
+          const cmpNome = compararNomesAlfabeticos(a.item, b.item);
+          return cmpNome !== 0 ? cmpNome : a.idxOriginal - b.idxOriginal;
+        })
+        .map(entry => entry.item);
+    }
+
+    function ordenarBlocoMembrosPadrao(blocoItens, sentido = "asc") {
+      return blocoItens
+        .map((item, idxOriginal) => ({
+          item,
+          idxOriginal,
+          entrada: extrairChaveEntrada(item.campos?.[4] ?? ""),
+          cargoIdx: obterIndiceCargo(item.campos?.[1] ?? "")
+        }))
+        .sort((a, b) => {
+          const aTem = a.entrada !== null;
+          const bTem = b.entrada !== null;
+
+          if (aTem && bTem && a.entrada !== b.entrada) {
+            return sentido === "asc" ? a.entrada - b.entrada : b.entrada - a.entrada;
+          }
+          if (aTem && !bTem) return -1;
+          if (!aTem && bTem) return 1;
+
+          if (a.cargoIdx !== b.cargoIdx) {
+            return a.cargoIdx - b.cargoIdx;
+          }
+
+          const cmpNome = compararNomesAlfabeticos(a.item, b.item);
+          return cmpNome !== 0 ? cmpNome : a.idxOriginal - b.idxOriginal;
+        })
+        .map(entry => entry.item);
+    }
+
+    function organizarMembrosAutomaticamente(sentido = sentidoOrdenacaoEntrada) {
+      const itens = dadosArquivos["membroslista.js"];
+      if (!Array.isArray(itens) || itens.length === 0) return;
+
+      const resultado = [];
+      let secaoAtual = "";
+      let blocoAtual = [];
+
+      const flushBloco = () => {
+        if (blocoAtual.length === 0) return;
+        const ehCapitaes = secaoAtual.startsWith("capitaes");
+        resultado.push(
+          ...(ehCapitaes
+            ? ordenarBlocoCapitaes(blocoAtual)
+            : ordenarBlocoMembrosPadrao(blocoAtual, sentido))
+        );
+        blocoAtual = [];
+      };
+
+      for (const item of itens) {
+        if (item.tipo === "divisor") {
+          flushBloco();
+          secaoAtual = normalizarChaveSecao(item.texto);
+          resultado.push(item);
+        } else {
+          blocoAtual.push(item);
+        }
+      }
+      flushBloco();
+
+      dadosArquivos["membroslista.js"] = resultado;
+    }
+
+    function reposicionarMembroPorStatus(linhaIndex) {
+      const itens = dadosArquivos["membroslista.js"];
+      if (!Array.isArray(itens) || !itens[linhaIndex] || itens[linhaIndex].tipo !== "item") {
+        return linhaIndex;
+      }
+
+      const membro = itens[linhaIndex];
+      const capitania = membro.campos?.[2] ?? "";
+      const saida = membro.campos?.[5] ?? "";
+
+      itens.splice(linhaIndex, 1);
+
+      const novoIdxCapitaes = itens.findIndex(it => it.tipo === "divisor" && normalizarChaveSecao(it.texto).startsWith("capitaes"));
+      const novoIdxMembros = itens.findIndex(it => it.tipo === "divisor" && normalizarChaveSecao(it.texto) === "membros");
+      const novoIdxExMembros = itens.findIndex(it => it.tipo === "divisor" && normalizarChaveSecao(it.texto).startsWith("exmembros"));
+
+      let destino = null;
+
+      if (possuiDataRealSaida(saida)) {
+        if (novoIdxExMembros >= 0) {
+          destino = novoIdxExMembros + 1;
+        }
+      } else if (capitania.trim() !== "") {
+        if (!primeiroCargoCapitaniaComecaComEx(capitania)) {
+          if (novoIdxCapitaes >= 0) {
+            destino = novoIdxCapitaes + 1;
+          }
+        } else {
+          if (novoIdxMembros >= 0) {
+            destino = novoIdxMembros + 1;
+          } else if (novoIdxExMembros >= 0) {
+            destino = novoIdxExMembros;
+          }
+        }
+      }
+
+      if (destino === null) {
+        destino = Math.min(linhaIndex, itens.length);
+      }
+
+      itens.splice(destino, 0, membro);
+      organizarMembrosAutomaticamente();
+      return destino;
+    }
+
+    function atualizarPreviewModal() {
+      const textarea = document.getElementById("modalTextarea");
+      const previewEl = document.getElementById("modalPreviewNormalizado");
+      const contadorEl = document.getElementById("modalContador");
+
+      const bruto = textarea.value;
+      const preservarChaves = Boolean(
+        contextoModal && campoMultilinhaChaves(contextoModal.nomeArquivo, contextoModal.nomeColuna)
+      );
+      const normalizado = normalizarTextoCampo(bruto, preservarChaves);
+
+      if (preservarChaves) {
+        previewEl.textContent = formatarBlocoChaves(normalizado) || "(vazio)";
+      } else {
+        previewEl.textContent = normalizado.trim() || "(vazio)";
+      }
+
+      contadorEl.textContent = `${bruto.length} caracteres • Ctrl+Enter para aplicar • Esc para fechar`;
+    }
+
+    function abrirModalCampo(nomeArquivo, linhaIndex, colIdx, nomeColuna, inputRef) {
+      const itens = dadosArquivos[nomeArquivo];
+      if (!itens || !itens[linhaIndex] || itens[linhaIndex].tipo !== "item") return;
+
+      const item = itens[linhaIndex];
+      const bruto = item.campos?.[colIdx] ?? "";
+      const valorAtual = campoMultilinhaChaves(nomeArquivo, nomeColuna) ? removerChavesExternas(bruto) : bruto;
+      const identificadorLinha = item.campos?.[0]?.trim() || `Linha ${linhaIndex + 1}`;
+
+      contextoModal = {
+        nomeArquivo,
+        linhaIndex,
+        colIdx,
+        nomeColuna,
+        inputRef
+      };
+
+      document.getElementById("modalTitulo").textContent = `${nomeColuna} — ${identificadorLinha}`;
+      document.getElementById("modalSubtitulo").textContent = `Arquivo: ${nomeArquivo} • Linha ${linhaIndex + 1}`;
+
+      const textarea = document.getElementById("modalTextarea");
+      textarea.value = valorAtual;
+      atualizarPreviewModal();
+
+      document.getElementById("modalEditorCampo").classList.add("aberto");
+      setTimeout(() => {
+        textarea.focus();
+        textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+      }, 20);
+    }
+
+    function fecharModalCampo() {
+      document.getElementById("modalEditorCampo").classList.remove("aberto");
+      contextoModal = null;
+    }
+
+    function aplicarModalCampo() {
+      if (!contextoModal) return;
+
+      const { nomeArquivo, linhaIndex, colIdx, nomeColuna, inputRef } = contextoModal;
+      const textarea = document.getElementById("modalTextarea");
+      const preservarChaves = campoMultilinhaChaves(nomeArquivo, nomeColuna);
+      const valorFinal = normalizarTextoCampo(textarea.value, preservarChaves);
+
+      const itens = dadosArquivos[nomeArquivo];
+      if (itens && itens[linhaIndex] && itens[linhaIndex].tipo === "item") {
+        if (!Array.isArray(itens[linhaIndex].campos)) {
+          itens[linhaIndex].campos = [];
+        }
+        itens[linhaIndex].campos[colIdx] = valorFinal;
+        marcarAlterado(nomeArquivo);
+
+        if (nomeArquivo === "membroslista.js" && nomeColuna === "Capitania") {
+          reposicionarMembroPorStatus(linhaIndex);
+        }
+
+        if (inputRef && inputRef.isConnected) {
+          inputRef.value = exibirValorCampo(nomeArquivo, nomeColuna, valorFinal);
+        }
+        if (arquivoAtivo === nomeArquivo) {
+          renderizarTabela();
+        }
+      }
+
+      fecharModalCampo();
+    }
+
+    function obterQuantidadePassos() {
+      const input = document.getElementById("inputPassos");
+      if (!input) return 1;
+      const valor = parseInt(input.value, 10);
+      return Number.isFinite(valor) && valor >= 1 ? valor : 1;
+    }
+
+    function normalizarPassos() {
+      const input = document.getElementById("inputPassos");
+      if (!input) return;
+      input.value = String(obterQuantidadePassos());
+    }
+
+    function atualizarBotoesContextuais() {
+      const btnSort = document.getElementById("btnSortEntrada");
+      if (!btnSort) return;
+      const ehMembros = arquivoAtivo === "membroslista.js";
+      btnSort.style.display = ehMembros ? "inline-block" : "none";
+      btnSort.disabled = !ehMembros || !(dadosArquivos[arquivoAtivo]?.length);
+    }
 
     function temAlteracoesPendentes() {
       return Object.values(alteracoesPendentes).some(Boolean);
@@ -209,7 +789,7 @@
       return matchAspas ? matchAspas[2] : "";
     }
 
-    function achatarChaves(texto) {
+    function achatarChaves(texto, preservarQuebras = false) {
       let resultado = "";
       let dentroChaves = 0;
 
@@ -227,11 +807,21 @@
 
         if (dentroChaves > 0 && (ch === "\r" || ch === "\n")) {
           if (ch === "\r" && texto[i + 1] === "\n") i++;
-          resultado += " ";
+          resultado += preservarQuebras ? "\n" : " ";
           continue;
         }
 
         resultado += ch;
+      }
+
+      if (preservarQuebras) {
+        return resultado
+          .replace(/\r\n?/g, "\n")
+          .split("\n")
+          .map(l => l.replace(/[ \t]+/g, " ").trim())
+          .filter((l, idx, arr) => l !== "" || (idx > 0 && idx < arr.length - 1))
+          .join("\n")
+          .trim();
       }
 
       return resultado.replace(/\s{2,}/g, " ").trim();
@@ -253,7 +843,7 @@
           atual += ch;
         } else if (ch === "\r" && blocoTexto[i + 1] === "\n") {
           if (dentroChaves > 0) {
-            atual += " ";
+            atual += "\n";
           } else {
             linhas.push(atual);
             atual = "";
@@ -261,7 +851,7 @@
           i++;
         } else if (ch === "\n" || ch === "\r") {
           if (dentroChaves > 0) {
-            atual += " ";
+            atual += "\n";
           } else {
             linhas.push(atual);
             atual = "";
@@ -297,11 +887,15 @@
           if (l.startsWith("###")) {
             return {
               tipo: "divisor",
-              texto: achatarChaves(l.replace(/^###\s*/, ""))
+              texto: achatarChaves(l.replace(/^###\s*/, ""), false)
             };
           }
 
-          let partes = l.split("|").map(p => achatarChaves(p));
+          let partes = l.split("|").map((p, idx) => {
+            const nomeCol = colunasEsperadas ? colunasEsperadas[idx] : "";
+            const preservar = campoMultilinhaChaves(nome, nomeCol);
+            return achatarChaves(p, preservar);
+          });
           if (partes.length > 1 && partes[partes.length - 1] === "") {
             partes.pop();
           }
@@ -355,6 +949,7 @@
       renderizarCabecalho(colunas);
       renderizarTabela(colunas);
       atualizarIndicadorSalvo();
+      atualizarBotoesContextuais();
     }
 
     function renderizarCabecalho(colunas) {
@@ -362,7 +957,7 @@
       const tr = document.createElement("tr");
 
       const thOrdem = document.createElement("th");
-      thOrdem.style.width = "85px";
+      thOrdem.style.width = "95px";
       thOrdem.innerText = "Ordem";
       tr.appendChild(thOrdem);
 
@@ -417,6 +1012,7 @@
         td.innerText = 'Arquivo vazio. Clique em "+ Nova Linha" para começar.';
         tr.appendChild(td);
         tbody.appendChild(tr);
+        atualizarBotoesContextuais();
         return;
       }
 
@@ -427,12 +1023,14 @@
         const btnSubir = document.createElement("button");
         btnSubir.className = "btn-move";
         btnSubir.innerText = "▲";
+        btnSubir.title = "Mover para cima conforme quantidade definida";
         btnSubir.disabled = i === 0;
         btnSubir.onclick = () => moverLinha(i, -1);
 
         const btnDescer = document.createElement("button");
         btnDescer.className = "btn-move";
         btnDescer.innerText = "▼";
+        btnDescer.title = "Mover para baixo conforme quantidade definida";
         btnDescer.disabled = i === itens.length - 1;
         btnDescer.onclick = () => moverLinha(i, 1);
 
@@ -466,23 +1064,84 @@
 
           let imgPreview = null;
 
-          colunas.forEach((_, colIdx) => {
+          colunas.forEach((nomeCol, colIdx) => {
             const td = document.createElement("td");
-            const input = document.createElement("input");
-            input.type = "text";
-            input.value = item.campos[colIdx] ?? "";
+            const valorCampo = item.campos[colIdx] ?? "";
+            const opcoesSelect = obterOpcoesSelectCampo(arquivoAtivo, nomeCol, valorCampo);
 
-            input.oninput = (e) => {
-              item.campos[colIdx] = e.target.value;
-              marcarAlterado(arquivoAtivo);
-              if (colIdx === idxImg && imgPreview) {
-                const novoSrc = montarSrcImagem(e.target.value);
-                imgPreview.src = novoSrc;
-                imgPreview.style.opacity = novoSrc ? "1" : "0.2";
+            let controleEdicao;
+            if (opcoesSelect) {
+              const select = document.createElement("select");
+              select.className = "campo-select";
+              opcoesSelect.forEach(opt => {
+                const optionEl = document.createElement("option");
+                optionEl.value = opt.value;
+                optionEl.textContent = opt.label;
+                select.appendChild(optionEl);
+              });
+              const valorSelect = (ehSaidaMembros(arquivoAtivo, nomeCol) && valorCampo.trim() === "-")
+                ? "atuante"
+                : valorCampo;
+              select.value = valorSelect;
+              select.onchange = (e) => {
+                item.campos[colIdx] = e.target.value;
+                marcarAlterado(arquivoAtivo);
+                if (ehSaidaMembros(arquivoAtivo, nomeCol)) {
+                  reposicionarMembroPorStatus(i);
+                  renderizarTabela();
+                } else if (arquivoAtivo === "membroslista.js" && (nomeCol === "Entrada" || nomeCol === "Cargo")) {
+                  organizarMembrosAutomaticamente();
+                  renderizarTabela();
+                }
+              };
+              controleEdicao = select;
+            } else {
+              const input = document.createElement("input");
+              input.type = "text";
+              input.value = exibirValorCampo(arquivoAtivo, nomeCol, valorCampo);
+
+              input.oninput = (e) => {
+                item.campos[colIdx] = e.target.value;
+                marcarAlterado(arquivoAtivo);
+                if (colIdx === idxImg && imgPreview) {
+                  const novoSrc = montarSrcImagem(e.target.value);
+                  imgPreview.src = novoSrc;
+                  imgPreview.style.opacity = novoSrc ? "1" : "0.2";
+                }
+              };
+
+              if (arquivoAtivo === "membroslista.js" && nomeCol === "Capitania") {
+                input.onchange = () => {
+                  reposicionarMembroPorStatus(i);
+                  renderizarTabela();
+                };
+              } else if (arquivoAtivo === "membroslista.js" && nomeCol === "Nome") {
+                input.onchange = () => {
+                  organizarMembrosAutomaticamente();
+                  renderizarTabela();
+                };
               }
-            };
+              controleEdicao = input;
+            }
 
-            td.appendChild(input);
+            if (campoPossuiPopup(arquivoAtivo, nomeCol)) {
+              const wrap = document.createElement("div");
+              wrap.className = "cell-edit-wrap";
+
+              const btnExpand = document.createElement("button");
+              btnExpand.type = "button";
+              btnExpand.className = "btn-expand";
+              btnExpand.innerText = "✏️";
+              btnExpand.title = `Abrir pop-up de visualização/edição para ${nomeCol}`;
+              btnExpand.onclick = () => abrirModalCampo(arquivoAtivo, i, colIdx, nomeCol, controleEdicao);
+
+              wrap.appendChild(controleEdicao);
+              wrap.appendChild(btnExpand);
+              td.appendChild(wrap);
+            } else {
+              td.appendChild(controleEdicao);
+            }
+
             tr.appendChild(td);
 
             if (colIdx === idxImg) {
@@ -517,15 +1176,63 @@
 
         tbody.appendChild(tr);
       });
+
+      atualizarBotoesContextuais();
     }
 
     function moverLinha(index, direcao) {
       const itens = dadosArquivos[arquivoAtivo];
-      const novoIndex = index + direcao;
-      if (!itens || novoIndex < 0 || novoIndex >= itens.length) return;
-      [itens[index], itens[novoIndex]] = [itens[novoIndex], itens[index]];
+      if (!itens || index < 0 || index >= itens.length) return;
+
+      const passos = obterQuantidadePassos();
+      const deslocamento = direcao * passos;
+      const novoIndex = Math.max(0, Math.min(itens.length - 1, index + deslocamento));
+      if (novoIndex === index) return;
+
+      const [removido] = itens.splice(index, 1);
+      itens.splice(novoIndex, 0, removido);
+
       marcarAlterado(arquivoAtivo);
       renderizarTabela();
+    }
+
+    // Extrai um valor numérico comparável (ex.: "2024", "2024.1", "08/2023", "2022 - Atual")
+    function extrairChaveEntrada(valorEntrada) {
+      const texto = String(valorEntrada || "").trim();
+      if (!texto) return null;
+
+      // Procura um ano de 4 dígitos (19xx ou 20xx) ou qualquer número
+      const matchAno4 = texto.match(/\b(19\d{2}|20\d{2})\b/);
+      if (matchAno4) {
+        const ano = parseInt(matchAno4[1], 10);
+        // Se houver semestre/período logo após o ano (ex.: 2024.1 ou 2024-2), usa como fração decimal
+        const aposAno = texto.slice(matchAno4.index + matchAno4[1].length);
+        const matchPeriodo = aposAno.match(/^[./-]\s*(\d+)/);
+        const sub = matchPeriodo ? parseInt(matchPeriodo[1], 10) / 100 : 0;
+        return ano + sub;
+      }
+
+      const matchNumero = texto.match(/(\d+(?:[.,]\d+)?)/);
+      if (matchNumero) {
+        const num = parseFloat(matchNumero[1].replace(",", "."));
+        return Number.isFinite(num) ? num : null;
+      }
+
+      return null;
+    }
+
+    function ordenarMembrosPorEntrada() {
+      if (arquivoAtivo !== "membroslista.js") return;
+      const itens = dadosArquivos[arquivoAtivo];
+      if (!Array.isArray(itens) || itens.length === 0) return;
+
+      organizarMembrosAutomaticamente(sentidoOrdenacaoEntrada);
+      marcarAlterado(arquivoAtivo);
+      renderizarTabela();
+
+      const direcaoLabel = sentidoOrdenacaoEntrada === "asc" ? "mais antigos primeiro" : "mais recentes primeiro";
+      mostrarAviso(`Organização automática aplicada (${direcaoLabel})`);
+      sentidoOrdenacaoEntrada = sentidoOrdenacaoEntrada === "asc" ? "desc" : "asc";
     }
 
     function adicionarLinha(isDivisor) {
@@ -567,8 +1274,8 @@
         if (item.tipo === "divisor") {
           return `  ### ${escaparCrase((item.texto || "").trim())}`;
         }
-        const valores = Array.from({ length: colunas.length }, (_, idx) =>
-          escaparCrase(((item.campos && item.campos[idx]) || "").trim())
+        const valores = colunas.map((nomeCol, idx) =>
+          formatarValorCampoParaJS(nomeArquivo, nomeCol, item.campos && item.campos[idx])
         );
         return `  ${valores.join(" | ")} |`;
       });
