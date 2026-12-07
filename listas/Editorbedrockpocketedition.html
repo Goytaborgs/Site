@@ -234,6 +234,7 @@
     let alteracoesPendentes = {};
     let arquivoAtivo = null;
     const sentidoOrdenacaoEntrada = "asc";
+    let linhaDestaqueIndex = null;
 
     // Controle do pop-up
     let contextoModal = null; // { nomeArquivo, linhaIndex, colIdx, nomeColuna, inputRef }
@@ -537,6 +538,18 @@
       return /\b(19\d{2}|20\d{2})\b/.test(limpo) || /\d/.test(limpo);
     }
 
+    function membroEstaAtivo(item) {
+      const saida = String(item?.campos?.[5] ?? "").trim();
+      return !possuiDataRealSaida(saida);
+    }
+
+    function ehMembroFundadorAtivo(item) {
+      if (!membroEstaAtivo(item)) return false;
+      const cargo = normalizarComparacaoTexto(item?.campos?.[1] ?? "");
+      const capitania = normalizarComparacaoTexto(item?.campos?.[2] ?? "");
+      return /\bfundador(?:a)?\b/.test(cargo) || /\bfundador(?:a)?\b/.test(capitania);
+    }
+
     function primeiroCargoCapitaniaComecaComEx(valorCapitania) {
       const limpo = String(valorCapitania ?? "").trim();
       if (!limpo) return false;
@@ -559,8 +572,13 @@
       return /\bvice\b/.test(textoNorm);
     }
 
-    // Captura o cargo/capitania sem duplicar gênero (capitão/capitã) e separa Vice Geral abaixo de Geral
-    function obterChaveHierarquiaCapitania(valorCapitania) {
+    // Captura o cargo/capitania sem duplicar gênero (capitão/capitã) e separa Vice Geral abaixo de Geral;
+    // membro fundador e ativo aparece no topo de todas as capitanias (inclusive Capitão Geral)
+    function obterChaveHierarquiaCapitania(valorCapitania, item = null) {
+      if (item && ehMembroFundadorAtivo(item)) {
+        return { base: -1, sub: 0 };
+      }
+
       const limpo = String(valorCapitania ?? "").trim();
       if (!limpo) {
         return { base: 99, sub: 0 };
@@ -574,6 +592,9 @@
 
       const ehVice = temTermoVice(norm);
 
+      if (/\bfundador(?:a)?\b/.test(norm)) {
+        return { base: -1, sub: 0 };
+      }
       if (/\borientador(?:a)?\b/.test(norm)) {
         return { base: 0, sub: ehVice ? 1 : 0 };
       }
@@ -619,7 +640,7 @@
         .map((item, idxOriginal) => ({
           item,
           idxOriginal,
-          hierarquia: obterChaveHierarquiaCapitania(item.campos?.[2] ?? "")
+          hierarquia: obterChaveHierarquiaCapitania(item.campos?.[2] ?? "", item)
         }))
         .sort((a, b) => {
           if (a.hierarquia.base !== b.hierarquia.base) {
@@ -695,7 +716,35 @@
       dadosArquivos["membroslista.js"] = resultado;
     }
 
-    function reposicionarMembroPorStatus(linhaIndex) {
+    function focarLinhaItem(itemAlvo, nomeArquivoAlvo = "membroslista.js") {
+      const itens = dadosArquivos[nomeArquivoAlvo];
+      if (!Array.isArray(itens) || !itemAlvo) return;
+      const novoIdx = itens.indexOf(itemAlvo);
+      if (novoIdx < 0) return;
+
+      linhaDestaqueIndex = novoIdx;
+      if (arquivoAtivo === nomeArquivoAlvo) {
+        renderizarTabela();
+      }
+
+      requestAnimationFrame(() => {
+        const tbody = document.getElementById("corpoTabela");
+        const linhaEl = tbody?.children?.[novoIdx];
+        if (linhaEl) {
+          linhaEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          linhaEl.style.transition = "background-color 0.4s ease";
+          linhaEl.style.backgroundColor = "rgba(56, 139, 253, 0.22)";
+          setTimeout(() => {
+            linhaEl.style.backgroundColor = "";
+            if (linhaDestaqueIndex === novoIdx) {
+              linhaDestaqueIndex = null;
+            }
+          }, 1800);
+        }
+      });
+    }
+
+    function reposicionarMembroPorStatus(linhaIndex, focarAposMover = false) {
       const itens = dadosArquivos["membroslista.js"];
       if (!Array.isArray(itens) || !itens[linhaIndex] || itens[linhaIndex].tipo !== "item") {
         return linhaIndex;
@@ -717,7 +766,7 @@
         if (novoIdxExMembros >= 0) {
           destino = novoIdxExMembros + 1;
         }
-      } else if (capitania.trim() !== "") {
+      } else if (capitania.trim() !== "" || ehMembroFundadorAtivo(membro)) {
         if (!primeiroCargoCapitaniaComecaComEx(capitania)) {
           if (novoIdxCapitaes >= 0) {
             destino = novoIdxCapitaes + 1;
@@ -739,7 +788,13 @@
 
       itens.splice(destino, 0, membro);
       organizarMembrosAutomaticamente();
-      return destino;
+      const indiceFinal = itens.indexOf(membro);
+
+      if (focarAposMover) {
+        focarLinhaItem(membro, "membroslista.js");
+      }
+
+      return indiceFinal >= 0 ? indiceFinal : destino;
     }
 
     function atualizarPreviewModal() {
@@ -808,23 +863,27 @@
 
       const itens = dadosArquivos[nomeArquivo];
       if (itens && itens[linhaIndex] && itens[linhaIndex].tipo === "item") {
-        if (!Array.isArray(itens[linhaIndex].campos)) {
-          itens[linhaIndex].campos = [];
+        const itemAlvo = itens[linhaIndex];
+        if (!Array.isArray(itemAlvo.campos)) {
+          itemAlvo.campos = [];
         }
-        itens[linhaIndex].campos[colIdx] = valorFinal;
+        itemAlvo.campos[colIdx] = valorFinal;
         marcarAlterado(nomeArquivo);
 
         if (nomeArquivo === "membroslista.js" && nomeColuna === "Capitania") {
-          reposicionarMembroPorStatus(linhaIndex);
+          reposicionarMembroPorStatus(linhaIndex, true);
         } else if (nomeArquivo === "projetoslista.js" && nomeColuna === "Troféus") {
-          organizarProjetosPorStatus(false, itens[linhaIndex]);
-        }
-
-        if (inputRef && inputRef.isConnected) {
-          inputRef.value = exibirValorCampo(nomeArquivo, nomeColuna, valorFinal);
-        }
-        if (arquivoAtivo === nomeArquivo) {
-          renderizarTabela();
+          organizarProjetosPorStatus(false, itemAlvo);
+          if (arquivoAtivo === nomeArquivo) {
+            renderizarTabela();
+          }
+        } else {
+          if (inputRef && inputRef.isConnected) {
+            inputRef.value = exibirValorCampo(nomeArquivo, nomeColuna, valorFinal);
+          }
+          if (arquivoAtivo === nomeArquivo) {
+            renderizarTabela();
+          }
         }
       }
 
@@ -917,7 +976,6 @@
       return contador + 1;
     }
 
-    // Varre os arquivos conhecidos e carrega todos os que possuem gbl_text (ou variável padrão)
     async function carregarArquivosAdjacentes(silencioso = false) {
       if (!silencioso && temAlteracoesPendentes()) {
         const prosseguir = confirm("Existem alterações não exportadas. Deseja recarregar os arquivos e descartar as alterações atuais?");
@@ -1350,9 +1408,11 @@
                 item.campos[colIdx] = e.target.value;
                 marcarAlterado(arquivoAtivo);
                 if (ehSaidaMembros(arquivoAtivo, nomeCol)) {
-                  reposicionarMembroPorStatus(i);
-                  renderizarTabela();
-                } else if (arquivoAtivo === "membroslista.js" && (nomeCol === "Entrada" || nomeCol === "Cargo")) {
+                  reposicionarMembroPorStatus(i, true);
+                } else if (arquivoAtivo === "membroslista.js" && nomeCol === "Entrada") {
+                  organizarMembrosAutomaticamente();
+                  focarLinhaItem(item, "membroslista.js");
+                } else if (arquivoAtivo === "membroslista.js" && nomeCol === "Cargo") {
                   organizarMembrosAutomaticamente();
                   renderizarTabela();
                 } else if (arquivoAtivo === "projetoslista.js" && nomeCol === "Status") {
@@ -1378,13 +1438,21 @@
 
               if (arquivoAtivo === "membroslista.js" && nomeCol === "Capitania") {
                 input.onchange = () => {
-                  reposicionarMembroPorStatus(i);
-                  renderizarTabela();
+                  reposicionarMembroPorStatus(i, true);
                 };
               } else if (arquivoAtivo === "membroslista.js" && nomeCol === "Nome") {
                 input.onchange = () => {
                   organizarMembrosAutomaticamente();
                   renderizarTabela();
+                };
+              } else if (arquivoAtivo === "membroslista.js" && nomeCol === "Entrada") {
+                input.onchange = () => {
+                  organizarMembrosAutomaticamente();
+                  focarLinhaItem(item, "membroslista.js");
+                };
+              } else if (ehSaidaMembros(arquivoAtivo, nomeCol)) {
+                input.onchange = () => {
+                  reposicionarMembroPorStatus(i, true);
                 };
               } else if (arquivoAtivo === "projetoslista.js" && nomeCol === "Troféus") {
                 input.onchange = () => {
@@ -1529,7 +1597,11 @@
         organizarProjetosPorStatus(true, novoItem);
       } else if (arquivoAtivo === "membroslista.js") {
         const novoIdx = listaAtual.length - 1;
-        reposicionarMembroPorStatus(novoIdx);
+        reposicionarMembroPorStatus(novoIdx, false);
+        marcarAlterado(arquivoAtivo);
+        renderizarTabela();
+        focarLinhaItem(novoItem, "membroslista.js");
+        return;
       }
 
       marcarAlterado(arquivoAtivo);
