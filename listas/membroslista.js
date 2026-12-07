@@ -24,7 +24,7 @@ var gbl_text = [
   Gabrielly Torres | Eletrônica |  | Engenharia de Computação | 2024 | - | images/membros/Gabrielly_Torres.jpg |  |
   Paulo Marques | Eletrônica |  | Engenharia Elétrica | 2024 | - | images/membros/Paulo_Marques.png | E: Paulo.marques@gsuite.iff.edu.br |
   André Falcão | Mecânica |  | Engenharia Mecânica | 2024 | - | images/membros/André_Falcão.jpg |  |
-  Jônatas Pedro Cardoso Siqueira | Mecânica | Ex Vice Capitão Geral | Engenharia Mecânica | 2024 | - | images/membros/Jônatas.jpg | I:jonatas_3ds / L:jônatas-pedro-cardoso-siqueira-692660320 |
+  Jônatas Pedro Cardoso Siqueira | Mecânica | Ex Vice Capitão Geral 2025.2 - 2026.2 / Ex Capitão de Rádio Controlados 2025.1 - 2025.2 | Engenharia Mecânica | 2024 | - | images/membros/Jônatas.jpg | I:jonatas_3ds / L:jônatas-pedro-cardoso-siqueira-692660320 |
   Krishna Lotério | Mecânica |  | Engenharia de Controle e Automação | 2024 | - |  |  |
   Patrick Rangel Pereira | Mecânica |  | Engenharia de Controle e Automação | 2024 | - | images/membros/Patrick_Rangel.jpg | L:patrick-rangel-2b262b1aa |
   Gabriel Nunes | Software |  | Engenharia de Computação | 2024 | - | images/membros/Gabriel_Nunes_da_Silva.jpg | I: gabriel__gns |
