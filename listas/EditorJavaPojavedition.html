@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerenciador GRC — Cronograma e Evento</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 20px; background: #0d1117; color: #c9d1d9; max-width: 1400px; margin: 0 auto; }
+    .header-box { background: #161b22; padding: 16px; border-radius: 8px; border: 1px solid #30363d; margin-bottom: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .abas { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid #30363d; padding-bottom: 10px; flex-wrap: wrap; }
+    .aba { background: #21262d; color: #8b949e; border: 1px solid #30363d; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .aba:hover { color: #f0f6fc; background: #30363d; }
+    .aba.ativa { background: #1f6feb; color: #ffffff; border-color: #388bfd; }
+    .table-wrap { overflow-x: auto; border: 1px solid #30363d; border-radius: 8px; background: #161b22; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { border-bottom: 1px solid #30363d; padding: 10px; text-align: left; vertical-align: middle; }
+    th { background: #21262d; color: #f0f6fc; font-size: 13px; white-space: nowrap; }
+    .celula-posicao { font-weight: 700; color: #8b949e; font-size: 13px; text-align: center; white-space: nowrap; width: 64px; }
+    .linha-divisor .celula-posicao { color: #58a6ff; }
+    .linha-divisor { background: #1c2431; }
+    .linha-divisor input[type="date"] { font-weight: bold; color: #58a6ff; max-width: 190px; }
+    .divisor-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .divisor-rotulo { font-weight: 700; color: #79c0ff; font-size: 14px; }
+    input[type="text"], input[type="date"], select.campo-select { background: #0d1117; color: #c9d1d9; border: 1px solid #30363d; padding: 7px 9px; border-radius: 6px; width: 100%; box-sizing: border-box; font-size: 14px; min-width: 110px; }
+    input[type="date"] { width: auto; color-scheme: dark; }
+    input[type="text"]:focus, input[type="date"]:focus, select.campo-select:focus { border-color: #58a6ff; outline: none; }
+    .passo-controle { display: inline-flex; align-items: center; gap: 6px; background: #0d1117; border: 1px solid #30363d; padding: 4px 8px; border-radius: 6px; font-size: 13px; color: #8b949e; }
+    .input-passos { width: 58px; background: #161b22; color: #f0f6fc; border: 1px solid #30363d; border-radius: 4px; padding: 4px 6px; font-size: 13px; text-align: center; }
+    .input-passos:focus { border-color: #58a6ff; outline: none; }
+    button { padding: 8px 14px; cursor: pointer; border: 1px solid rgba(240,246,252,0.1); border-radius: 6px; font-weight: 600; font-size: 13px; transition: 0.2s; }
+    .btn-connect { background: #238636; color: white; font-size: 14px; }
+    .btn-connect:hover { background: #2ea043; }
+    .btn-refresh { background: #21262d; color: #c9d1d9; }
+    .btn-refresh:hover { background: #30363d; }
+    .btn-add { background: #30363d; color: #f0f6fc; }
+    .btn-add:hover:not(:disabled) { background: #484f58; }
+    .btn-move { background: #21262d; color: #c9d1d9; padding: 4px 8px; }
+    .btn-move:hover:not(:disabled) { background: #30363d; }
+    .btn-move:disabled, button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-del { background: #da3633; color: white; }
+    .btn-del:hover { background: #f85149; }
+    .btn-save { background: #8957e5; color: white; margin-left: auto; }
+    .btn-save:hover:not(:disabled) { background: #a371f7; }
+    .btn-copy { background: #21262d; color: #f0f6fc; }
+    .btn-copy:hover:not(:disabled) { background: #30363d; }
+    .status-salvo { color: #3fb950; font-weight: bold; font-size: 13px; display: none; }
+    .status-pendente { color: #d29922; font-weight: bold; font-size: 13px; display: none; }
+    .card-evento { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; display: grid; gap: 18px; }
+    .grid-evento { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .campo-bloco label { display: block; font-size: 13px; font-weight: 600; color: #f0f6fc; margin-bottom: 6px; }
+    .campo-bloco small { display: block; font-size: 12px; color: #8b949e; margin-top: 4px; }
+    .preview-card { background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 14px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .preview-card img { width: 88px; height: 64px; object-fit: cover; border-radius: 6px; border: 1px solid #30363d; }
+    .preview-texto { font-size: 13px; color: #c9d1d9; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <div class="header-box">
+    <button type="button" class="btn-connect" onclick="carregarArquivosAdjacentes()">🔄 Carregar Listas</button>
+    <button type="button" class="btn-refresh" onclick="carregarArquivosAdjacentes()">🔄 Atualizar</button>
+    <button type="button" class="btn-add" id="btnAdd" onclick="adicionarLinha()" disabled>+ Nova Atividade</button>
+    <button type="button" class="btn-add" id="btnAddDia" onclick="adicionarDia()" style="display:none;">+ Novo Dia</button>
+
+    <label class="passo-controle" id="controlePassos" for="inputPassos" title="Quantidade de linhas para mover ao clicar em ▲ ou ▼">
+      Mover:
+      <input type="number" id="inputPassos" class="input-passos" value="1" min="1" max="999" onchange="normalizarPassos()">
+      linhas
+    </label>
+
+    <span id="msgPendente" class="status-pendente">● Alterações não exportadas</span>
+    <span id="msgSalvo" class="status-salvo">✔ Pronto!</span>
+
+    <button type="button" class="btn-copy" id="btnCopy" onclick="copiarCodigoJS()" disabled>📋 Copiar .js</button>
+    <button type="button" class="btn-save" id="btnSave" onclick="baixarArquivoJS()" disabled>⬇️ Baixar .js</button>
+  </div>
+
+  <div class="abas" id="containerAbas"></div>
+
+  <div id="areaCronograma" class="table-wrap">
+    <table>
+      <thead id="cabecalhoTabela">
+        <tr>
+          <th style="width: 64px; text-align:center;">#</th>
+          <th style="width: 95px;">Ordem</th>
+          <th style="width: 170px;">Horário</th>
+          <th>Atividade</th>
+          <th style="width: 75px;">Ação</th>
+        </tr>
+      </thead>
+      <tbody id="corpoTabela">
+        <tr>
+          <td colspan="5" style="text-align:center; padding: 40px; color: #8b949e;">
+            Carregando arquivos adjacentes...
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="areaEvento" class="card-evento" style="display:none;"></div>
+
+  <script>
+    const PASTA_LISTAS = "./";
+    const ABAS_PADRAO = ["cronogramalista.js", "eventolista.js"];
+
+    let dadosCronograma = [];
+    let dadosEvento = {
+      dataEvento: "",
+      inscricaoInicioIso: "",
+      inscricaoFimIso: "",
+      imagemAnterior: ""
+    };
+    let alteracoesPendentes = {
+      "cronogramalista.js": false,
+      "eventolista.js": false
+    };
+    let abaAtiva = "cronogramalista.js";
+
+    window.addEventListener("beforeunload", (event) => {
+      if (Object.values(alteracoesPendentes).some(Boolean)) {
+        event.preventDefault();
+        event.returnValue = "";
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      carregarArquivosAdjacentes(true);
+    });
+
+    function obterQuantidadePassos() {
+      const input = document.getElementById("inputPassos");
+      const val = parseInt(input?.value, 10);
+      return Number.isFinite(val) && val >= 1 ? val : 1;
+    }
+
+    function normalizarPassos() {
+      const input = document.getElementById("inputPassos");
+      if (input) input.value = String(obterQuantidadePassos());
+    }
+
+    function marcarAlterado(nomeArquivo) {
+      alteracoesPendentes[nomeArquivo] = true;
+      atualizarStatusUI();
+    }
+
+    function atualizarStatusUI() {
+      const pendente = Boolean(alteracoesPendentes[abaAtiva]);
+      document.getElementById("msgPendente").style.display = pendente ? "inline" : "none";
+      if (pendente) {
+        document.getElementById("msgSalvo").style.display = "none";
+      }
+    }
+
+    function mostrarAviso(texto) {
+      const el = document.getElementById("msgSalvo");
+      el.textContent = `✔ ${texto}`;
+      el.style.display = "inline";
+      setTimeout(() => { el.style.display = "none"; }, 2800);
+    }
+
+    function extrairBlocoTemplate(conteudoJS) {
+      const inicio = conteudoJS.indexOf("`");
+      const fim = conteudoJS.lastIndexOf("`");
+      if (inicio !== -1 && fim > inicio) {
+        return conteudoJS.slice(inicio + 1, fim);
+      }
+      return "";
+    }
+
+    function escaparCrase(texto) {
+      return String(texto ?? "").replace(/`/g, "\\`");
+    }
+
+    function montarSrcImagem(caminho) {
+      const limpo = String(caminho ?? "").trim();
+      if (!limpo) return "";
+      if (/^(https?:\/\/|data:|blob:|\.\.\/|\/)/i.test(limpo)) {
+        return limpo;
+      }
+      return `../${limpo}`;
+    }
+
+    // Converte "YYYY-MM-DD" para objeto Date local seguro (evita deslocamento de fuso)
+    function isoParaDataLocal(iso) {
+      const m = String(iso ?? "").trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return null;
+      const ano = parseInt(m[1], 10);
+      const mes = parseInt(m[2], 10);
+      const dia = parseInt(m[3], 10);
+      const d = new Date(ano, mes - 1, dia);
+      if (d.getFullYear() !== ano || d.getMonth() !== mes - 1 || d.getDate() !== dia) {
+        return null;
+      }
+      return d;
+    }
+
+    function dataLocalParaIso(d) {
+      if (!(d instanceof Date) || Number.isNaN(d.getTime())) return "";
+      const ano = String(d.getFullYear()).padStart(4, "0");
+      const mes = String(d.getMonth() + 1).padStart(2, "0");
+      const dia = String(d.getDate()).padStart(2, "0");
+      return `${ano}-${mes}-${dia}`;
+    }
+
+    // Formata "YYYY-MM-DD" -> "20/11/2026 (sexta-feira)"
+    function formatarDiaComSemana(iso) {
+      const d = isoParaDataLocal(iso);
+      if (!d) return "";
+      const dia = String(d.getDate()).padStart(2, "0");
+      const mes = String(d.getMonth() + 1).padStart(2, "0");
+      const ano = d.getFullYear();
+      const semana = d.toLocaleDateString("pt-BR", { weekday: "long" });
+      return `${dia}/${mes}/${ano} (${semana})`;
+    }
+
+    // Extrai "YYYY-MM-DD" de strings como "20/11/2026 (sexta-feira)" ou "2026-11-20"
+    function extrairIsoDeTextoDia(texto) {
+      const s = String(texto ?? "").trim();
+      const isoDireto = s.match(/\b(\d{4}-\d{2}-\d{2})\b/);
+      if (isoDireto && isoParaDataLocal(isoDireto[1])) {
+        return isoDireto[1];
+      }
+      const br = s.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/);
+      if (br) {
+        const dia = br[1].padStart(2, "0");
+        const mes = br[2].padStart(2, "0");
+        const ano = br[3];
+        const candidato = `${ano}-${mes}-${dia}`;
+        if (isoParaDataLocal(candidato)) return candidato;
+      }
+      return "";
+    }
+
+    // Converte texto livre de inscrição (ex.: "19 de maio" ou "19/05/2026") para "YYYY-MM-DD"
+    function extrairIsoInscricao(texto, anoReferencia = null) {
+      const s = String(texto ?? "").trim().toLowerCase();
+      if (!s) return "";
+
+      const isoDireto = s.match(/\b(\d{4}-\d{2}-\d{2})\b/);
+      if (isoDireto && isoParaDataLocal(isoDireto[1])) {
+        return isoDireto[1];
+      }
+
+      const dmy = s.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/);
+      if (dmy) {
+        const candidato = `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
+        if (isoParaDataLocal(candidato)) return candidato;
+      }
+
+      const meses = {
+        janeiro: "01", fevereiro: "02", marco: "03", "março": "03",
+        abril: "04", maio: "05", junho: "06", julho: "07",
+        agosto: "08", setembro: "09", outubro: "10", novembro: "11", dezembro: "12"
+      };
+      const ext = s.match(/\b(\d{1,2})\s+de\s+([a-zç]+)(?:\s+de\s+(\d{4}))?\b/i);
+      if (ext) {
+        const dia = ext[1].padStart(2, "0");
+        const mes = meses[ext[2]];
+        const ano = ext[3] || anoReferencia || String(new Date().getFullYear());
+        if (mes) {
+          const candidato = `${ano}-${mes}-${dia}`;
+          if (isoParaDataLocal(candidato)) return candidato;
+        }
+      }
+
+      return "";
+    }
+
+    // Formata "YYYY-MM-DD" para texto sem dia da semana (ex.: "19 de maio")
+    function formatarDataInscricaoSemDia(iso) {
+      const d = isoParaDataLocal(iso);
+      if (!d) return "";
+      const dia = d.getDate();
+      const mes = d.toLocaleDateString("pt-BR", { month: "long" });
+      return `${dia} de ${mes}`;
+    }
+
+    function parsearCronograma(conteudoJS) {
+      const bloco = extrairBlocoTemplate(conteudoJS);
+      if (!bloco.trim()) return [];
+
+      const linhas = bloco.replace(/\r\n?/g, "\n").split("\n");
+      const itens = [];
+
+      for (const linhaBruta of linhas) {
+        const linha = linhaBruta.trim();
+        if (!linha) continue;
+
+        if (linha.startsWith("###")) {
+          const brutoDiv = linha.replace(/^###\s*/, "").trim();
+          const dataIso = extrairIsoDeTextoDia(brutoDiv);
+          itens.push({
+            tipo: "divisor",
+            dataIso
+          });
+        } else if (linha.startsWith("|")) {
+          const colunas = linha
+            .split("|")
+            .map(c => c.trim())
+            .filter(Boolean);
+
+          if (colunas.length >= 2 && /^\d/.test(colunas[0])) {
+            const horario = colunas[0].replace(/\s*-\s*/g, "-");
+            const atividade = colunas.slice(1).join(" | ").trim();
+            itens.push({
+              tipo: "item",
+              horario,
+              atividade
+            });
+          }
+        }
+      }
+
+      return itens;
+    }
+
+    function parsearEvento(conteudoJS) {
+      const bloco = extrairBlocoTemplate(conteudoJS);
+      const resultado = {
+        dataEvento: "",
+        inscricaoInicioIso: "",
+        inscricaoFimIso: "",
+        imagemAnterior: ""
+      };
+
+      if (!bloco.trim()) return resultado;
+
+      const inscricoes = [];
+      const linhas = bloco.replace(/\r\n?/g, "\n").split("\n");
+
+      for (const linhaBruta of linhas) {
+        const linha = linhaBruta.trim();
+        if (!linha) continue;
+
+        if (linha.startsWith("###")) {
+          resultado.dataEvento = linha.replace(/^###\s*/, "").trim();
+        } else if (linha.startsWith("##")) {
+          resultado.imagemAnterior = linha.replace(/^##\s*/, "").trim();
+        } else if (linha.startsWith("#")) {
+          inscricoes.push(linha.replace(/^#\s*/, "").trim());
+        }
+      }
+
+      const anoRefMatch = resultado.dataEvento.match(/\b(19\d{2}|20\d{2})\b/);
+      const anoRef = anoRefMatch ? anoRefMatch[1] : null;
+
+      resultado.inscricaoInicioIso = extrairIsoInscricao(inscricoes[0] || "", anoRef);
+      resultado.inscricaoFimIso = extrairIsoInscricao(inscricoes[1] || "", anoRef);
+      return resultado;
+    }
+
+    async function carregarArquivosAdjacentes(silencioso = false) {
+      if (!silencioso && Object.values(alteracoesPendentes).some(Boolean)) {
+        const ok = confirm("Existem alterações não exportadas. Deseja recarregar mesmo assim?");
+        if (!ok) return;
+      }
+
+      alteracoesPendentes = {
+        "cronogramalista.js": false,
+        "eventolista.js": false
+      };
+
+      try {
+        const respCrono = await fetch(`${PASTA_LISTAS}cronogramalista.js?v=${Date.now()}`, { cache: "no-store" });
+        if (respCrono.ok) {
+          dadosCronograma = parsearCronograma(await respCrono.text());
+        }
+      } catch (err) {
+        console.warn("Não foi possível carregar cronogramalista.js:", err);
+      }
+
+      try {
+        const respEvento = await fetch(`${PASTA_LISTAS}eventolista.js?v=${Date.now()}`, { cache: "no-store" });
+        if (respEvento.ok) {
+          dadosEvento = parsearEvento(await respEvento.text());
+        }
+      } catch (err) {
+        console.warn("Não foi possível carregar eventolista.js:", err);
+      }
+
+      document.getElementById("btnAdd").disabled = false;
+      document.getElementById("btnCopy").disabled = false;
+      document.getElementById("btnSave").disabled = false;
+
+      renderizarAbas();
+      selecionarAba(abaAtiva);
+    }
+
+    function renderizarAbas() {
+      const container = document.getElementById("containerAbas");
+      container.innerHTML = "";
+
+      for (const nome of ABAS_PADRAO) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "aba" + (nome === abaAtiva ? " ativa" : "");
+        if (nome === "cronogramalista.js") {
+          const qtd = dadosCronograma.filter(x => x.tipo === "item").length;
+          btn.textContent = `${nome} (${qtd})`;
+        } else {
+          btn.textContent = nome;
+        }
+        btn.onclick = () => selecionarAba(nome);
+        container.appendChild(btn);
+      }
+    }
+
+    function selecionarAba(nome) {
+      abaAtiva = nome;
+      renderizarAbas();
+      atualizarStatusUI();
+
+      const ehCrono = nome === "cronogramalista.js";
+      document.getElementById("areaCronograma").style.display = ehCrono ? "block" : "none";
+      document.getElementById("areaEvento").style.display = ehCrono ? "none" : "block";
+      document.getElementById("btnAddDia").style.display = ehCrono ? "inline-block" : "none";
+      document.getElementById("controlePassos").style.display = ehCrono ? "inline-flex" : "none";
+
+      const btnAdd = document.getElementById("btnAdd");
+      btnAdd.textContent = ehCrono ? "+ Nova Atividade" : "+ Limpar Campos";
+
+      if (ehCrono) {
+        renderizarTabelaCronograma();
+      } else {
+        renderizarEditorEvento();
+      }
+    }
+
+    function renderizarTabelaCronograma() {
+      const tbody = document.getElementById("corpoTabela");
+      tbody.innerHTML = "";
+
+      if (dadosCronograma.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align:center; padding: 32px; color: #8b949e;">
+              Nenhuma linha encontrada. Clique em "+ Novo Dia" ou "+ Nova Atividade".
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      let contadorDia = 0;
+
+      dadosCronograma.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+
+        const tdNum = document.createElement("td");
+        tdNum.className = "celula-posicao";
+        if (item.tipo === "divisor") {
+          contadorDia = 0;
+          tdNum.textContent = "###";
+        } else {
+          contadorDia++;
+          tdNum.textContent = String(contadorDia);
+        }
+        tr.appendChild(tdNum);
+
+        const tdOrdem = document.createElement("td");
+        const btnUp = document.createElement("button");
+        btnUp.type = "button";
+        btnUp.className = "btn-move";
+        btnUp.textContent = "▲";
+        btnUp.disabled = idx === 0;
+        btnUp.onclick = () => moverLinha(idx, -obterQuantidadePassos());
+
+        const btnDown = document.createElement("button");
+        btnDown.type = "button";
+        btnDown.className = "btn-move";
+        btnDown.textContent = "▼";
+        btnDown.disabled = idx >= dadosCronograma.length - 1;
+        btnDown.onclick = () => moverLinha(idx, obterQuantidadePassos());
+
+        tdOrdem.appendChild(btnUp);
+        tdOrdem.appendChild(document.createTextNode(" "));
+        tdOrdem.appendChild(btnDown);
+        tr.appendChild(tdOrdem);
+
+        if (item.tipo === "divisor") {
+          tr.className = "linha-divisor";
+          const tdDiv = document.createElement("td");
+          tdDiv.colSpan = 2;
+
+          const wrap = document.createElement("div");
+          wrap.className = "divisor-wrap";
+
+          const inputData = document.createElement("input");
+          inputData.type = "date";
+          inputData.value = item.dataIso || "";
+
+          const spanFormatado = document.createElement("span");
+          spanFormatado.className = "divisor-rotulo";
+          spanFormatado.textContent = formatarDiaComSemana(item.dataIso);
+
+          inputData.onchange = (e) => {
+            item.dataIso = e.target.value;
+            spanFormatado.textContent = formatarDiaComSemana(item.dataIso);
+            marcarAlterado("cronogramalista.js");
+          };
+
+          wrap.appendChild(inputData);
+          wrap.appendChild(spanFormatado);
+          tdDiv.appendChild(wrap);
+          tr.appendChild(tdDiv);
+        } else {
+          const tdHora = document.createElement("td");
+          const inputHora = document.createElement("input");
+          inputHora.type = "text";
+          inputHora.value = item.horario || "";
+          inputHora.placeholder = "Ex.: 08:00 ou 10:30-16:00";
+          inputHora.oninput = (e) => {
+            item.horario = e.target.value.replace(/\s*-\s*/g, "-");
+            marcarAlterado("cronogramalista.js");
+          };
+          tdHora.appendChild(inputHora);
+          tr.appendChild(tdHora);
+
+          const tdAtiv = document.createElement("td");
+          const inputAtiv = document.createElement("input");
+          inputAtiv.type = "text";
+          inputAtiv.value = item.atividade || "";
+          inputAtiv.placeholder = "Descrição da atividade";
+          inputAtiv.oninput = (e) => {
+            item.atividade = e.target.value;
+            marcarAlterado("cronogramalista.js");
+          };
+          tdAtiv.appendChild(inputAtiv);
+          tr.appendChild(tdAtiv);
+        }
+
+        const tdAcao = document.createElement("td");
+        const btnDel = document.createElement("button");
+        btnDel.type = "button";
+        btnDel.className = "btn-del";
+        btnDel.textContent = "✕";
+        btnDel.title = "Remover linha";
+        btnDel.onclick = () => deletarLinha(idx);
+        tdAcao.appendChild(btnDel);
+        tr.appendChild(tdAcao);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function moverLinha(index, delta) {
+      if (index < 0 || index >= dadosCronograma.length) return;
+      const destino = Math.max(0, Math.min(dadosCronograma.length - 1, index + delta));
+      if (destino === index) return;
+
+      const [removido] = dadosCronograma.splice(index, 1);
+      dadosCronograma.splice(destino, 0, removido);
+      marcarAlterado("cronogramalista.js");
+      renderizarTabelaCronograma();
+    }
+
+    function deletarLinha(index) {
+      if (!dadosCronograma[index]) return;
+      dadosCronograma.splice(index, 1);
+      marcarAlterado("cronogramalista.js");
+      renderizarAbas();
+      renderizarTabelaCronograma();
+    }
+
+    function adicionarDia() {
+      const hojeIso = dataLocalParaIso(new Date());
+      dadosCronograma.push({
+        tipo: "divisor",
+        dataIso: hojeIso
+      });
+      marcarAlterado("cronogramalista.js");
+      renderizarTabelaCronograma();
+    }
+
+    function adicionarLinha() {
+      if (abaAtiva === "cronogramalista.js") {
+        if (!dadosCronograma.some(x => x.tipo === "divisor")) {
+          dadosCronograma.push({ tipo: "divisor", dataIso: dataLocalParaIso(new Date()) });
+        }
+        dadosCronograma.push({
+          tipo: "item",
+          horario: "08:00",
+          atividade: ""
+        });
+        marcarAlterado("cronogramalista.js");
+        renderizarAbas();
+        renderizarTabelaCronograma();
+      } else if (abaAtiva === "eventolista.js") {
+        dadosEvento = {
+          dataEvento: "",
+          inscricaoInicioIso: "",
+          inscricaoFimIso: "",
+          imagemAnterior: ""
+        };
+        marcarAlterado("eventolista.js");
+        renderizarEditorEvento();
+      }
+    }
+
+    function renderizarEditorEvento() {
+      const container = document.getElementById("areaEvento");
+      const srcImg = montarSrcImagem(dadosEvento.imagemAnterior);
+
+      container.innerHTML = `
+        <div class="grid-evento">
+          <div class="campo-bloco">
+            <label for="evData">Data do Evento (###)</label>
+            <input id="evData" type="text" value="${escaparAtributo(dadosEvento.dataEvento)}" placeholder="Ex.: 20 21 e 22 de Novembro">
+            <small>Linha iniciada com ### no bloco gbl_text.</small>
+          </div>
+
+          <div class="campo-bloco">
+            <label for="evInscInicio">Dia Inicial das Inscrições (#1)</label>
+            <input id="evInscInicio" type="date" value="${escaparAtributo(dadosEvento.inscricaoInicioIso)}">
+            <small>Primeira linha iniciada com # (sem dia da semana).</small>
+          </div>
+
+          <div class="campo-bloco">
+            <label for="evInscFim">Dia Final das Inscrições (#2)</label>
+            <input id="evInscFim" type="date" value="${escaparAtributo(dadosEvento.inscricaoFimIso)}">
+            <small>Segunda linha iniciada com # (sem dia da semana).</small>
+          </div>
+
+          <div class="campo-bloco">
+            <label for="evImagem">Foto da Edição Anterior (##)</label>
+            <input id="evImagem" type="text" value="${escaparAtributo(dadosEvento.imagemAnterior)}" placeholder="Ex.: images/GRC2026.jpeg">
+            <small>Linha iniciada com ##.</small>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <img id="evPreviewImg" src="${escaparAtributo(srcImg)}" alt="Prévia" onerror="this.style.opacity='0.2'" onload="this.style.opacity='1'">
+          <div class="preview-texto" id="evResumoTexto"></div>
+        </div>
+      `;
+
+      const elData = document.getElementById("evData");
+      elData.oninput = (e) => {
+        dadosEvento.dataEvento = e.target.value;
+        marcarAlterado("eventolista.js");
+        atualizarResumoEvento();
+      };
+
+      const elInicio = document.getElementById("evInscInicio");
+      elInicio.onchange = (e) => {
+        dadosEvento.inscricaoInicioIso = e.target.value;
+        marcarAlterado("eventolista.js");
+        atualizarResumoEvento();
+      };
+
+      const elFim = document.getElementById("evInscFim");
+      elFim.onchange = (e) => {
+        dadosEvento.inscricaoFimIso = e.target.value;
+        marcarAlterado("eventolista.js");
+        atualizarResumoEvento();
+      };
+
+      const elImg = document.getElementById("evImagem");
+      elImg.oninput = (e) => {
+        dadosEvento.imagemAnterior = e.target.value;
+        marcarAlterado("eventolista.js");
+        const imgEl = document.getElementById("evPreviewImg");
+        const novoSrc = montarSrcImagem(e.target.value);
+        imgEl.src = novoSrc;
+        imgEl.style.opacity = novoSrc ? "1" : "0.2";
+        atualizarResumoEvento();
+      };
+
+      atualizarResumoEvento();
+    }
+
+    function escaparAtributo(texto) {
+      return String(texto ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;");
+    }
+
+    function atualizarResumoEvento() {
+      const resumoEl = document.getElementById("evResumoTexto");
+      if (!resumoEl) return;
+      const inicioTxt = formatarDataInscricaoSemDia(dadosEvento.inscricaoInicioIso) || "-";
+      const fimTxt = formatarDataInscricaoSemDia(dadosEvento.inscricaoFimIso) || "-";
+      resumoEl.innerHTML = `
+        <strong>Evento:</strong> ${escaparAtributo(dadosEvento.dataEvento || "-")}<br>
+        <strong>Inscrições:</strong> de ${escaparAtributo(inicioTxt)} até ${escaparAtributo(fimTxt)}<br>
+        <strong>Imagem:</strong> ${escaparAtributo(dadosEvento.imagemAnterior || "-")}
+      `;
+    }
+
+    function gerarConteudoCronogramaJS() {
+      const linhas = [];
+      for (const item of dadosCronograma) {
+        if (item.tipo === "divisor") {
+          const rotuloDia = formatarDiaComSemana(item.dataIso);
+          linhas.push(`###${escaparCrase(rotuloDia)}`);
+        } else {
+          const h = escaparCrase((item.horario || "").trim().replace(/\s*-\s*/g, "-"));
+          const a = escaparCrase((item.atividade || "").trim());
+          linhas.push(`| ${h} | ${a} |`);
+        }
+      }
+      return `var gbl_text = [\n\`\n${linhas.join("\n")}\n\`\n];\n`;
+    }
+
+    function gerarConteudoEventoJS() {
+      const linhas = [];
+      if ((dadosEvento.dataEvento || "").trim()) {
+        linhas.push(`###${escaparCrase(dadosEvento.dataEvento.trim())}`);
+      }
+      const inicioFormatado = formatarDataInscricaoSemDia(dadosEvento.inscricaoInicioIso);
+      if (inicioFormatado) {
+        linhas.push(`#${escaparCrase(inicioFormatado)}`);
+      }
+      const fimFormatado = formatarDataInscricaoSemDia(dadosEvento.inscricaoFimIso);
+      if (fimFormatado) {
+        linhas.push(`#${escaparCrase(fimFormatado)}`);
+      }
+      if ((dadosEvento.imagemAnterior || "").trim()) {
+        linhas.push(`##${escaparCrase(dadosEvento.imagemAnterior.trim())}`);
+      }
+      return `var gbl_text = [\`\n${linhas.join("\n")}\n\`];\n`;
+    }
+
+    function gerarConteudoJS(nomeArquivo = abaAtiva) {
+      if (nomeArquivo === "eventolista.js") {
+        return gerarConteudoEventoJS();
+      }
+      return gerarConteudoCronogramaJS();
+    }
+
+    async function copiarCodigoJS() {
+      const conteudo = gerarConteudoJS(abaAtiva);
+      try {
+        await navigator.clipboard.writeText(conteudo);
+        alteracoesPendentes[abaAtiva] = false;
+        atualizarStatusUI();
+        mostrarAviso(`${abaAtiva} copiado!`);
+      } catch (err) {
+        alert("Não foi possível copiar automaticamente. Use o botão Baixar .js.");
+      }
+    }
+
+    function baixarArquivoJS() {
+      const conteudo = gerarConteudoJS(abaAtiva);
+      const blob = new Blob([conteudo], { type: "application/javascript;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = abaAtiva;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      alteracoesPendentes[abaAtiva] = false;
+      atualizarStatusUI();
+      mostrarAviso(`${abaAtiva} baixado!`);
+    }
+  </script>
+</body>
+</html>
