@@ -320,9 +320,6 @@
 
     function exibirValorCampo(nomeArquivo, nomeColuna, valorCampo) {
       const texto = String(valorCampo ?? "");
-      if (ehSaidaMembros(nomeArquivo, nomeColuna) && texto.trim().toLowerCase() === "atuante") {
-        return "-";
-      }
       if (campoMultilinhaChaves(nomeArquivo, nomeColuna)) {
         return removerChavesExternas(texto).replace(/\n+/g, " / ");
       }
@@ -336,12 +333,11 @@
         const anos = obterListaAnosDinamica();
         const opcoes = [
           { value: "", label: "Selecione..." },
-          { value: "atuante", label: "-" },
+          { value: "-", label: "-" },
           ...anos.map(a => ({ value: a, label: a }))
         ];
-        const normalizado = limpo === "-" ? "atuante" : limpo;
-        if (normalizado && normalizado !== "atuante" && !anos.includes(normalizado)) {
-          opcoes.push({ value: normalizado, label: `${normalizado} (atual)` });
+        if (limpo && limpo !== "-" && !anos.includes(limpo)) {
+          opcoes.push({ value: limpo, label: `${limpo} (atual)` });
         }
         return opcoes;
       }
@@ -532,7 +528,7 @@
 
     function possuiDataRealSaida(valorSaida) {
       const limpo = String(valorSaida ?? "").trim();
-      if (!limpo || limpo === "-" || limpo.toLowerCase() === "atuante") {
+      if (!limpo || limpo === "-") {
         return false;
       }
       return /\b(19\d{2}|20\d{2})\b/.test(limpo) || /\d/.test(limpo);
@@ -1403,10 +1399,7 @@
                 optionEl.textContent = opt.label;
                 select.appendChild(optionEl);
               });
-              const valorSelect = (ehSaidaMembros(arquivoAtivo, nomeCol) && valorCampo.trim() === "-")
-                ? "atuante"
-                : valorCampo;
-              select.value = valorSelect;
+              select.value = valorCampo;
               select.onchange = (e) => {
                 item.campos[colIdx] = e.target.value;
                 marcarAlterado(arquivoAtivo);
@@ -1580,7 +1573,7 @@
         if (idx === idxImg) return imgPadrao;
         if (arquivoAtivo === "projetoslista.js" && col === "Status") return "ativo";
         if (arquivoAtivo === "membroslista.js" && col === "Entrada") return anoAtualSeguro;
-        if (arquivoAtivo === "membroslista.js" && col === "Saída") return "atuante";
+        if (arquivoAtivo === "membroslista.js" && col === "Saída") return "-";
         if (arquivoAtivo === "premioslista.js" && col === "Ano") return anoAtualSeguro;
         return "";
       });
