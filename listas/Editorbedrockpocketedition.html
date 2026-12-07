@@ -884,6 +884,9 @@
           if (arquivoAtivo === nomeArquivo) {
             renderizarTabela();
           }
+          if (nomeArquivo === "membroslista.js") {
+            focarLinhaItem(itemAlvo, "membroslista.js");
+          }
         }
       }
 
@@ -1409,12 +1412,9 @@
                 marcarAlterado(arquivoAtivo);
                 if (ehSaidaMembros(arquivoAtivo, nomeCol)) {
                   reposicionarMembroPorStatus(i, true);
-                } else if (arquivoAtivo === "membroslista.js" && nomeCol === "Entrada") {
+                } else if (arquivoAtivo === "membroslista.js" && (nomeCol === "Entrada" || nomeCol === "Cargo")) {
                   organizarMembrosAutomaticamente();
                   focarLinhaItem(item, "membroslista.js");
-                } else if (arquivoAtivo === "membroslista.js" && nomeCol === "Cargo") {
-                  organizarMembrosAutomaticamente();
-                  renderizarTabela();
                 } else if (arquivoAtivo === "projetoslista.js" && nomeCol === "Status") {
                   organizarProjetosPorStatus(false, item);
                   renderizarTabela();
@@ -1440,12 +1440,7 @@
                 input.onchange = () => {
                   reposicionarMembroPorStatus(i, true);
                 };
-              } else if (arquivoAtivo === "membroslista.js" && nomeCol === "Nome") {
-                input.onchange = () => {
-                  organizarMembrosAutomaticamente();
-                  renderizarTabela();
-                };
-              } else if (arquivoAtivo === "membroslista.js" && nomeCol === "Entrada") {
+              } else if (arquivoAtivo === "membroslista.js" && (nomeCol === "Nome" || nomeCol === "Entrada")) {
                 input.onchange = () => {
                   organizarMembrosAutomaticamente();
                   focarLinhaItem(item, "membroslista.js");
