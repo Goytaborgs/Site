@@ -1,7 +1,7 @@
 var gbl_text = [
   `
   ### Capitães
-  Revair Mendes | Gestão | Fundador / Orientador |  | 2017 | atuante |  |  |
+  Revair Mendes | Gestão | Fundador / Orientador |  | 2017 | - |  |  |
   Yasmin Barcelos Rangel | Software | Capitã Geral | Engenharia da Computação | 2025 | - |  | - |
   Caroline Leal | Mecânica | Vice Capitã Geral | Engenharia Mecânica | 2024 | - |  |  |
   Carlos Henrique Júnior | Comunicação | Capitão da Comunicação | Bacharelado em Design | 2025 | - | images/membros/Carlos_Henrique_de_Souza_Júnior.jpg | I:c.hjunior / E:henrique.junior.sf@gmail.com / L:carlos-henrique-de-souza-j%C3%BAnior-1673a2163 |
