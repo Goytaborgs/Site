@@ -14,6 +14,7 @@ var gbl_text = [
   ### Membros
   Wesley Velasco de Carvalho | Eletrônica |  | Engenharia de Controle e Automação | 2020 | - | images/membros/Wesley_Velasco.jpg | I:wesley_velasc0 / E:wesley01velasco@gmail.com |
   Julia Ribeiro Baptista | Software | Ex Capitã Geral 2023 - 2024 / Ex Capitã de Software - 2023.2 | Engenharia de Computação | 2022 | - | images/membros/Julia_Baptista.jpg | I:juliabapptista / G:JuhRBaptista / L:júlia-baptista-84b65a232 / E:juliabapptista@gmail.com / |
+  Gabriel da Silva Souza | Eletrônica |  | Engenharia Elétrica | 2023 | - | images/membros/Gabriel_Souza.jpg |  |
   Jander Luiz de Sá | Eletrônica |  | Engenharia de Controle e Automação | 2023 | - | images/membros/Jander_de_Sá.jpeg | I:jander_sa / E:desajander@gmail.com |
   Heverton Souza | Software | Ex Capitão de Software | Engenharia de Computação | 2023 | - | images/membros/Heverton_Souza.jpg | I:heverton.souza.01 / G:Heverton-Souza / L:heverton-souza-b29b90208 / E:hevertonsilvadesouza@gmail.com |
   Jorge Henrique Lacerda | Software | Ex Capitão da Gestão / Ex Capitão Geral | Engenharia de Controle e Automação | 2023 | - | images/membros/Jorge_Henrique.jpeg | I:jorge_de_lacerda / E:ilacerda.jorge@gsuite.iff.edu.br |
@@ -27,7 +28,6 @@ var gbl_text = [
   Patrick Rangel Pereira | Mecânica |  | Engenharia de Controle e Automação | 2024 | - | images/membros/Patrick_Rangel.jpg | L:patrick-rangel-2b262b1aa |
   Gabriel Nunes | Software | Ex Capitão Geral | Engenharia de Computação | 2024 | - | images/membros/Gabriel_Nunes_da_Silva.jpg | I: gabriel__gns |
   Nauhan Alves | Software | Ex Capitão do Software | Engenharia de Computação | 2024 | - | images/membros/Nauhan_Alves.png | G:Nauzoo / L:nauhanalves |
-  Gabriel da Silva Souza | Eletrônica |  | Engenharia Elétrica | 2025 | - |  | - |
   Giovanna Lima Barrada | Eletrônica |  | Engenharia Elétrica | 2025 | - |  | L:giovanna-barrada E:barradagiovanna@gmail.com |
   Júlia Ferreira | Eletrônica |  | Engenharia Elétrica | 2025 | - |  | - |
   Marcos Bruno Fernandes | Eletrônica |  | Engenharia Elétrica | 2025 | - |  | - |
@@ -73,7 +73,6 @@ var gbl_text = [
   Giulia Mota | Comunicacao | Ex Capitã de Comunicação | Engenharia de Controle e Automação | 2023 | 2024 | images/membros/Giulia_Mota.jpeg |  |
   Laura Rangel | Comunicação | Ex Vice Capitã Geral / Ex Capitã de Comunicação 2024.2 | Engenharia de Computação | 2023 | 2025 | images/membros/Laura_Maria.jpg | I:laura_rangel252 / E:laura.maria.lf.rangel@gmail.com |
   Dênys Pessanha dos Santos | Eletrônica |  | Engenharia de Computação | 2023 | 2024 | images/membros/Denys_Pessanha.jpeg | I:denys_gtr_ |
-  Gabriel Souza | Eletrônica |  | Engenharia Elétrica | 2023 | 2025 | images/membros/Gabriel_Souza.jpg |  |
   Ingrid Coutinho | Eletrônica |  | Engenharia de Controle e Automação | 2023 | 2024 | images/membros/Ingrid_Souza.jpg | L:ingrid-c-163475105 / E:ingrid.ssc1@gmail.com |
   Maria Luisa | Eletrônica |  | Engenharia de Controle e Automação | 2023 | 2024 | images/membros/Maria_Luisa.jpg | I:luisatheworld / G:luisatheworld / L:marialuisapaes / E:mariluisapaes@gmail.com |
   Marllon Batista | Eletrônica | Ex Capitão de Eletrônica | Engenharia de Controle e Automação | 2023 | 2025 | images/membros/Marllon_Batista.jpeg | I:marllonbatista_ / G:marllonbatista / L:marllon-batista-99ba76278 |
