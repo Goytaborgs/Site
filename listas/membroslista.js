@@ -1,18 +1,16 @@
-//    NOME     |               CARGO                  |               Curso               | Entrou | Saiu | caminho da imagem | instagram
-
 var gbl_text = [
   `
   ### Capitães
+  Revair Mendes | Gestão | Fundador / Orientador |  | 2017 | atuante |  |  |
   Yasmin Barcelos Rangel | Software | Capitã Geral | Engenharia da Computação | 2025 | - |  | - |
   Caroline Leal | Mecânica | Vice Capitã Geral | Engenharia Mecânica | 2024 | - |  |  |
   Carlos Henrique Júnior | Comunicação | Capitão da Comunicação | Bacharelado em Design | 2025 | - | images/membros/Carlos_Henrique_de_Souza_Júnior.jpg | I:c.hjunior / E:henrique.junior.sf@gmail.com / L:carlos-henrique-de-souza-j%C3%BAnior-1673a2163 |
   Breno Tavares Inacio | Eletrônica | Capitão de Eletrônica | Engenharia Elétrica | 2025 | - | images/membros/Breno_Tavares.jpg | L:brenotavaresinacio E:breno.i@gsuite.iff.edu.br |
   Gustavo Rimes | Gestão | Capitão de Gestão | Engenharia Mecânica | 2024 | - |  |  |
-  Ezequias da Silva Fernandes | Mecânica | Capitão da Mecânica | Engenharia Mecânica | 2024 | - |  | - |
+  Ezequias da Silva Fernandes | Mecânica | Capitão da Mecânica | Engenharia Mecânica | 2025 | - |  | - |
   Pedro Thalles | Eletrônica | Capitão dos Rádios Controlados | Engenharia de Controle e Automação | 2025 | - | images/membros/Pedro_Thalles.jpg | - |
   Theo Nascimento | Software | Capitão do Software Embarcado | Engenharia de Computação | 2025 | - |  | - |
   Kauã Vieira de Souza Araújo | Software | Capitão do Software Web | Engenharia de Computação | 2026 | - |  | - |
-  Revair Mendes | Gestão | Fundador / Orientador |  | 2017 | atuante |  |  |
   ### Membros
   Wesley Velasco de Carvalho | Eletrônica |  | Engenharia de Controle e Automação | 2020 | - | images/membros/Wesley_Velasco.jpg | I:wesley_velasc0 / E:wesley01velasco@gmail.com |
   Julia Ribeiro Baptista | Software | Ex Capitã Geral 2023 - 2024 / Ex Capitã de Software - 2023.2 | Engenharia de Computação | 2022 | - | images/membros/Julia_Baptista.jpg | I:juliabapptista / G:JuhRBaptista / L:júlia-baptista-84b65a232 / E:juliabapptista@gmail.com / |
@@ -48,6 +46,7 @@ var gbl_text = [
   Fernanda Panisset | Mecânica |  | Engenharia Mecânica | 2026 | - |  |  |
   Gustavo Cândido | Mecânica |  | Engenharia de Controle e Automação | 2026 | - |  |  |
   Maria Luiza da Silva Madeira Leite | Mecânica |  | Engenharia Mecânica | 2026 | - |  |  |
+  Mizael David | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros/ |  |
   Nicolas Carusi | Mecânica |  | Engenharia Mecânica | 2026 | - |  |  |
   Davi Ramos | Software |  | Engenharia de Controle e Automação | 2026 | - |  | - |
   Miria de Souza Rangel | Software |  | Engenharia de Computação | 2026 | - |  | - |
