@@ -20,17 +20,15 @@
     .linha-divisor input[type="date"] { font-weight: bold; color: #58a6ff; max-width: 190px; }
     .divisor-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .divisor-rotulo { font-weight: 700; color: #79c0ff; font-size: 14px; }
-    input[type="text"], input[type="date"], select.campo-select { background: #0d1117; color: #c9d1d9; border: 1px solid #30363d; padding: 7px 9px; border-radius: 6px; width: 100%; box-sizing: border-box; font-size: 14px; min-width: 110px; }
+    input[type="text"], input[type="password"], input[type="date"], select.campo-select { background: #0d1117; color: #c9d1d9; border: 1px solid #30363d; padding: 7px 9px; border-radius: 6px; width: 100%; box-sizing: border-box; font-size: 14px; min-width: 110px; }
     input[type="date"] { width: auto; color-scheme: dark; }
-    input[type="text"]:focus, input[type="date"]:focus, select.campo-select:focus { border-color: #58a6ff; outline: none; }
+    input[type="text"]:focus, input[type="password"]:focus, input[type="date"]:focus, select.campo-select:focus { border-color: #58a6ff; outline: none; }
     .passo-controle { display: inline-flex; align-items: center; gap: 6px; background: #0d1117; border: 1px solid #30363d; padding: 4px 8px; border-radius: 6px; font-size: 13px; color: #8b949e; }
     .input-passos { width: 58px; background: #161b22; color: #f0f6fc; border: 1px solid #30363d; border-radius: 4px; padding: 4px 6px; font-size: 13px; text-align: center; }
     .input-passos:focus { border-color: #58a6ff; outline: none; }
     button { padding: 8px 14px; cursor: pointer; border: 1px solid rgba(240,246,252,0.1); border-radius: 6px; font-weight: 600; font-size: 13px; transition: 0.2s; }
     .btn-connect { background: #238636; color: white; font-size: 14px; }
     .btn-connect:hover { background: #2ea043; }
-    .btn-refresh { background: #21262d; color: #c9d1d9; }
-    .btn-refresh:hover { background: #30363d; }
     .btn-add { background: #30363d; color: #f0f6fc; }
     .btn-add:hover:not(:disabled) { background: #484f58; }
     .btn-move { background: #21262d; color: #c9d1d9; padding: 4px 8px; }
@@ -38,12 +36,23 @@
     .btn-move:disabled, button:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-del { background: #da3633; color: white; }
     .btn-del:hover { background: #f85149; }
-    .btn-save { background: #8957e5; color: white; margin-left: auto; }
+    .btn-save { background: #8957e5; color: white; }
     .btn-save:hover:not(:disabled) { background: #a371f7; }
-    .btn-copy { background: #21262d; color: #f0f6fc; }
-    .btn-copy:hover:not(:disabled) { background: #30363d; }
+    .btn-update { background: #1f6feb; color: #ffffff; margin-left: auto; }
+    .btn-update:hover:not(:disabled) { background: #388bfd; }
     .status-salvo { color: #3fb950; font-weight: bold; font-size: 13px; display: none; }
     .status-pendente { color: #d29922; font-weight: bold; font-size: 13px; display: none; }
+    .status-auth { font-size: 13px; color: #8b949e; }
+    .status-auth.ok { color: #3fb950; font-weight: 600; }
+    .status-auth.erro { color: #f85149; font-weight: 600; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(1, 4, 9, 0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+    .modal-backdrop.aberto { display: flex; }
+    .modal-box { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 22px; width: 100%; max-width: 460px; display: grid; gap: 14px; }
+    .modal-box h3 { margin: 0; font-size: 17px; color: #f0f6fc; }
+    .modal-box p { margin: 0; font-size: 13px; color: #8b949e; line-height: 1.45; }
+    .modal-acoes { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+    .btn-secundario { background: #21262d; color: #c9d1d9; }
+    .btn-secundario:hover { background: #30363d; }
     .card-evento { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; display: grid; gap: 18px; }
     .grid-evento { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .campo-bloco label { display: block; font-size: 13px; font-weight: 600; color: #f0f6fc; margin-bottom: 6px; }
@@ -56,8 +65,9 @@
 <body>
 
   <div class="header-box">
-    <button type="button" class="btn-connect" onclick="carregarArquivosAdjacentes()">🔄 Carregar Listas</button>
-    <button type="button" class="btn-refresh" onclick="carregarArquivosAdjacentes()">🔄 Atualizar</button>
+    <button type="button" class="btn-connect" onclick="abrirModalLogin()">🔐 Login GitHub</button>
+    <span id="statusAuth" class="status-auth">🔒 Atualização bloqueada (faça login)</span>
+
     <button type="button" class="btn-add" id="btnAdd" onclick="adicionarLinha()" disabled>+ Nova Atividade</button>
     <button type="button" class="btn-add" id="btnAddDia" onclick="adicionarDia()" style="display:none;">+ Novo Dia</button>
 
@@ -67,10 +77,10 @@
       linhas
     </label>
 
-    <span id="msgPendente" class="status-pendente">● Alterações não exportadas</span>
+    <span id="msgPendente" class="status-pendente">● Alterações não salvas</span>
     <span id="msgSalvo" class="status-salvo">✔ Pronto!</span>
 
-    <button type="button" class="btn-copy" id="btnCopy" onclick="copiarCodigoJS()" disabled>📋 Copiar .js</button>
+    <button type="button" class="btn-update" id="btnUpdate" onclick="atualizarArquivoNoGitHub()" disabled>🔄 Atualizar</button>
     <button type="button" class="btn-save" id="btnSave" onclick="baixarArquivoJS()" disabled>⬇️ Baixar .js</button>
   </div>
 
@@ -99,9 +109,61 @@
 
   <div id="areaEvento" class="card-evento" style="display:none;"></div>
 
+  <div id="modalLogin" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tituloModalLogin">
+    <div class="modal-box">
+      <h3 id="tituloModalLogin">Autenticação GitHub</h3>
+      <p>Informe a conta que fará a alteração, o dono e o repositório para verificar se há permissão de escrita na pasta atual.</p>
+
+      <div class="campo-bloco">
+        <label for="ghConta">Conta GitHub (usuário)</label>
+        <input id="ghConta" type="text" placeholder="Ex.: usuario-autorizado">
+      </div>
+
+      <div class="campo-bloco">
+        <label for="ghOwner">Dono / Organização (owner)</label>
+        <input id="ghOwner" type="text" placeholder="Ex.: minha-org ou meu-usuario">
+      </div>
+
+      <div class="campo-bloco">
+        <label for="ghRepo">Repositório (repo)</label>
+        <input id="ghRepo" type="text" placeholder="Ex.: site-grc">
+      </div>
+
+      <div class="campo-bloco">
+        <label for="ghBranch">Branch</label>
+        <input id="ghBranch" type="text" value="main" placeholder="Ex.: main">
+      </div>
+
+      <!-- Campo de token comentado conforme solicitação:
+      <div class="campo-bloco">
+        <label for="ghToken">Token de Acesso (PAT)</label>
+        <input id="ghToken" type="password" placeholder="ghp_... ou github_pat_...">
+      </div>
+      -->
+
+      <span id="msgErroLogin" class="status-auth erro" style="display:none;"></span>
+
+      <div class="modal-acoes">
+        <button type="button" class="btn-secundario" onclick="fecharModalLogin()">Cancelar</button>
+        <button type="button" class="btn-connect" id="btnConfirmarLogin" onclick="autenticarEConectar()">Validar e Liberar</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const PASTA_LISTAS = "./";
     const ABAS_PADRAO = ["cronogramalista.js", "eventolista.js"];
+
+    let sessaoGitHub = {
+      autenticado: false,
+      conta: "",
+      owner: "",
+      repo: "",
+      branch: "main",
+      pastaAtual: "",
+      // token: "",
+      shas: {}
+    };
 
     let dadosCronograma = [];
     let dadosEvento = {
@@ -124,8 +186,214 @@
     });
 
     window.addEventListener("DOMContentLoaded", () => {
+      inferirContextoDaUrl();
       carregarArquivosAdjacentes(true);
     });
+
+    function inferirContextoDaUrl() {
+      const host = window.location.hostname || "";
+      const pathParts = (window.location.pathname || "").split("/").filter(Boolean);
+      if (host.endsWith(".github.io")) {
+        const ownerInferido = host.replace(".github.io", "");
+        const repoInferido = pathParts[0] || "";
+        const pastaInferida = pathParts.slice(1, -1).join("/");
+        if (ownerInferido) document.getElementById("ghOwner").value = ownerInferido;
+        if (repoInferido) document.getElementById("ghRepo").value = repoInferido;
+        sessaoGitHub.pastaAtual = pastaInferida;
+      } else if (pathParts.length > 1) {
+        sessaoGitHub.pastaAtual = pathParts.slice(0, -1).join("/");
+      }
+    }
+
+    function normalizarCaminhoRepo(nomeArquivo) {
+      const pastaLimpa = String(sessaoGitHub.pastaAtual || "")
+        .trim()
+        .replace(/^\/+|\/+$/g, "");
+      return pastaLimpa ? `${pastaLimpa}/${nomeArquivo}` : nomeArquivo;
+    }
+
+    function codificarBase64Utf8(texto) {
+      const bytes = new TextEncoder().encode(texto);
+      let binario = "";
+      for (let i = 0; i < bytes.length; i++) {
+        binario += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binario);
+    }
+
+    function decodificarBase64Utf8(base64) {
+      const limpo = String(base64 || "").replace(/\n/g, "");
+      const binario = atob(limpo);
+      const bytes = new Uint8Array(binario.length);
+      for (let i = 0; i < binario.length; i++) {
+        bytes[i] = binario.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    function abrirModalLogin() {
+      document.getElementById("msgErroLogin").style.display = "none";
+      document.getElementById("modalLogin").classList.add("aberto");
+      document.getElementById("ghConta").focus();
+    }
+
+    function fecharModalLogin() {
+      document.getElementById("modalLogin").classList.remove("aberto");
+    }
+
+    function atualizarEstadoAuthUI() {
+      const elAuth = document.getElementById("statusAuth");
+      const btnUpdate = document.getElementById("btnUpdate");
+
+      if (sessaoGitHub.autenticado) {
+        elAuth.textContent = `🔓 ${sessaoGitHub.conta} (${sessaoGitHub.owner}/${sessaoGitHub.repo})`;
+        elAuth.className = "status-auth ok";
+        btnUpdate.disabled = false;
+      } else {
+        elAuth.textContent = "🔒 Atualização bloqueada (faça login)";
+        elAuth.className = "status-auth";
+        btnUpdate.disabled = true;
+      }
+    }
+
+    async function requisicaoGitHub(endpoint, opcoes = {}) {
+      const url = endpoint.startsWith("http")
+        ? endpoint
+        : `https://api.github.com${endpoint}`;
+
+      const headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        ...(opcoes.headers || {})
+      };
+
+      // Autenticação via token comentada conforme solicitação:
+      // if (sessaoGitHub.token) {
+      //   headers["Authorization"] = `Bearer ${sessaoGitHub.token}`;
+      // }
+
+      const resp = await fetch(url, {
+        ...opcoes,
+        headers
+      });
+
+      const dados = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        throw new Error(dados.message || `Erro HTTP ${resp.status} no GitHub.`);
+      }
+      return dados;
+    }
+
+    async function verificarPermissaoContaNoRepo(conta, owner, repo) {
+      const contaLimpa = conta.trim().toLowerCase();
+      const ownerLimpo = owner.trim().toLowerCase();
+
+      if (contaLimpa === ownerLimpo) {
+        return true;
+      }
+
+      const colaboradores = await requisicaoGitHub(
+        `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/collaborators/${encodeURIComponent(conta)}`
+      );
+      return Boolean(
+        colaboradores?.permissions?.push ||
+        colaboradores?.permissions?.admin ||
+        colaboradores?.permissions?.maintain
+      );
+    }
+
+    async function autenticarEConectar() {
+      const conta = document.getElementById("ghConta").value.trim();
+      const owner = document.getElementById("ghOwner").value.trim();
+      const repo = document.getElementById("ghRepo").value.trim();
+      const branch = document.getElementById("ghBranch").value.trim() || "main";
+      // const token = document.getElementById("ghToken")?.value.trim() || "";
+      const erroEl = document.getElementById("msgErroLogin");
+      const btnConf = document.getElementById("btnConfirmarLogin");
+
+      if (!conta || !owner || !repo) {
+        erroEl.textContent = "Preencha conta, dono e repositório.";
+        erroEl.style.display = "block";
+        return;
+      }
+
+      erroEl.style.display = "none";
+      btnConf.disabled = true;
+      btnConf.textContent = "Validando...";
+
+      try {
+        sessaoGitHub = {
+          autenticado: false,
+          conta,
+          owner,
+          repo,
+          branch,
+          pastaAtual: sessaoGitHub.pastaAtual || "",
+          // token,
+          shas: {}
+        };
+
+        await requisicaoGitHub(`/users/${encodeURIComponent(conta)}`);
+        const repoInfo = await requisicaoGitHub(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`);
+        const podeEscrever = await verificarPermissaoContaNoRepo(conta, owner, repo);
+
+        if (!podeEscrever) {
+          throw new Error(`A conta "${conta}" não possui permissão de escrita em ${repoInfo.full_name || `${owner}/${repo}`}.`);
+        }
+
+        sessaoGitHub.autenticado = true;
+        fecharModalLogin();
+        atualizarEstadoAuthUI();
+        await carregarArquivosDoGitHub();
+        mostrarAviso(`Conta ${conta} liberada`);
+      } catch (err) {
+        sessaoGitHub.autenticado = false;
+        atualizarEstadoAuthUI();
+        erroEl.textContent = err.message || "Falha na validação da conta e permissões.";
+        erroEl.style.display = "block";
+      } finally {
+        btnConf.disabled = false;
+        btnConf.textContent = "Validar e Liberar";
+      }
+    }
+
+    async function buscarArquivoGitHub(nomeArquivo) {
+      const caminho = normalizarCaminhoRepo(nomeArquivo);
+      const query = `?ref=${encodeURIComponent(sessaoGitHub.branch)}&t=${Date.now()}`;
+      const dados = await requisicaoGitHub(
+        `/repos/${encodeURIComponent(sessaoGitHub.owner)}/${encodeURIComponent(sessaoGitHub.repo)}/contents/${encodeURIComponent(caminho).replace(/%2F/g, "/")}${query}`
+      );
+      sessaoGitHub.shas[nomeArquivo] = dados.sha;
+      return decodificarBase64Utf8(dados.content || "");
+    }
+
+    async function carregarArquivosDoGitHub() {
+      let textoCrono = null;
+      let textoEvento = null;
+
+      try {
+        textoCrono = await buscarArquivoGitHub("cronogramalista.js");
+      } catch (err) {
+        console.warn("cronogramalista.js no GitHub:", err.message);
+      }
+
+      try {
+        textoEvento = await buscarArquivoGitHub("eventolista.js");
+      } catch (err) {
+        console.warn("eventolista.js no GitHub:", err.message);
+      }
+
+      if (typeof textoCrono === "string") dadosCronograma = parsearCronograma(textoCrono);
+      if (typeof textoEvento === "string") dadosEvento = parsearEvento(textoEvento);
+
+      alteracoesPendentes = {
+        "cronogramalista.js": false,
+        "eventolista.js": false
+      };
+      atualizarStatusUI();
+      renderizarAbas();
+      selecionarAba(abaAtiva);
+    }
 
     function obterQuantidadePassos() {
       const input = document.getElementById("inputPassos");
@@ -180,7 +448,6 @@
       return `../${limpo}`;
     }
 
-    // Converte "YYYY-MM-DD" para objeto Date local seguro (evita deslocamento de fuso)
     function isoParaDataLocal(iso) {
       const m = String(iso ?? "").trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
       if (!m) return null;
@@ -202,7 +469,6 @@
       return `${ano}-${mes}-${dia}`;
     }
 
-    // Formata "YYYY-MM-DD" -> "20/11/2026 (sexta-feira)"
     function formatarDiaComSemana(iso) {
       const d = isoParaDataLocal(iso);
       if (!d) return "";
@@ -213,7 +479,6 @@
       return `${dia}/${mes}/${ano} (${semana})`;
     }
 
-    // Extrai "YYYY-MM-DD" de strings como "20/11/2026 (sexta-feira)" ou "2026-11-20"
     function extrairIsoDeTextoDia(texto) {
       const s = String(texto ?? "").trim();
       const isoDireto = s.match(/\b(\d{4}-\d{2}-\d{2})\b/);
@@ -231,7 +496,6 @@
       return "";
     }
 
-    // Converte texto livre de inscrição (ex.: "19 de maio" ou "19/05/2026") para "YYYY-MM-DD"
     function extrairIsoInscricao(texto, anoReferencia = null) {
       const s = String(texto ?? "").trim().toLowerCase();
       if (!s) return "";
@@ -266,7 +530,6 @@
       return "";
     }
 
-    // Formata "YYYY-MM-DD" para texto sem dia da semana (ex.: "19 de maio")
     function formatarDataInscricaoSemDia(iso) {
       const d = isoParaDataLocal(iso);
       if (!d) return "";
@@ -351,7 +614,7 @@
 
     async function carregarArquivosAdjacentes(silencioso = false) {
       if (!silencioso && Object.values(alteracoesPendentes).some(Boolean)) {
-        const ok = confirm("Existem alterações não exportadas. Deseja recarregar mesmo assim?");
+        const ok = confirm("Existem alterações não salvas. Deseja recarregar mesmo assim?");
         if (!ok) return;
       }
 
@@ -379,8 +642,8 @@
       }
 
       document.getElementById("btnAdd").disabled = false;
-      document.getElementById("btnCopy").disabled = false;
       document.getElementById("btnSave").disabled = false;
+      atualizarEstadoAuthUI();
 
       renderizarAbas();
       selecionarAba(abaAtiva);
@@ -719,7 +982,7 @@
       if ((dadosEvento.imagemAnterior || "").trim()) {
         linhas.push(`##${escaparCrase(dadosEvento.imagemAnterior.trim())}`);
       }
-      return `var gbl_text = [\`\n${linhas.join("\n")}\n\`];\n`;
+      return `var gbl_text = [\`\n${linhas.join("\n")}\n\`\n];\n`;
     }
 
     function gerarConteudoJS(nomeArquivo = abaAtiva) {
@@ -729,15 +992,53 @@
       return gerarConteudoCronogramaJS();
     }
 
-    async function copiarCodigoJS() {
+    async function atualizarArquivoNoGitHub() {
+      if (!sessaoGitHub.autenticado) {
+        abrirModalLogin();
+        return;
+      }
+
+      const btnUpdate = document.getElementById("btnUpdate");
       const conteudo = gerarConteudoJS(abaAtiva);
+      const caminho = normalizarCaminhoRepo(abaAtiva);
+      const endpoint = `/repos/${encodeURIComponent(sessaoGitHub.owner)}/${encodeURIComponent(sessaoGitHub.repo)}/contents/${encodeURIComponent(caminho).replace(/%2F/g, "/")}`;
+
+      btnUpdate.disabled = true;
+
       try {
-        await navigator.clipboard.writeText(conteudo);
+        if (!sessaoGitHub.shas[abaAtiva]) {
+          try {
+            const atual = await requisicaoGitHub(`${endpoint}?ref=${encodeURIComponent(sessaoGitHub.branch)}`);
+            sessaoGitHub.shas[abaAtiva] = atual.sha;
+          } catch (_) {}
+        }
+
+        const payload = {
+          message: `Atualiza ${abaAtiva} via Gerenciador GRC (${sessaoGitHub.conta})`,
+          content: codificarBase64Utf8(conteudo),
+          branch: sessaoGitHub.branch
+        };
+
+        if (sessaoGitHub.shas[abaAtiva]) {
+          payload.sha = sessaoGitHub.shas[abaAtiva];
+        }
+
+        const resultado = await requisicaoGitHub(endpoint, {
+          method: "PUT",
+          body: JSON.stringify(payload)
+        });
+
+        if (resultado?.content?.sha) {
+          sessaoGitHub.shas[abaAtiva] = resultado.content.sha;
+        }
+
         alteracoesPendentes[abaAtiva] = false;
         atualizarStatusUI();
-        mostrarAviso(`${abaAtiva} copiado!`);
+        mostrarAviso(`${abaAtiva} atualizado no GitHub!`);
       } catch (err) {
-        alert("Não foi possível copiar automaticamente. Use o botão Baixar .js.");
+        alert(`Falha ao atualizar no GitHub: ${err.message}`);
+      } finally {
+        btnUpdate.disabled = !sessaoGitHub.autenticado;
       }
     }
 
