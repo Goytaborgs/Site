@@ -52,12 +52,13 @@ var gbl_text = [
   Miria de Souza Rangel | Software |  | Engenharia de Computação | 2026 | - |  | - |
   Taiane Kesi | Software |  | Engenharia de Computação | 2026 | - |  |  |
   ### Ex-Membros
-   | Gestão | Fundador | Engenharia de Controle e Automação | 2017 | 2018 | images/membros/ |  |
-   | Gestão | Fundador | Engenharia de Controle e Automação | 2017 | 2018 | images/membros/ |  |
+  Ana Cláudia | Gestão | Fundador | Engenharia de Controle e Automação | 2017 | 2018 | images/membros/ |  |
   Jennifer | Gestão | Fundador | Engenharia de Controle e Automação | 2017 | 2022 | images/membros/ |  |
   Mateus | Gestão | Fundador | Engenharia de Controle e Automação | 2017 | 2018 | images/membros/ |  |
+  Rebeca | Gestão | Fundador | Engenharia de Controle e Automação | 2017 | 2018 | images/membros/ |  |
   Thiago | Gestão | Fundador | Engenharia de Controle e Automação | 2017 | 2022 | images/membros/ |  |
   Vinicius | Gestão | Fundador | Engenharia de Controle e Automação | 2017 | 2018 | images/membros/ |  |
+  Vitor Hugo |  | Fundador | Engenharia de Controle e Automação | 2017 | 2018 | images/membros/ |  |
   Felipe Roen | Eletrônica | Ex Capitão de Eletrônica 2018 - 2021 | Engenharia de Computação | 2018 | 2022 |  | I:feliperoen |
   Rogerio Gomes | Eletrônica |  | Engenharia de Controle e Automação | 2019 | 2024 |  |  |
   Victor Hugo Nogueira Salvador | Mecânica | Ex Capitão Geral 2021 - 2022 / Ex - Capitão de Mecânica 2020 - 2021 | Engenharia de Controle e Automação | 2019 | 2024 | images/membros/Victor_Salvador.jpg | I:vhnsalvador / E:victor.hugo.salvador99@gmail.com |
