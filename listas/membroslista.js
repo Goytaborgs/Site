@@ -1,7 +1,7 @@
 var gbl_text = [
   `
   ### Capitães
-  Revair Mendes | Gestão | Fundador / Orientador |  | 2017 | - |  |  |
+  Revair Mendes | Gestão | Fundador / Orientador |  | 2017 | atuante |  |  |
   Yasmin Barcelos Rangel | Software | Capitã Geral | Engenharia da Computação | 2025 | - |  | - |
   Caroline Leal | Mecânica | Vice Capitã Geral | Engenharia Mecânica | 2024 | - |  |  |
   Carlos Henrique Júnior | Comunicação | Capitão da Comunicação | Bacharelado em Design | 2025 | - | images/membros/Carlos_Henrique_de_Souza_Júnior.jpg | I:c.hjunior / E:henrique.junior.sf@gmail.com / L:carlos-henrique-de-souza-j%C3%BAnior-1673a2163 |
@@ -33,7 +33,7 @@ var gbl_text = [
   Marcos Bruno Fernandes | Eletrônica |  | Engenharia Elétrica | 2025 | - |  | - |
   Adriele Ferreira Guimarães | Gestão |  | Licenciatura em Geografia | 2025 | - |  | - |
   Yasmin Vithória Fernandes Pessanha | Gestão |  | Licenciatura em Educação Física | 2025 | - | images/membros/Yasmin_Victória.jpg | I:yasmin_crf28 / E:vithoriayasmin2@gmail.com |
-  Gabriel Gomes | Mecânica |  | Engenharia Mecânica | 2025 | - |  | - |
+  Gabriel Gomes | Mecânica |  | Engenharia da Computação | 2025 | - |  | - |
   Matheus da Silva Pasco | Software |  | Engenharia de Computação | 2025 | - |  | - |
   Phablo Abreu da Cruz | Software |  | Engenharia de Controle e Automação | 2025 | - |  | I:phablo.abreu L:phablo-abreu-da-cruz-891691303 E:phablo.eng@hotmail.com |
   João Gabriel Batista | Comunicação |  | Licenciatura em Química | 2026 | - |  |  |
