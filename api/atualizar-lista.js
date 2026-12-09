@@ -1,26 +1,24 @@
 import crypto from "node:crypto";
 
 const EDITORES = {
-  editor1: {
-    owner: "SEU_USUARIO_GITHUB",
-    repo: "SEU_REPOSITORIO",
+  editorGRC: {
+    owner: "Goytaborgs",
+    repo: "Site",
     branch: "main",
     pasta: "listas",
     arquivos: ["cronogramalista.js", "eventolista.js"]
   },
-  editor2: {
-    owner: "SEU_USUARIO_GITHUB",
-    repo: "SEU_REPOSITORIO",
+  editorMain: {
+    owner: "Goytaborgs",
+    repo: "Site",
     branch: "main",
     pasta: "listas",
-    arquivos: ["cronogramalista.js", "eventolista.js"]
-  },
-  editor3: {
-    owner: "SEU_USUARIO_GITHUB",
-    repo: "SEU_REPOSITORIO",
-    branch: "main",
-    pasta: "listas",
-    arquivos: ["cronogramalista.js", "eventolista.js"]
+    arquivos: [
+      "lojalista.js",
+      "membroslista.js",
+      "premioslista.js",
+      "projetoslista.js"
+    ]
   }
 };
 
@@ -88,7 +86,7 @@ export default async function handler(req, res) {
     });
   }
 
-  const { editorId = "editor1", arquivo, conteudo } = req.body || {};
+  const { editorId, arquivo, conteudo } = req.body || {};
   const configEditor = EDITORES[editorId];
 
   if (!configEditor) {
@@ -145,7 +143,7 @@ export default async function handler(req, res) {
     }
 
     const bodyPut = {
-      message: `Atualiza ${caminhoArquivo} via Gerenciador GRC (${sessao.email})`,
+      message: `Atualiza ${caminhoArquivo} via Painel Administrativo (${sessao.email})`,
       content: Buffer.from(conteudo, "utf8").toString("base64"),
       branch: configEditor.branch
     };
