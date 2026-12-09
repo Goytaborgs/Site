@@ -1,62 +1,24 @@
 import crypto from "node:crypto";
 
-const EDITORES = {
-  editorGRC: {
-    owner: "Goytaborgs",
-    repo: "Site",
-    branch: "main",
-    pasta: "listas",
-    arquivos: ["cronogramalista.js", "eventolista.js"]
-  },
-  editorMain: {
-    owner: "Goytaborgs",
-    repo: "Site",
-    branch: "main",
-    pasta: "listas",
-    arquivos: [
-      "lojalista.js",
-      "membroslista.js",
-      "premioslista.js",
-      "projetoslista.js"
-    ]
-  }
-};
-
-function aplicarCors(req, res) {
-  const permitidas = (process.env.ALLOWED_ORIGIN || "*")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
-
-  const origemReq = req.headers.origin;
-  if (permitidas.includes("*")) {
-    res.setHeader("Access-Control-Allow-Origin", "*");
-  } else if (origemReq && permitidas.includes(origemReq)) {
-    res.setHeader("Access-Control-Allow-Origin", origemReq);
-    res.setHeader("Vary", "Origin");
-  } else if (permitidas[0]) {
-    res.setHeader("Access-Control-Allow-Origin", permitidas[0]);
-  }
-
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
-}
-
-function verificarToken(token, secret) {
-  if (!token || !secret) return null;
-  const partes = String(token).split(".");
+function validarSessao(tokenStr, secret) {
+  if (!tokenStr || !secret) return null;
+  const partes = String(tokenStr).split(".");
   if (partes.length !== 2) return null;
 
-  const [dados, assinatura] = partes;
-  const esperada = crypto
+  const [payloadB64, sigRecebida] = partes;
+  const sigEsperada = crypto
     .createHmac("sha256", secret)
-    .update(dados)
+    .update(payloadB64)
     .digest("base64url");
 
-  if (assinatura !== esperada) return null;
+  const bufA = Buffer.from(sigRecebida);
+  const bufB = Buffer.from(sigEsperada);
+  if (bufA.length !== bufB.length || !crypto.timingSafeEqual(bufA, bufB)) {
+    return null;
+  }
 
   try {
-    const payload = JSON.parse(Buffer.from(dados, "base64url").toString("utf8"));
+    const payload = JSON.parse(Buffer.from(payloadB64, "base64url").toString("utf8"));
     if (!payload.exp || Date.now() > payload.exp) return null;
     return payload;
   } catch {
@@ -65,116 +27,95 @@ function verificarToken(token, secret) {
 }
 
 export default async function handler(req, res) {
-  aplicarCors(req, res);
-
-  if (req.method === "OPTIONS") {
-    return res.status(200).end();
-  }
-
   if (req.method !== "POST") {
     return res.status(405).json({ ok: false, mensagem: "Método não permitido." });
   }
 
-  const authHeader = req.headers.authorization || "";
-  const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
-  const sessao = verificarToken(token, process.env.SESSION_SECRET);
+  const secret = process.env.SESSION_SECRET;
+  const token = process.env.GITHUB_TOKEN;
+  const owner = process.env.GITHUB_OWNER || "Goytaborgs";
+  const repo = process.env.GITHUB_REPO || "Site";
 
+  if (!secret || !token) {
+    return res.status(500).json({
+      ok: false,
+      mensagem: "Variáveis de ambiente ausentes no Vercel.",
+    });
+  }
+
+  const authHeader = req.headers.authorization || "";
+  const tokenSessao = authHeader.startsWith("Bearer ")
+    ? authHeader.slice(7).trim()
+    : (req.body?.sessionToken || "");
+
+  const sessao = validarSessao(tokenSessao, secret);
   if (!sessao) {
     return res.status(401).json({
       ok: false,
-      mensagem: "Sessão inválida ou expirada. Faça login novamente."
+      mensagem: "Sessão inválida ou expirada. Faça login novamente.",
     });
   }
 
-  const { editorId, arquivo, conteudo } = req.body || {};
-  const configEditor = EDITORES[editorId];
+  const arquivoBruto = req.body?.arquivo ?? req.body?.fileName;
+  const conteudoFinal = req.body?.conteudo ?? req.body?.content;
 
-  if (!configEditor) {
-    return res.status(400).json({ ok: false, mensagem: "Editor não configurado no servidor." });
-  }
+  const nomeArquivo = String(arquivoBruto || "")
+    .replace(/^listas\//, "")
+    .replace(/[^a-zA-Z0-9._-]/g, "");
 
-  const editoresPermitidos = Array.isArray(sessao.editores) ? sessao.editores : [];
-  if (!editoresPermitidos.includes("*") && !editoresPermitidos.includes(editorId)) {
-    return res.status(403).json({
-      ok: false,
-      mensagem: "Usuário autenticado não tem permissão para este editor."
-    });
-  }
-
-  if (!configEditor.arquivos.includes(arquivo)) {
+  if (!nomeArquivo || !nomeArquivo.endsWith(".js") || typeof conteudoFinal !== "string") {
     return res.status(400).json({
       ok: false,
-      mensagem: `Arquivo "${arquivo}" não permitido para ${editorId}.`
+      mensagem: "Nome de arquivo (.js) e conteúdo são obrigatórios.",
     });
   }
 
-  if (typeof conteudo !== "string") {
-    return res.status(400).json({ ok: false, mensagem: "Conteúdo inválido." });
-  }
-
-  const githubToken = process.env.GITHUB_TOKEN;
-  if (!githubToken) {
-    return res.status(500).json({ ok: false, mensagem: "GITHUB_TOKEN não configurado na Vercel." });
-  }
-
-  const pastaLimpa = String(configEditor.pasta || "").replace(/^\/+|\/+$/g, "");
-  const caminhoArquivo = pastaLimpa ? `${pastaLimpa}/${arquivo}` : arquivo;
-  const apiUrl = `https://api.github.com/repos/${encodeURIComponent(configEditor.owner)}/${encodeURIComponent(configEditor.repo)}/contents/${caminhoArquivo
-    .split("/")
-    .map(encodeURIComponent)
-    .join("/")}`;
-
-  const headersGitHub = {
+  const caminhoRepo = `listas/${nomeArquivo}`;
+  const urlGitHub = `https://api.github.com/repos/${owner}/${repo}/contents/${caminhoRepo}`;
+  const headers = {
+    Authorization: `Bearer ${token}`,
     Accept: "application/vnd.github+json",
-    Authorization: `Bearer ${githubToken}`,
+    "Content-Type": "application/json",
     "X-GitHub-Api-Version": "2022-11-28",
-    "Content-Type": "application/json"
   };
 
   try {
-    let shaAtual;
-    const respGet = await fetch(`${apiUrl}?ref=${encodeURIComponent(configEditor.branch)}`, {
-      headers: headersGitHub
-    });
-
-    if (respGet.ok) {
-      const dadosGet = await respGet.json();
-      shaAtual = dadosGet.sha;
+    const getRes = await fetch(urlGitHub, { headers });
+    let sha;
+    if (getRes.ok) {
+      const arquivoAtual = await getRes.json();
+      sha = arquivoAtual.sha;
     }
 
-    const bodyPut = {
-      message: `Atualiza ${caminhoArquivo} via Painel Administrativo (${sessao.email})`,
-      content: Buffer.from(conteudo, "utf8").toString("base64"),
-      branch: configEditor.branch
-    };
-
-    if (shaAtual) {
-      bodyPut.sha = shaAtual;
-    }
-
-    const respPut = await fetch(apiUrl, {
+    const contentBase64 = Buffer.from(conteudoFinal, "utf8").toString("base64");
+    const putRes = await fetch(urlGitHub, {
       method: "PUT",
-      headers: headersGitHub,
-      body: JSON.stringify(bodyPut)
+      headers,
+      body: JSON.stringify({
+        message: `Atualiza ${caminhoRepo} (${sessao.githubUser})`,
+        content: contentBase64,
+        ...(sha ? { sha } : {}),
+      }),
     });
 
-    const dadosPut = await respPut.json().catch(() => ({}));
-    if (!respPut.ok) {
-      return res.status(respPut.status).json({
+    const dados = await putRes.json();
+    if (!putRes.ok) {
+      return res.status(putRes.status).json({
         ok: false,
-        mensagem: dadosPut.message || "Falha ao atualizar arquivo no GitHub."
+        mensagem: dados.message || "Falha ao atualizar o arquivo no GitHub.",
       });
     }
 
     return res.status(200).json({
       ok: true,
-      caminho: caminhoArquivo,
-      commit: dadosPut.commit?.sha || null
+      mensagem: `${caminhoRepo} atualizado com sucesso.`,
+      commitSha: dados.commit?.sha,
+      path: caminhoRepo,
     });
   } catch (err) {
     return res.status(500).json({
       ok: false,
-      mensagem: err.message || "Erro interno ao gravar no GitHub."
+      mensagem: "Erro interno ao enviar atualização para o GitHub.",
     });
   }
 }
