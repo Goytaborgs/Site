@@ -28,7 +28,6 @@ var gbl_text = [
   Krishna Lotério | Mecânica | Ex Capitão da Mecânica | Engenharia de Controle e Automação | 2024 | - | images/membros |  |
   Patrick Rangel Pereira | Mecânica |  | Engenharia de Controle e Automação | 2024 | - | images/membros/Patrick_Rangel.jpg | L:patrick-rangel-2b262b1aa |
   Gabriel Nunes | Software | Ex Capitão Geral | Engenharia de Computação | 2024 | - | images/membros/Gabriel_Nunes_da_Silva.jpg | I: gabriel__gns |
-  Nauhan Alves | Software | Ex Capitão do Software | Engenharia de Computação | 2024 | - | images/membros/Nauhan_Alves.png | G:Nauzoo / L:nauhanalves |
   Carlos Henrique Júnior | Comunicação | Ex Capitão da Comunicação | Bacharelado em Design | 2025 | - | images/membros/Carlos_Henrique_de_Souza_Júnior.jpg | I:c.hjunior / E:henrique.junior.sf@gmail.com / L:carlos-henrique-de-souza-j%C3%BAnior-1673a2163 |
   Breno Tavares Inacio | Eletrônica | Ex Capitão de Eletrônica | Engenharia Elétrica | 2025 | - | images/membros/Breno_Tavares.jpg | L:brenotavaresinacio E:breno.i@gsuite.iff.edu.br |
   Giovanna Lima Barrada | Eletrônica |  | Engenharia Elétrica | 2025 | - | images/membros | L:giovanna-barrada E:barradagiovanna@gmail.com |
@@ -98,6 +97,7 @@ var gbl_text = [
   Bruno Pessanha | Mecânica |  | Engenharia de Controle e Automação | 2024 | 2024 | images/membros/Bruno_Pessanha.png |  |
   Matheus Wagner | Mecânica |  | Engenharia Mecânica | 2024 | 2025 | images/membros/Matheus_Wagner.jpg |  |
   Frederico Viana | Software |  | Engenharia de Computação | 2024 | 2025 | images/membros/Frederico_De_Souza.png | G:FredericoVianaa / L:frederico-v-bab29b10a |
+  Nauhan Alves | Software | Ex Capitão do Software | Engenharia de Computação | 2024 | 2026 | images/membros/Nauhan_Alves.png | G:Nauzoo / L:nauhanalves |
   Pedro Barbosa | Software |  | Engenharia de Controle e Automação | 2024 | 2024 | images/membros/Pedro_Henrique.jpeg | L:pedro-henrique-gomes-barbosa-8745952b5 / E:pedrohenrique.gmbarbosa@gmail.com |
   `
 ];
