@@ -4,11 +4,11 @@ var gbl_text = [
   Revair Mendes | Gestão | Fundador / Orientador |  | 2017 | - |  |  |
   Yasmin Barcelos Rangel | Software | Capitã Geral | Engenharia da Computação | 2025 | - |  | - |
   Caroline Leal | Mecânica | Vice Capitã Geral / Ex Capitã da Mecânica | Engenharia Mecânica | 2024 | - |  |  |
-  Carlos Henrique Júnior | Comunicação | Capitão da Comunicação | Bacharelado em Design | 2025 | - | images/membros/Carlos_Henrique_de_Souza_Júnior.jpg | I:c.hjunior / E:henrique.junior.sf@gmail.com / L:carlos-henrique-de-souza-j%C3%BAnior-1673a2163 |
-  Breno Tavares Inacio | Eletrônica | Capitão de Eletrônica | Engenharia Elétrica | 2025 | - | images/membros/Breno_Tavares.jpg | L:brenotavaresinacio E:breno.i@gsuite.iff.edu.br |
-  Gustavo Rimes | Gestão | Capitão de Gestão / Ex Capitão dos Rádio-Controlados | Engenharia Mecânica | 2024 | - |  |  |
-  Ezequias da Silva Fernandes | Mecânica | Capitão da Mecânica | Engenharia Mecânica | 2025 | - |  | - |
-  Pedro Thalles | Eletrônica | Capitão dos Rádios Controlados | Engenharia de Controle e Automação | 2025 | - | images/membros/Pedro_Thalles.jpg | - |
+  Laura Rangel | Comunicação | Capitã da Comunicação / Ex Membro 2023-2025/ Ex Vice Capitã Geral / Ex Capitã de Comunicação 2024.2 | Engenharia de Computação | 2026 | - | images/membros/Laura_Maria.jpg | I:laura_rangel252 / E:laura.maria.lf.rangel@gmail.com |
+  Marcos Bruno Fernandes | Eletrônica | Capitão da Eletrônica | Engenharia Elétrica | 2025 | - |  | - |
+  Vago |  | Capitão da Gestão |  | 2026 | - | images/membros/ |  |
+  Vago |  | Capitão da Mecânica |  | 2026 | - | images/membros/ |  |
+  Vago |  | Capitão dos Rádio Controlados |  | 2026 | - | images/membros/ |  |
   Theo Nascimento | Software | Capitão do Software Embarcado / Ex Capitão dos Rádio-Controlados | Engenharia de Computação | 2025 | - |  | - |
   Kauã Vieira de Souza Araújo | Software | Capitão do Software Web | Engenharia de Computação | 2026 | - |  | - |
   ### Membros
@@ -22,17 +22,21 @@ var gbl_text = [
   Layla Cristine | Comunicação |  | Engenharia Elétrica | 2024 | - |  |  |
   Gabrielly Torres | Eletrônica |  | Engenharia de Computação | 2024 | - | images/membros/Gabrielly_Torres.jpg |  |
   Paulo Marques | Eletrônica |  | Engenharia Elétrica | 2024 | - | images/membros/Paulo_Marques.png | E: Paulo.marques@gsuite.iff.edu.br |
+  Gustavo Rimes | Gestão | Ex Capitão de Gestão / Ex Capitão dos Rádio-Controlados | Engenharia Mecânica | 2024 | - |  |  |
   André Falcão | Mecânica |  | Engenharia Mecânica | 2024 | - | images/membros/André_Falcão.jpg |  |
   Jônatas Pedro Cardoso Siqueira | Mecânica | Ex Vice Capitão Geral 2025.2 - 2026.2 / Ex Capitão de Rádio Controlados 2025.1 - 2025.2 | Engenharia Mecânica | 2024 | - | images/membros/Jônatas.jpg | I:jonatas_3ds / L:jônatas-pedro-cardoso-siqueira-692660320 |
   Krishna Lotério | Mecânica | Ex Capitão da Mecânica | Engenharia de Controle e Automação | 2024 | - |  |  |
   Patrick Rangel Pereira | Mecânica |  | Engenharia de Controle e Automação | 2024 | - | images/membros/Patrick_Rangel.jpg | L:patrick-rangel-2b262b1aa |
   Gabriel Nunes | Software | Ex Capitão Geral | Engenharia de Computação | 2024 | - | images/membros/Gabriel_Nunes_da_Silva.jpg | I: gabriel__gns |
   Nauhan Alves | Software | Ex Capitão do Software | Engenharia de Computação | 2024 | - | images/membros/Nauhan_Alves.png | G:Nauzoo / L:nauhanalves |
+  Carlos Henrique Júnior | Comunicação | Ex Capitão da Comunicação | Bacharelado em Design | 2025 | - | images/membros/Carlos_Henrique_de_Souza_Júnior.jpg | I:c.hjunior / E:henrique.junior.sf@gmail.com / L:carlos-henrique-de-souza-j%C3%BAnior-1673a2163 |
+  Breno Tavares Inacio | Eletrônica | Ex Capitão de Eletrônica | Engenharia Elétrica | 2025 | - | images/membros/Breno_Tavares.jpg | L:brenotavaresinacio E:breno.i@gsuite.iff.edu.br |
   Giovanna Lima Barrada | Eletrônica |  | Engenharia Elétrica | 2025 | - |  | L:giovanna-barrada E:barradagiovanna@gmail.com |
   Júlia Ferreira | Eletrônica |  | Engenharia Elétrica | 2025 | - |  | - |
-  Marcos Bruno Fernandes | Eletrônica |  | Engenharia Elétrica | 2025 | - |  | - |
+  Pedro Thalles | Eletrônica | Ex Capitão dos Rádios Controlados | Engenharia de Controle e Automação | 2025 | - | images/membros/Pedro_Thalles.jpg | - |
   Adriele Ferreira Guimarães | Gestão |  | Licenciatura em Geografia | 2025 | - |  | - |
   Yasmin Vithória Fernandes Pessanha | Gestão | Ex Capitã da Gestão | Licenciatura em Educação Física | 2025 | - | images/membros/Yasmin_Victória.jpg | I:yasmin_crf28 / E:vithoriayasmin2@gmail.com |
+  Ezequias da Silva Fernandes | Mecânica | Ex Capitão da Mecânica | Engenharia Mecânica | 2025 | - |  | - |
   Gabriel Gomes da Silva Santos | Mecânica |  | Engenharia da Computação | 2025 | - |  | - |
   Matheus da Silva Pasco | Software |  | Engenharia de Computação | 2025 | - |  | - |
   Phablo Abreu da Cruz | Software |  | Engenharia de Controle e Automação | 2025 | - |  | I:phablo.abreu L:phablo-abreu-da-cruz-891691303 E:phablo.eng@hotmail.com |
@@ -72,7 +76,6 @@ var gbl_text = [
   Ester de Almeida Gomes | Eletrônica |  | Engenharia de Controle e Automação | 2022 | 2026 | images/membros/Ester_Almeida.jpg | I:esterdalmeida_ / L:ester-de-almeida-gomes-52099517b / E:ester.dalmeidagomes@gmail.com |
   Lucas de Oliveira | Eletrônica |  | Engenharia de Controle e Automação | 2022 | 2023 |  |  |
   Giulia Mota | Comunicacao | Ex Capitã de Comunicação | Engenharia de Controle e Automação | 2023 | 2024 | images/membros/Giulia_Mota.jpeg |  |
-  Laura Rangel | Comunicação | Ex Vice Capitã Geral / Ex Capitã de Comunicação 2024.2 | Engenharia de Computação | 2023 | 2025 | images/membros/Laura_Maria.jpg | I:laura_rangel252 / E:laura.maria.lf.rangel@gmail.com |
   Dênys Pessanha dos Santos | Eletrônica |  | Engenharia de Computação | 2023 | 2024 | images/membros/Denys_Pessanha.jpeg | I:denys_gtr_ |
   Ingrid Coutinho | Eletrônica |  | Engenharia de Controle e Automação | 2023 | 2024 | images/membros/Ingrid_Souza.jpg | L:ingrid-c-163475105 / E:ingrid.ssc1@gmail.com |
   Maria Luisa | Eletrônica |  | Engenharia de Controle e Automação | 2023 | 2024 | images/membros/Maria_Luisa.jpg | I:luisatheworld / G:luisatheworld / L:marialuisapaes / E:mariluisapaes@gmail.com |
