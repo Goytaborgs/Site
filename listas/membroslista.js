@@ -9,7 +9,7 @@ var gbl_text = [
   Vago |  | Capitão da Gestão |  | 2026 | - | images/membros/ |  |
   Vago |  | Capitão da Mecânica |  | 2026 | - | images/membros/ |  |
   Vago |  | Capitão dos Rádio Controlados |  | 2026 | - | images/membros/ |  |
-  Theo Nascimento | Software | Capitão do Software Embarcado / Ex Capitão dos Rádio-Controlados | Engenharia de Computação | 2025 | - | images/membros | - |
+  Theo Nascimento | Software | Capitão do Software Embarcado / Ex Capitão dos Rádio-Controlados | Engenharia de Computação | 2025 | - | recusa | - |
   Kauã Vieira de Souza Araújo | Software | Capitão do Software Web | Engenharia de Computação | 2026 | - | images/membros/KauãVSA.jpg | - |
   ### Membros
   Wesley Velasco de Carvalho | Eletrônica |  | Engenharia de Controle e Automação | 2020 | - | images/membros/Wesley_Velasco.jpg | I:wesley_velasc0 / E:wesley01velasco@gmail.com |
@@ -40,7 +40,7 @@ var gbl_text = [
   Matheus da Silva Pasco | Software |  | Engenharia de Computação | 2025 | - | images/membros | - |
   Phablo Abreu da Cruz | Software |  | Engenharia de Controle e Automação | 2025 | - | images/membros | I:phablo.abreu L:phablo-abreu-da-cruz-891691303 E:phablo.eng@hotmail.com |
   João Gabriel Batista | Comunicação |  | Licenciatura em Química | 2026 | - | images/membros |  |
-  Pâmela Santos | Comunicação |  | Design Gráfico | 2026 | - | images/membros |  |
+  Pâmela Santos | Comunicação |  | Design Gráfico | 2026 | - | recusa |  |
   Caio Vinícius | Eletrônica |  | Engenharia Elétrica | 2026 | - | images/membros | L:caio-vinicius-891691303 E:caio.vinicius@gmail.com |
   João Marcos Bernardo Gomes | Eletrônica |  | Engenharia Elétrica | 2026 | - | images/membros |  |
   Maryana Machado Idalvo | Eletrônica |  | Engenharia de Controle e Automação | 2026 | - | images/membros/MaryanaMachadoIdalvo.jpg |  |
