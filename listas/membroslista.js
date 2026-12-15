@@ -7,7 +7,7 @@ var gbl_text = [
   Laura Freitas Rangel | Comunicação | Capitã da Comunicação / Ex Membro 2023-2025 / Ex Vice Capitã Geral / Ex Capitã de Comunicação 2024.2 | Engenharia de Computação | 2026 | - | images/membros/LauraMariaLuizFreitasRangel.jpg | I:laura_rangel252 / E:laura.maria.lf.rangel@gmail.com |
   Marcos Bruno Fernandes | Eletrônica | Capitão da Eletrônica | Engenharia Elétrica | 2025 | - | images/membros/MarcosBruno.jpg | - |
   Carolina de Souza Ribeiro | Mecânica | Capitã da Mecânica | Engenharia de Controle e Automação | 2026 | - | images/membros/CarolinadeSouzaRibeiro.jpg |  |
-  Vago |  | Capitão da Mecânica |  | 2026 | - | images/membros/ |  |
+  Vago |  | Capitão da Gestão |  | 2026 | - | images/membros/ |  |
   Theo Nascimento Valpassos | Software | Capitão do Software Embarcado / Ex Capitão dos Rádio-Controlados | Engenharia de Computação | 2025 | - | recusa | - |
   Kauã Vieira de Souza Araújo | Software | Capitão do Software Web | Engenharia de Computação | 2026 | - | images/membros/KauãVSA.jpg | - |
   ### Membros
