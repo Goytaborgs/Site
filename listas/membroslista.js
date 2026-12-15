@@ -33,7 +33,6 @@ var gbl_text = [
   Júlia Ferreira | Eletrônica |  | Engenharia Elétrica | 2025 | - | images/membros | - |
   Pedro Thalles | Eletrônica | Ex Capitão dos Rádios Controlados / Mascote da Equipe | Engenharia de Controle e Automação | 2025 | - | images/membros/Pedro_Thalles.jpg | - |
   Adriele Ferreira Guimarães | Gestão |  | Licenciatura em Geografia | 2025 | - | images/membros | - |
-  Yasmin Vithória Fernandes Pessanha | Gestão | Ex Capitã da Gestão | Licenciatura em Educação Física | 2025 | - | images/membros/Yasmin_Victória.jpg | I:yasmin_crf28 / E:vithoriayasmin2@gmail.com |
   Ezequias da Silva Fernandes | Mecânica | Ex Capitão da Mecânica | Engenharia Mecânica | 2025 | - | images/membros | - |
   Gabriel Gomes da Silva Santos | Mecânica |  | Engenharia da Computação | 2025 | - | images/membros/GabrielGomesdaSilvaSantos.jpg | - |
   Matheus da Silva Pasco | Software |  | Engenharia de Computação | 2025 | - | images/membros | - |
@@ -97,5 +96,6 @@ var gbl_text = [
   Frederico Viana | Software |  | Engenharia de Computação | 2024 | 2025 | images/membros/Frederico_De_Souza.png | G:FredericoVianaa / L:frederico-v-bab29b10a |
   Nauhan Alves | Software | Ex Capitão do Software | Engenharia de Computação | 2024 | 2026 | images/membros/Nauhan_Alves.png | G:Nauzoo / L:nauhanalves |
   Pedro Barbosa | Software |  | Engenharia de Controle e Automação | 2024 | 2024 | images/membros/Pedro_Henrique.jpeg | L:pedro-henrique-gomes-barbosa-8745952b5 / E:pedrohenrique.gmbarbosa@gmail.com |
+  Yasmin Vithória Fernandes Pessanha | Gestão | Ex Capitã da Gestão | Licenciatura em Educação Física | 2025 | 2026 | images/membros/Yasmin_Victória.jpg | I:yasmin_crf28 / E:vithoriayasmin2@gmail.com |
   `
 ];
