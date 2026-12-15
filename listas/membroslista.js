@@ -20,7 +20,7 @@ var gbl_text = [
   Jorge Henrique Lacerda | Software | Ex Capitão da Gestão / Ex Capitão Geral | Engenharia de Controle e Automação | 2023 | - | images/membros/Jorge_Henrique.jpeg | I:jorge_de_lacerda / E:ilacerda.jorge@gsuite.iff.edu.br |
   Erick Bersot de Souza Bersot | Comunicação | Ex Capitão da Comunicação | Engenharia Elétrica | 2024 | - | images/membros/Erick_De_souza_bersot.jpeg | L:erick-de-souza-bersot-808907197 / E:erickdesouzabersot943@gmail.com |
   Layla Cristine | Comunicação |  | Engenharia Elétrica | 2024 | - | images/membros |  |
-  Gabrielly Torres | Eletrônica |  | Engenharia de Computação | 2024 | - | images/membros/Gabrielly_Torres.jpg |  |
+  Gabrielly Torres | Eletrônica |  | Engenharia de Computação | 2024 | - | images/membros/GabriellyTorres.jpg |  |
   Paulo Marques | Eletrônica |  | Engenharia Elétrica | 2024 | - | images/membros/Paulo_Marques.png | E: Paulo.marques@gsuite.iff.edu.br |
   Gustavo Rimes | Gestão | Ex Capitão de Gestão / Ex Capitão dos Rádio-Controlados | Engenharia Mecânica | 2024 | - | images/membros |  |
   André Falcão | Mecânica |  | Engenharia Mecânica | 2024 | - | images/membros/André_Falcão.jpg |  |
