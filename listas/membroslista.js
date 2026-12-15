@@ -10,7 +10,7 @@ var gbl_text = [
   Vago |  | Capitão da Mecânica |  | 2026 | - | images/membros/ |  |
   Vago |  | Capitão dos Rádio Controlados |  | 2026 | - | images/membros/ |  |
   Theo Nascimento | Software | Capitão do Software Embarcado / Ex Capitão dos Rádio-Controlados | Engenharia de Computação | 2025 | - | images/membros | - |
-  Kauã Vieira de Souza Araújo | Software | Capitão do Software Web | Engenharia de Computação | 2026 | - | images/membros | - |
+  Kauã Vieira de Souza Araújo | Software | Capitão do Software Web | Engenharia de Computação | 2026 | - | images/membros/KauãVSA.jpg | - |
   ### Membros
   Wesley Velasco de Carvalho | Eletrônica |  | Engenharia de Controle e Automação | 2020 | - | images/membros/Wesley_Velasco.jpg | I:wesley_velasc0 / E:wesley01velasco@gmail.com |
   Julia Ribeiro Baptista | Software | Ex Capitã Geral 2023 - 2024 / Ex Capitã de Software - 2023.2 | Engenharia de Computação | 2022 | - | images/membros/Julia_Baptista.jpg | I:juliabapptista / G:JuhRBaptista / L:júlia-baptista-84b65a232 / E:juliabapptista@gmail.com / |
@@ -36,24 +36,24 @@ var gbl_text = [
   Adriele Ferreira Guimarães | Gestão |  | Licenciatura em Geografia | 2025 | - | images/membros | - |
   Yasmin Vithória Fernandes Pessanha | Gestão | Ex Capitã da Gestão | Licenciatura em Educação Física | 2025 | - | images/membros/Yasmin_Victória.jpg | I:yasmin_crf28 / E:vithoriayasmin2@gmail.com |
   Ezequias da Silva Fernandes | Mecânica | Ex Capitão da Mecânica | Engenharia Mecânica | 2025 | - | images/membros | - |
-  Gabriel Gomes da Silva Santos | Mecânica |  | Engenharia da Computação | 2025 | - | images/membros | - |
+  Gabriel Gomes da Silva Santos | Mecânica |  | Engenharia da Computação | 2025 | - | images/membros/GabrielGomesdaSilvaSantos.jpg | - |
   Matheus da Silva Pasco | Software |  | Engenharia de Computação | 2025 | - | images/membros | - |
   Phablo Abreu da Cruz | Software |  | Engenharia de Controle e Automação | 2025 | - | images/membros | I:phablo.abreu L:phablo-abreu-da-cruz-891691303 E:phablo.eng@hotmail.com |
   João Gabriel Batista | Comunicação |  | Licenciatura em Química | 2026 | - | images/membros |  |
   Pâmela Santos | Comunicação |  | Design Gráfico | 2026 | - | images/membros |  |
   Caio Vinícius | Eletrônica |  | Engenharia Elétrica | 2026 | - | images/membros | L:caio-vinicius-891691303 E:caio.vinicius@gmail.com |
   João Marcos Bernardo Gomes | Eletrônica |  | Engenharia Elétrica | 2026 | - | images/membros |  |
-  Maryana Machado | Eletrônica |  | Engenharia de Controle e Automação | 2026 | - | images/membros |  |
+  Maryana Machado Idalvo | Eletrônica |  | Engenharia de Controle e Automação | 2026 | - | images/membros/MaryanaMachadoIdalvo.jpg |  |
   Brian Peres Nogueira | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros |  |
-  Carolina Ribeiro de Souza | Mecânica |  | Engenharia de Controle e Automação | 2026 | - | images/membros |  |
+  Carolina de Souza Ribeiro | Mecânica |  | Engenharia de Controle e Automação | 2026 | - | images/membros/CarolinadeSouzaRibeiro.jpg |  |
   Fernanda Panisset | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros |  |
-  Gustavo Cândido | Mecânica |  | Engenharia de Controle e Automação | 2026 | - | images/membros |  |
-  Maria Luiza da Silva Madeira Leite | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros |  |
-  Mizael David | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros/ |  |
-  Nicolas Carusi | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros |  |
-  Davi Ramos | Software |  | Engenharia de Controle e Automação | 2026 | - | images/membros | - |
+  Gustavo Cândido Dias Rosa | Mecânica |  | Engenharia de Controle e Automação | 2026 | - | images/membros/GustavoCândidoDiasRosa.jpg |  |
+  Maria Luiza da Silva Madeira Leite | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros/MariaLuiza.jpg |  |
+  Misael David Rodrigues Muniz | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros/Misael DavidRodriguesMuniz.jpg |  |
+  Nicolas Carusi Vianna Alvarenga | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros/NicolasCarusiViannaAlvarenga.jpg |  |
+  Davi Ramos Oliveira | Software |  | Engenharia de Controle e Automação | 2026 | - | images/membros/DaviRamosOliveira.jpg | - |
   Miria de Souza Rangel | Software |  | Engenharia de Computação | 2026 | - | images/membros | - |
-  Taiane Kesi | Software |  | Engenharia de Computação | 2026 | - | images/membros |  |
+  Taiane Kesi Machado Araújo | Software |  | Engenharia de Computação | 2026 | - | images/membros/TaianeAraujo.jpg |  |
   ### Ex-Membros
   Ana Cláudia | Gestão | Fundador | Engenharia de Controle e Automação | 2017 | 2018 | images/membros/ |  |
   Jennifer | Gestão | Fundador | Engenharia de Controle e Automação | 2017 | 2022 | images/membros/ |  |
