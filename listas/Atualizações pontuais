@@ -3,13 +3,13 @@ var gbl_text = [
   ### Capitães
   Revair Mendes | Gestão | Fundador / Orientador |  | 2017 | - | images/membros |  |
   Yasmin Barcelos Rangel | Software | Capitã Geral | Engenharia da Computação | 2025 | - | images/membros | - |
-  Caroline Leal | Mecânica | Vice Capitã Geral / Ex Capitã da Mecânica | Engenharia Mecânica | 2024 | - | images/membros |  |
+  Caroline Leal Carvalho | Mecânica | Vice Capitã Geral / Ex Capitã da Mecânica | Engenharia Mecânica | 2024 | - | recusa |  |
   Laura Rangel | Comunicação | Capitã da Comunicação / Ex Membro 2023-2025 / Ex Vice Capitã Geral / Ex Capitã de Comunicação 2024.2 | Engenharia de Computação | 2026 | - | images/membros/Laura_Maria.jpg | I:laura_rangel252 / E:laura.maria.lf.rangel@gmail.com |
   Marcos Bruno Fernandes | Eletrônica | Capitão da Eletrônica | Engenharia Elétrica | 2025 | - | images/membros | - |
   Vago |  | Capitão da Gestão |  | 2026 | - | images/membros/ |  |
   Vago |  | Capitão da Mecânica |  | 2026 | - | images/membros/ |  |
   Vago |  | Capitão dos Rádio Controlados |  | 2026 | - | images/membros/ |  |
-  Theo Nascimento | Software | Capitão do Software Embarcado / Ex Capitão dos Rádio-Controlados | Engenharia de Computação | 2025 | - | recusa | - |
+  Theo Nascimento Valpassos | Software | Capitão do Software Embarcado / Ex Capitão dos Rádio-Controlados | Engenharia de Computação | 2025 | - | recusa | - |
   Kauã Vieira de Souza Araújo | Software | Capitão do Software Web | Engenharia de Computação | 2026 | - | images/membros/KauãVSA.jpg | - |
   ### Membros
   Wesley Velasco de Carvalho | Eletrônica |  | Engenharia de Controle e Automação | 2020 | - | images/membros/Wesley_Velasco.jpg | I:wesley_velasc0 / E:wesley01velasco@gmail.com |
@@ -20,7 +20,7 @@ var gbl_text = [
   Jorge Henrique Lacerda | Software | Ex Capitão da Gestão / Ex Capitão Geral | Engenharia de Controle e Automação | 2023 | - | images/membros/Jorge_Henrique.jpeg | I:jorge_de_lacerda / E:ilacerda.jorge@gsuite.iff.edu.br |
   Erick Bersot de Souza Bersot | Comunicação | Ex Capitão da Comunicação | Engenharia Elétrica | 2024 | - | images/membros/Erick_De_souza_bersot.jpeg | L:erick-de-souza-bersot-808907197 / E:erickdesouzabersot943@gmail.com |
   Layla Cristine | Comunicação |  | Engenharia Elétrica | 2024 | - | images/membros |  |
-  Gabrielly Torres | Eletrônica |  | Engenharia de Computação | 2024 | - | images/membros/GabriellyTorres.jpg |  |
+  Gabrielly Torres | Eletrônica |  | Engenharia de Computação | 2024 | - | images/membros/Gabrielly_Torres.jpg |  |
   Paulo Marques | Eletrônica |  | Engenharia Elétrica | 2024 | - | images/membros/Paulo_Marques.png | E: Paulo.marques@gsuite.iff.edu.br |
   Gustavo Rimes | Gestão | Ex Capitão de Gestão / Ex Capitão dos Rádio-Controlados | Engenharia Mecânica | 2024 | - | images/membros |  |
   André Falcão | Mecânica |  | Engenharia Mecânica | 2024 | - | images/membros/André_Falcão.jpg |  |
@@ -40,8 +40,8 @@ var gbl_text = [
   Matheus da Silva Pasco | Software |  | Engenharia de Computação | 2025 | - | images/membros | - |
   Phablo Abreu da Cruz | Software |  | Engenharia de Controle e Automação | 2025 | - | images/membros | I:phablo.abreu L:phablo-abreu-da-cruz-891691303 E:phablo.eng@hotmail.com |
   João Gabriel Batista | Comunicação |  | Licenciatura em Química | 2026 | - | images/membros |  |
-  Pâmela Santos | Comunicação |  | Design Gráfico | 2026 | - | recusa |  |
-  Caio Vinícius | Eletrônica |  | Engenharia Elétrica | 2026 | - | images/membros | L:caio-vinicius-891691303 E:caio.vinicius@gmail.com |
+  Pâmela da Silva Santos | Comunicação |  | Design Gráfico | 2026 | - | recusa |  |
+  Caio Vinícius Leal Pinho | Eletrônica |  | Engenharia Elétrica | 2026 | - | recusa | L:caio-vinicius-891691303 E:caio.vinicius@gmail.com |
   João Marcos Bernardo Gomes | Eletrônica |  | Engenharia Elétrica | 2026 | - | images/membros |  |
   Maryana Machado Idalvo | Eletrônica |  | Engenharia de Controle e Automação | 2026 | - | images/membros/MaryanaMachadoIdalvo.jpg |  |
   Brian Peres Nogueira | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros |  |
