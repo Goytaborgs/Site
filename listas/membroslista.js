@@ -4,7 +4,7 @@ var gbl_text = [
   Revair Mendes | Gestão | Fundador / Orientador |  | 2017 | - | images/membros |  |
   Yasmin Barcelos Rangel | Software | Capitã Geral | Engenharia da Computação | 2025 | - | images/membros | - |
   Caroline Leal Carvalho | Mecânica | Vice Capitã Geral / Ex Capitã da Mecânica | Engenharia Mecânica | 2024 | - | recusa |  |
-  Laura Rangel | Comunicação | Capitã da Comunicação / Ex Membro 2023-2025 / Ex Vice Capitã Geral / Ex Capitã de Comunicação 2024.2 | Engenharia de Computação | 2026 | - | images/membros/Laura_Maria.jpg | I:laura_rangel252 / E:laura.maria.lf.rangel@gmail.com |
+  Laura Freitas Rangel | Comunicação | Capitã da Comunicação / Ex Membro 2023-2025 / Ex Vice Capitã Geral / Ex Capitã de Comunicação 2024.2 | Engenharia de Computação | 2026 | - | images/membros/LauraMariaLuizFreitasRangel.jpg | I:laura_rangel252 / E:laura.maria.lf.rangel@gmail.com |
   Marcos Bruno Fernandes | Eletrônica | Capitão da Eletrônica | Engenharia Elétrica | 2025 | - | images/membros | - |
   Vago |  | Capitão da Gestão |  | 2026 | - | images/membros/ |  |
   Vago |  | Capitão da Mecânica |  | 2026 | - | images/membros/ |  |
@@ -52,7 +52,7 @@ var gbl_text = [
   Misael David Rodrigues Muniz | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros/Misael DavidRodriguesMuniz.jpg |  |
   Nicolas Carusi Vianna Alvarenga | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros/NicolasCarusiViannaAlvarenga.jpg |  |
   Davi Ramos Oliveira | Software |  | Engenharia de Controle e Automação | 2026 | - | images/membros/DaviRamosOliveira.jpg | - |
-  Miria de Souza Rangel | Software |  | Engenharia de Computação | 2026 | - | images/membros | - |
+  Miria de Souza Rangel | Software |  | Engenharia de Computação | 2026 | - | images/membros/MiriaSouza.jpg | - |
   Taiane Kesi Machado Araújo | Software |  | Engenharia de Computação | 2026 | - | images/membros/TaianeAraujo.jpg |  |
   ### Ex-Membros
   Ana Cláudia | Gestão | Fundador | Engenharia de Controle e Automação | 2017 | 2018 | images/membros/ |  |
