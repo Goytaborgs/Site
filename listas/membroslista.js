@@ -5,7 +5,7 @@ var gbl_text = [
   Yasmin Barcelos Rangel | Software | Capitã Geral | Engenharia da Computação | 2025 | - | images/membros | - |
   Caroline Leal Carvalho | Mecânica | Vice Capitã Geral / Ex Capitã da Mecânica | Engenharia Mecânica | 2024 | - | recusa |  |
   Laura Freitas Rangel | Comunicação | Capitã da Comunicação / Ex Membro 2023-2025 / Ex Vice Capitã Geral / Ex Capitã de Comunicação 2024.2 | Engenharia de Computação | 2026 | - | images/membros/LauraMariaLuizFreitasRangel.jpg | I:laura_rangel252 / E:laura.maria.lf.rangel@gmail.com |
-  Marcos Bruno Fernandes | Eletrônica | Capitão da Eletrônica | Engenharia Elétrica | 2025 | - | images/membros | - |
+  Marcos Bruno Fernandes | Eletrônica | Capitão da Eletrônica | Engenharia Elétrica | 2025 | - | images/membros/MarcosBruno.jpg | - |
   Carolina de Souza Ribeiro | Mecânica | Capitã da Mecânica | Engenharia de Controle e Automação | 2026 | - | images/membros/CarolinadeSouzaRibeiro.jpg |  |
   Vago |  | Capitão da Mecânica |  | 2026 | - | images/membros/ |  |
   Theo Nascimento Valpassos | Software | Capitão do Software Embarcado / Ex Capitão dos Rádio-Controlados | Engenharia de Computação | 2025 | - | recusa | - |
@@ -19,7 +19,7 @@ var gbl_text = [
   Jorge Henrique Lacerda | Software | Ex Capitão da Gestão / Ex Capitão Geral | Engenharia de Controle e Automação | 2023 | - | images/membros/Jorge_Henrique.jpeg | I:jorge_de_lacerda / E:ilacerda.jorge@gsuite.iff.edu.br |
   Erick Bersot de Souza Bersot | Comunicação | Ex Capitão da Comunicação | Engenharia Elétrica | 2024 | - | images/membros/Erick_De_souza_bersot.jpeg | L:erick-de-souza-bersot-808907197 / E:erickdesouzabersot943@gmail.com |
   Layla Cristine | Comunicação |  | Engenharia Elétrica | 2024 | - | images/membros |  |
-  Gabrielly Torres | Eletrônica |  | Engenharia de Computação | 2024 | - | images/membros/Gabrielly_Torres.jpg |  |
+  Gabrielly Torres | Eletrônica |  | Engenharia de Computação | 2024 | - | images/membros/GabriellyTorres.jpg |  |
   Paulo Marques | Eletrônica |  | Engenharia Elétrica | 2024 | - | images/membros/Paulo_Marques.png | E: Paulo.marques@gsuite.iff.edu.br |
   Gustavo Rimes | Gestão | Ex Capitão de Gestão / Ex Capitão dos Rádio-Controlados | Engenharia Mecânica | 2024 | - | images/membros |  |
   André Falcão | Mecânica |  | Engenharia Mecânica | 2024 | - | images/membros/André_Falcão.jpg |  |
