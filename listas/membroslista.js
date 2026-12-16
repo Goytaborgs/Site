@@ -31,7 +31,7 @@ var gbl_text = [
   Breno Tavares Inacio | Eletrônica | Ex Capitão de Eletrônica | Engenharia Elétrica | 2025 | - | images/membros/Breno_Tavares.jpg | L:brenotavaresinacio E:breno.i@gsuite.iff.edu.br |
   Giovanna Lima Barrada | Eletrônica |  | Engenharia Elétrica | 2025 | - | images/membros | L:giovanna-barrada E:barradagiovanna@gmail.com |
   Júlia Ferreira | Eletrônica |  | Engenharia Elétrica | 2025 | - | images/membros | - |
-  Pedro Thalles | Eletrônica | Ex Capitão dos Rádios Controlados / Mascote da Equipe | Engenharia de Controle e Automação | 2025 | - | images/membros/Pedro_Thalles.jpg | - |
+  Pedro Thalles | Eletrônica | Ex Capitão dos Rádios Controlados / Mascote da Equipe | Engenharia de Controle e Automação | 2025 | - | images/membros/Jacaré_Pedro_Thalles.jpg | - |
   Adriele Ferreira Guimarães | Gestão |  | Licenciatura em Geografia | 2025 | - | images/membros | - |
   Ezequias da Silva Fernandes | Mecânica | Ex Capitão da Mecânica | Engenharia Mecânica | 2025 | - | images/membros | - |
   Gabriel Gomes da Silva Santos | Mecânica |  | Engenharia da Computação | 2025 | - | images/membros/GabrielGomesdaSilvaSantos.jpg | - |
