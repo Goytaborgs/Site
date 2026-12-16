@@ -6,8 +6,8 @@ var gbl_text = [
   Caroline Leal Carvalho | Mecânica | Vice Capitã Geral / Ex Capitã da Mecânica | Engenharia Mecânica | 2024 | - | recusa |  |
   Laura Freitas Rangel | Comunicação | Capitã da Comunicação / Ex Membro 2023-2025 / Ex Vice Capitã Geral / Ex Capitã de Comunicação 2024.2 | Engenharia de Computação | 2026 | - | images/membros/LauraMariaLuizFreitasRangel.jpg | I:laura_rangel252 / E:laura.maria.lf.rangel@gmail.com |
   Marcos Bruno Fernandes | Eletrônica | Capitão da Eletrônica | Engenharia Elétrica | 2025 | - | images/membros/MarcosBruno.jpg | - |
-  Carolina de Souza Ribeiro | Mecânica | Capitã da Mecânica | Engenharia de Controle e Automação | 2026 | - | images/membros/CarolinadeSouzaRibeiro.jpg |  |
   Vago |  | Capitão da Gestão |  | 2026 | - | images/membros/ |  |
+  Carolina de Souza Ribeiro | Mecânica | Capitã da Mecânica | Engenharia de Controle e Automação | 2026 | - | images/membros/CarolinadeSouzaRibeiro.jpg |  |
   Theo Nascimento Valpassos | Software | Capitão do Software Embarcado / Ex Capitão dos Rádio-Controlados | Engenharia de Computação | 2025 | - | recusa | - |
   Kauã Vieira de Souza Araújo | Software | Capitão do Software Web | Engenharia de Computação | 2026 | - | images/membros/KauãVSA.jpg | - |
   ### Membros
@@ -42,7 +42,7 @@ var gbl_text = [
   Caio Vinícius Leal Pinho | Eletrônica |  | Engenharia Elétrica | 2026 | - | recusa | L:caio-vinicius-891691303 E:caio.vinicius@gmail.com |
   João Marcos Bernardo Gomes | Eletrônica |  | Engenharia Elétrica | 2026 | - | images/membros |  |
   Maryana Machado Idalvo | Eletrônica |  | Engenharia de Controle e Automação | 2026 | - | images/membros/MaryanaMachadoIdalvo.jpg |  |
-  Brian Peres Nogueira | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros |  |
+  Brian Peres Nogueira | Mecânica |  | Engenharia Mecânica | 2026 | - | recusa |  |
   Fernanda Panisset | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros |  |
   Gustavo Cândido Dias Rosa | Mecânica |  | Engenharia de Controle e Automação | 2026 | - | images/membros/GustavoCândidoDiasRosa.jpg |  |
   Maria Luiza da Silva Madeira Leite | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros/MariaLuiza.jpg |  |
