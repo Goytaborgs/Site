@@ -197,7 +197,7 @@ $(function () {
                      </div>
                      <div class="card-body text-center">
                       <div class="object-fit-cover" style="margin-bottom: 20px; margin-top:-50px;">
-                        <img src="${imgSrc}" onerror="this.onerror=null;this.src='${defaultImg}';" class="img-fluid" alt="..." style="clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); height: 250px; width:250px; object-fit: cover; object-position: center top;"/>
+                        <img src="${imgSrc}" onerror="this.onerror=null;this.src='${defaultImg}';" class="img-fluid" alt="..." style="clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); height: 250px; width:250px; object-fit: cover; object-position: center;"/>
                        </div>
                        <div class="row d-flex justify-content-evenly px-1" style="margin-top: -35px; line-height: 2px;">
                          <div class="col text-start">
