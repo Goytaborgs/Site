@@ -43,7 +43,7 @@ var gbl_text = [
   João Marcos Bernardo Gomes | Eletrônica |  | Engenharia Elétrica | 2026 | - | images/membros |  |
   Maryana Machado Idalvo | Eletrônica |  | Engenharia de Controle e Automação | 2026 | - | images/membros/MaryanaMachadoIdalvo.jpg |  |
   Brian Peres Nogueira | Mecânica |  | Engenharia Mecânica | 2026 | - | recusa |  |
-  Fernanda Panisset | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros |  |
+  Fernanda Panisset | Mecânica |  | Engenharia Mecânica | 2026 | - | recusa |  |
   Gustavo Cândido Dias Rosa | Mecânica |  | Engenharia de Controle e Automação | 2026 | - | images/membros/GustavoCândidoDiasRosa.jpg |  |
   Maria Luiza da Silva Madeira Leite | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros/MariaLuiza.jpg |  |
   Misael David Rodrigues Muniz | Mecânica |  | Engenharia Mecânica | 2026 | - | images/membros/Misael DavidRodriguesMuniz.jpg |  |
