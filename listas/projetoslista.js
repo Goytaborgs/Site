@@ -29,3 +29,6 @@ var gbl_text = [
 //  Combate - Cupim | rc | ENXUGADOR | images/robos/ | 0/1/2 | O Enxugador é o robô da categoria cupim, uma categoria de combate inicial onde os robôs são feitos de MDF e armas com impressão 3D. | ativo |
 //  Sumô - Mini Sumô - RC | rc | POQUINHA | images/robos/ | 0/1 | Poquinha é um robô sumô mini que é radio controlado. Nesta categoria, os robôs ficam numa arena circular (dojô) e vence aquele que conseguir empurrar o outro para fora. | ativo |
 //  Trekking | aut | BOB | images/robos/ | 1 | O Bob é um projeto de robô autônomo da categoria Trekking Pro, capaz de navegar em um ambiente desconhecido, alcançar pontos específicos e sinalizar ao chegar neles. Durante a competição, os robôs precisam utilizar sensores, como câmeras, sonares e GPS, para reconhecer e mapear o terreno, evitar obstáculos, encontrar pontos de interesse pré-definidos e navegar até eles de forma autônoma. Os desafios podem incluir tarefas como atravessar terrenos acidentados, contornar obstáculos em movimento, localizar alvos ou objetos específicos, entre outros. | ativo |
+// Futebol | rc | Goytacaz FC | images/robos/ | 1 | Dps vejo isso | ativo |
+//  | aut | Lamparãozinho | images/robos/ |  | Dps vejo isso | ativo |
+//  Combate - Beetleweight | rc | Siminino | images/robos/ |  | Dps vejo isso | ativo |
